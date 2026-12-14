@@ -1,0 +1,23 @@
+{
+ "modes": [
+  "solid",
+  "wire",
+  "topo4",
+  "wire3d"
+ ],
+ "errs": [],
+ "rot": {
+  "dyaw": 1.44,
+  "dpitch": 0.42,
+  "sparse_n": 1918,
+  "cull": true,
+  "spin": true
+ },
+ "mobile": {
+  "sw": 390,
+  "iw": 390,
+  "overflow": false
+ },
+ "hud": "自检 11/11 ｜ 2794 v / 2968 f / 5752 e ｜ Σχ 10 · 边界 0 | 分段轮廓 24 环 × 64 点 ｜ 削角 0.33728 ｜ 剖面 sha16 ad2f36b4a4d3b921 | P0 标注一致性 FAIL（冲突 0.52816） ｜ 双证据层 NOT_COMPARABLE | 分区归因 PARTIAL 0/4 ｜ 候选回检 65.46→34.59 px，替换 false",
+ "foot": "铸铁壶 P1 · 四档 ｜ 拖拽旋转 · 滚轮缩放 · 1–4 切档 · 0 复位 · F/R/Q/P ｜ 零外链断网可开 · 矢量主交付：铸铁壶_完整拓扑线框四视图.svg ｜ PARTIAL 0/4 · 不得标复刻完成"
+}
