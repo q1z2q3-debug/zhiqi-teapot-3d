@@ -28,6 +28,9 @@ SKEL = json.load(open(str(ASSETS / "skeleton_audit.json")))
 FUS = json.load(open(str(ASSETS / "fusion_v2.json")))
 SPEC2 = json.load(open(str(ASSETS / "evaluation-spec-v2.json")))
 SPH = json.load(open(str(ASSETS / "sphere_v19.json")))
+FRB = json.load(open(str(ASSETS / "frame_readback.json")))
+CORE = json.load(open(str(ASSETS / "core_checks.json")))
+REG = json.load(open(str(ASSETS / "chain_registry.json")))
 C = CALIB["calibration"]
 geo["audit"] = AUDIT
 geo["calib"] = dict(
@@ -136,6 +139,11 @@ geo["eval_spec"] = dict(protocol=SPEC["protocol"], status=SPEC["status"],
 geo["skeleton"] = SKEL
 geo["fusion"] = FUS
 geo["sphere"] = SPH
+geo["frame"] = FRB
+geo["core"] = CORE
+geo["registry"] = dict(schema=REG["schema"], note=REG["note"], upstream=REG["upstream"],
+                       steps=len(REG["steps"]), protocols=[p["name"] for p in REG["protocols"]],
+                       badges=REG["badges"], gate=REG["gate"])
 geo["spec2"] = dict(protocol=SPEC2["protocol"], target_pct=SPEC2["target_pct"],
                     engines=SPEC2["engines"], borrowed=SPEC2["borrowed_methods"],
                     created=SPEC2["created_tools"], locks=SPEC2["locks"])
@@ -947,6 +955,32 @@ function auditHTML(){
       +'</td><td>'+C.verdict+'</td></tr>';
   }
   s+='</table><div class="note">'+SP.response.note+'。'+SP.honest.note+'</div>';
+  var FB=GEO.frame, CO=GEO.core, RG=GEO.registry;
+  s+='<h3>五之丁、跨仓互补 · 渲染帧回读 / 判据体检 / 内核契约 / 构建链登记</h3>';
+  s+='<div class="note"><b>借上游 q1z2q3-debug/zhiqi-shangxiang 口径</b>：'+FB.borrowed_from
+    +'。本仓此前自检全为离线 JSON / 常数断言，<b>从未回读渲染帧像素</b>；本版只建观测通道，'
+    +'不改几何、不改既有分数。'+FB.note+'</div>';
+  s+='<div class="note"><b>帧回读 '+FB.verdict+' '+FB.pass_n+'/'+FB.check_n+'</b> ｜ '+FB.method.frame
+    +' ｜ '+FB.method.signature+' ｜ '+FB.method.replay+'。</div>';
+  s+='<table><tr><th>尺子体检（先审尺子再审图）</th><th>结论</th></tr>';
+  var RK=FB.ruler_fitness;
+  for(var q3 in RK)if(q3!=='note')s+='<tr><td>'+q3+'</td><td>'+String(RK[q3]).replace(/</g,'‹')+'</td></tr>';
+  s+='</table><div class="note"><b>观测盲区</b>：'+FB.blind_spot+'。<br><b>尺子修正留痕</b>：'
+    +FB.ruler_repair.found+' → '+FB.ruler_repair.action+'。'+FB.ruler_repair.note+'</div>';
+  s+='<table><tr><th>观测实验（O→C→V→A→R 六条）</th><th>帧签名 hash</th><th>非背景点</th></tr>';
+  for(var q4=0;q4<FB.experiments.length;q4++){
+    var X=FB.experiments[q4];
+    s+='<tr><td>'+X.tag+'</td><td>'+X.hash+'</td><td>'+X.nz+'</td></tr>';
+  }
+  s+='</table><table><tr><th>内核契约（顶点重算，不读上一版结论）</th><th>实测</th><th>结论</th></tr>';
+  for(var q5=0;q5<CO.checks.length;q5++){
+    var Y=CO.checks[q5];
+    s+='<tr><td>'+Y.name+'</td><td>'+String(Y.measured).replace(/</g,'‹').replace(/>/g,'›')
+      +'</td><td>'+gt(Y.pass_?'PASS':'FAIL')+'</td></tr>';
+  }
+  s+='</table><div class="note"><b>构建链登记册</b>：'+RG.steps+' 步 · 协议 '
+    +RG.protocols.join(' / ')+' · 徽标 '+Object.keys(RG.badges).length+' 项 ｜ '+RG.gate
+    +'。<br>'+CO.note+'。<br>'+FB.honest.note+'</div>';
   s+='<h3>六、硬边界 H1–H9（不可突破，原样外显）</h3><div class="hb">';
   for(var b=0;b<HB.length;b++){var h=HB[b];s+='<div><b>'+h.id+' '+h.name+'</b> — '+h.desc+'</div>';}
   s+='</div><div class="note">本页数据由 scripts/calibrate.py 与 scripts/audit.py 离线真算后内联，页面只读展示，不进渲染循环。'
@@ -1026,7 +1060,7 @@ function updateHud(){
 }
 function updateFoot(){
   document.getElementById('f1').textContent='自检 '+SC.ok+'/'+SC.total+' ｜ '+SC.V+' v / '+SC.F+' f / '+SC.E+' e ｜ 边界边 '+SC.BND+' ｜ 四边面 '+(SC.QUAD/SC.F*100).toFixed(1)+'%';
-  document.getElementById('f2').textContent='六相 '+MAT[mi].n+' ｜ 零外链 '+SC.ext+' ｜ '+GEO.form_summary+' ｜ 999 协议 '+GEO.eval_v1.status+' ｜ 骨架 '+GEO.skeleton.verdict+' ｜ 9999 '+GEO.fusion.verdict+' ｜ 球面 '+GEO.sphere.ext_verdict+' ｜ 不得标复刻完成';
+  document.getElementById('f2').textContent='六相 '+MAT[mi].n+' ｜ 零外链 '+SC.ext+' ｜ '+GEO.form_summary+' ｜ 999 协议 '+GEO.eval_v1.status+' ｜ 骨架 '+GEO.skeleton.verdict+' ｜ 9999 '+GEO.fusion.verdict+' ｜ 球面 '+GEO.sphere.ext_verdict+' ｜ 帧回读 '+GEO.frame.verdict+' ｜ 不得标复刻完成';
 }
 
 /* ---------- OBJ 导出 ---------- */
@@ -1333,6 +1367,10 @@ function drawFusion(){
   ctx.fillText('9999 只评价融合互证协议，非几何复刻度；几何 99.9% 仍不可达。',x0,y4+20);
   ctx.fillStyle=ACC;
   ctx.fillText('H1–H9 未解锁，实物账空缺，不得标复刻完成。',x0,y4+38);
+  ctx.fillStyle=GRN;
+  ctx.fillStyle=INK;
+  ctx.fillText('跨仓互补：帧回读 '+GEO.frame.verdict+' '+GEO.frame.pass_n+'/'+GEO.frame.check_n
+    +' · 内核契约 '+GEO.core.verdict+' · 登记册 '+GEO.registry.steps+' 步',x0,y4+78);
   ctx.fillStyle=GRN;
   ctx.fillText('球面升维 '+GEO.sphere.sphere.frames+' 帧 · '+GEO.sphere.ext_verdict+' '
     +GEO.sphere.ext_pass+'/'+GEO.sphere.ext_total+' ｜ 扰动候选 3/3 否决（单调假设被反例证伪）',x0,y4+58);

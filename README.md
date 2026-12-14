@@ -2,7 +2,7 @@
 
 > 制器尚象｜把一张线描三视图，按逐行实测反推成一份封闭网格，再用同一网格正交派生三视与单文件 3D。
 
-**GitHub: q1z2q3-debug/zhiqi-teapot-3d · 6 引擎 + 1 仲裁融合互证 · 球面认知投影 · 全量方法资产入仓 · 单文件 · 零外链 · 断网可开 · 自检 48/48（构建）· 52/52（页面运行时）· 骨架审核 PASS 9/9 · 999 冻结协议 PARTIAL 6/9（99.9% 未达）· 9999 协议 PARTIAL 33/44（75.0%）· 球面 extension PARTIAL 5/7 · 形制判据 16/29 PASS · 不得标复刻完成**
+**GitHub: q1z2q3-debug/zhiqi-teapot-3d · 6 引擎 + 1 仲裁 · 球面认知投影 · 跨仓帧回读 / 十道闸 · 全量方法资产入仓 · 单文件 · 零外链 · 断网可开 · 自检 48/48（构建）· 52/52（页面运行时）· 骨架审核 PASS 9/9 · 999 冻结协议 PARTIAL 6/9（99.9% 未达）· 9999 协议 PARTIAL 33/44（75.0%）· 帧回读 PASS 10/10 · 闸门 PASS 10/10 · 形制判据 16/29 PASS · 不得标复刻完成**
 
 ---
 
@@ -20,7 +20,7 @@
 | 网格 | 7838 v / 7920 f / 15684 e，边界边 0，四边面 96.061%，零面积面 0 |
 | 形制 | 宽高比 1.296（原稿 1.297）· 削角八方 8 主棱 · 正圆盖口直径 0.724 |
 | 壶嘴 | 严格圆锥台：轴 28° / 半锥角 25° / r 0.250→0.045，正截小圆口 |
-| 页面 | 1.98 MB 单文件 HTML，内嵌几何 / 底图 / 审计数据 / 40 笔描线 / 冻结协议 / 验收摘要 |
+| 页面 | 1.99 MB 单文件 HTML，内嵌几何 / 底图 / 审计数据 / 40 笔描线 / 冻结协议 / 验收摘要 |
 | 模式 | ①三维实体 ②拓扑线框 ③正交三视 ④反投影校验 ⑤壶嘴交界 ⑥复刻审计 ⑦莲花提梁 ⑧融合互证 |
 | 材质 | G 键六相，单变量原则（只换材质与装饰，视角光线写死） |
 
@@ -60,6 +60,7 @@
 │   ├── 17-融合互证引擎与9999协议.md v1.8 6+1 引擎 / 44 判据 / 冲突裁决
 │   ├── 18-360认知投影与饱满立体.md v1.8 36 帧 / 饱满度族 / 精确自交归因
 │   ├── 19-球面认知投影升维与扰动裁决.md v1.9 108 帧 / 扰动候选 / 反例证伪
+│   ├── 20-跨仓优势互补与帧回读突破.md v2.0 互补矩阵 / 尺子体检 / 十道闸
 │   └── screenshots/           七态验收截图
 ├── scripts/                   完整构建与验收链
 │   ├── _paths.py              项目根解析（clone 后即可跑）
@@ -80,6 +81,10 @@
 │   ├── fusion_engine.py       6 引擎 + 1 仲裁总线（E1–E7，44 判据）
 │   ├── make_fusion_image.py   360 环带 + 饱满度仪表 PNG
 │   ├── upgrade_sphere.py      球面 108 帧 + 扰动候选响应对照
+│   ├── frame_readback.js      渲染帧像素回读 + 判据体检（借上游元认知口径）
+│   ├── build_registry.py      构建链登记册（借 cases/registry.json）
+│   ├── core_checks.py         内核契约：顶点重算，不读上一版结论
+│   ├── gate_local.py          发布前十道闸（借 scripts/gate.py）
 │   ├── optimize_handle.py     坐标下降迭代（几何贴合度）+ scan_handle.py / scan2 结构扫描
 │   ├── build_html.py          几何 + 底图 + 审计数据 + 逐笔描线 → 单文件 3D HTML
 │   ├── make_compare.py        对照板 / 壶嘴详图 / 八态预览
@@ -114,11 +119,16 @@ python scripts/freeze_spec_v2.py  # 13. 冻结 9999 协议 v2（先冻结再打�
 python scripts/fusion_engine.py   # 14. 6 引擎 + 仲裁 → fusion_v2.json（44 判据）
 python scripts/make_fusion_image.py # 15. 360 环带与饱满度仪表 PNG
 python scripts/upgrade_sphere.py  # 16. 球面 108 帧 + 扰动候选 → sphere_v19.json
-python scripts/build_html.py      # 17. 几何 + 底图 + 审计 + 协议摘要 → 单文件 3D HTML
-node scripts/verify.js            # 18. 运行时自检 + 八态截图
-node scripts/verify2.js           # 19. OBJ / 六相 / 移动端
-python scripts/make_compare.py    # 20. 对照板 / 详图 / 八态预览
-python scripts/make_manifest.py   # 21. 全量同步清单（文件级 SHA-256，最后跑）
+node scripts/frame_readback.js    # 17. 帧像素回读 + 尺子体检 → frame_readback.json
+python scripts/build_registry.py  # 18. 构建链登记册
+python scripts/core_checks.py    # 19. 内核契约（顶点重算）
+python scripts/build_html.py      # 20. 几何 + 底图 + 审计 + 协议摘要 → 单文件 3D HTML
+node scripts/verify.js            # 21. 运行时自检 + 八态截图
+node scripts/verify2.js           # 22. OBJ / 六相 / 移动端
+python scripts/make_compare.py    # 23. 对照板 / 详图 / 八态预览
+# 收敛复跑：build_registry.py / core_checks.py（产物定稿后再登记）
+python scripts/make_manifest.py   # 24. 全量同步清单
+python scripts/gate_local.py     # 25. 发布前十道闸（含洁净沙箱 md5 复现）
 ```
 
 验收脚本默认用 `/usr/bin/google-chrome`，可用 `CHROME_PATH` 覆盖。PNG 出图需要中文字体（文泉驿或 Noto CJK）；HTML 产物不依赖本机字体。
@@ -130,6 +140,9 @@ python scripts/make_manifest.py   # 21. 全量同步清单（文件级 SHA-256�
 页面运行时自检  52/52
 形制判据        16/29 PASS
 球面 extension  PARTIAL 5/7 · 108 帧 · 扰动候选 3/3 否决
+帧回读          PASS 10/10 · 尺子体检 / 观测盲区 / 3 帧复渲
+内核契约        PASS 10/10 · 顶点重算 · 登记册 24 步
+发布闸门        PASS 10/10 · 洁净沙箱 md5 逐字节相同
 9999 融合互证   PARTIAL 33/44 · 75.0% · 距 99.99% 差 24.99 pt
 360 认知投影    36 帧 · IoU p05 0.9633 · 留一 p95 6.17% · 最坏 90°
 饱满度          凸包比 0.577 · AABB 填充 0.3225 · 球形度 0.3487
@@ -169,6 +182,8 @@ OBJ 越界引用    0
 **优势**：三视由同一网格正交派生；判据全部可复核而非肉眼；形制以复刻为准（宽高比、正圆盖口、8 主棱、严格圆锥台）；单变量六相、渲染证「象」线框证「形没漂」；单文件离线可开；交界用曲面求交生成腋线弧而非贴假线；**v1.1 把「构建自洽」与「形制正确」分账**，三格标定显式优化、参数卡 M/I/A 带区间、规格层与面轮廓度框架、硬边界 H1–H9 外显，偏差与被否稿都留痕。
 
 **不足**：软光栅近似不是物理渲染；**9999 融合互证协议仅 75.0%（PARTIAL 33/44）**、精确自交 4574 对分区归因未修、90° 最坏视角留一预测 6.17% > 2%；**999 冻结协议 PARTIAL 6/9（99.9% 未达）、形制判据仅 14/23 PASS、几何网格贴合度 52.663%**（标定残差、accuracy95、rim 偏差 FAIL，前两项归因原稿三格非等比，后两项是真实贴合差）；端口正圆与正视斜线严格正交下互斥，属几何取舍；**只有符号没有数值，不能当开模图**；轻量网格非 CAD 级曲面、z-buffer 未做；单案例复刻不是通用引擎。逐项状态见 [`docs/07-升级落地状态.md`](docs/07-升级落地状态.md)。
+
+**跨仓互补**：方法口径借上游 `zhiqi-shangxiang` 的 registry / gate / 全绿陷阱 / 内核整合 / 元认知审视报告，见 [`docs/20`](docs/20-跨仓优势互补与帧回读突破.md)；两仓并排不合并。
 
 **仓库地址**：https://github.com/q1z2q3-debug/zhiqi-teapot-3d（公开，master 分支；与上游 `zhiqi-shangxiang` 并排）。凭证不进仓、不进 remote URL。
 

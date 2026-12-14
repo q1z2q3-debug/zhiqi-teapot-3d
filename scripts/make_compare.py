@@ -91,7 +91,7 @@ for i, t in enumerate(remain):
     d.text((830, 1206 + i*23), t, font=f(14), fill=INK2, anchor="lm")
 
 d.line([(50, 1392), (W-50, 1392)], fill=LINE, width=1)
-d.text((60, 1408), "构建自检 48/48 ｜ 页面运行时 52/52 ｜ 骨架 PASS 9/9 ｜ 999 协议 PARTIAL ｜ 9999 协议 PARTIAL 33/44（75.0%）｜ 球面 extension PARTIAL 5/7 ｜ 形制判据 16/29 PASS ｜ 7838 v / 7920 f ｜ 边界边 0",
+d.text((60, 1408), "构建自检 48/48 ｜ 页面运行时 52/52 ｜ 骨架 PASS 9/9 ｜ 999 协议 PARTIAL ｜ 9999 协议 PARTIAL 33/44（75.0%）｜ 球面 PARTIAL 5/7 ｜ 帧回读 PASS 10/10 ｜ 闸门 PASS 10/10 ｜ 形制判据 16/29 PASS ｜ 7838 v / 7920 f ｜ 边界边 0",
        font=f(14), fill=INK, anchor="lm")
 d.text((W-60, 1408), "单文件 · 零外链 · 断网可开 ｜ 非工程开模图", font=f(14), fill=INK2, anchor="rm")
 im.save(OUT_CMP, "PNG")
@@ -134,6 +134,8 @@ lines = [
     "骨架审核 PASS 9/9 · 零面积面 0 · 漂移 0",
     "形制判据 16/29 PASS（FAIL 项如实外显）",
     "球面升维 108 帧 · 扰动候选 3/3 否决",
+    "跨仓互补：帧回读 10/10 · 内核契约 10/10",
+    "  登记册 24 步 · 发布闸门 10/10",
     "6 引擎 + 1 仲裁 · 9999 PARTIAL 33/44",
     "  360° 36 帧 · 留一 p95 6.17% · 最坏 90°",
     "  饱满度 凸包比 0.577 · 精确自交 4574 对",
