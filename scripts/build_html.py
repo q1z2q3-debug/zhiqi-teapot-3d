@@ -27,6 +27,7 @@ LED = json.load(open(str(ASSETS / "stroke_ledger.json")))
 SKEL = json.load(open(str(ASSETS / "skeleton_audit.json")))
 FUS = json.load(open(str(ASSETS / "fusion_v2.json")))
 SPEC2 = json.load(open(str(ASSETS / "evaluation-spec-v2.json")))
+SPH = json.load(open(str(ASSETS / "sphere_v19.json")))
 C = CALIB["calibration"]
 geo["audit"] = AUDIT
 geo["calib"] = dict(
@@ -134,6 +135,7 @@ geo["eval_spec"] = dict(protocol=SPEC["protocol"], status=SPEC["status"],
                         ledgers=SPEC["ledgers"], gate=SPEC["gate"])
 geo["skeleton"] = SKEL
 geo["fusion"] = FUS
+geo["sphere"] = SPH
 geo["spec2"] = dict(protocol=SPEC2["protocol"], target_pct=SPEC2["target_pct"],
                     engines=SPEC2["engines"], borrowed=SPEC2["borrowed_methods"],
                     created=SPEC2["created_tools"], locks=SPEC2["locks"])
@@ -143,6 +145,14 @@ geo["stroke_ledger"] = dict(counts=LED["counts"], disputed_count=LED["disputed_c
                             seal_hash=LED["seal_hash"], taxonomy=LED["taxonomy"])
 
 FORM_GATE += [
+    dict(name="球面认知投影升维（108 帧 extension）", gate="3 仰角 ×36 方位 / 7 项扩展判据",
+         measured=f"{SPH['sphere']['frames']} 帧 · 跨仰角 span p95 {SPH['sphere']['cross_elevation']['span_p95']} · 三环留一 p95 {[SPH['sphere']['rings'][str(e)]['leave_one']['p95'] for e in (-20,0,20)]}",
+         verdict=SPH["ext_verdict"],
+         note="evaluation-spec-v2 的 extension，不改阈值、不继承/不合并旧 44 条分数"),
+    dict(name="扰动候选裁决与反例证伪", gate="3/3 否决 + 单调假设可证伪",
+         measured=f"λ 0.98/0.95/0.90 → 自交 {[c['selfint'] for c in SPH['candidates']]} · 投影偏差 {[c['proj_mean_rel_pct'] for c in SPH['candidates']]}%",
+         verdict="PASS" if all(c["verdict"] == "否决替换" for c in SPH["candidates"]) else "FAIL",
+         note="单调假设被反例证伪，可证伪卡生效；候选一律否决替换，成品网格不动"),
     dict(name="9999 融合互证协议（v2）", gate="协议通过率 ≥ 99.99%",
          measured=f"{FUS['rate_pct']}% · {FUS['pass_n']}/{FUS['check_n']} · 距目标 {FUS['gap_pt']} pt",
          verdict=FUS["verdict"],
@@ -920,6 +930,23 @@ function auditHTML(){
   s+='<div class="note"><b>本轮推进</b>：lathe 端点 r≈0 的极点环由 seg 个重合顶点塌缩为单顶点，'
     +'消除 24 个零面积封口面；构建自检同步新增「零面积退化面 = 0」，4 处过期读数改为从 handle_params 动态取值。'
     +'骨架只属几何账，'+SK.ledger_note+'。</div>';
+  var SP=GEO.sphere;
+  s+='<h3>五之丙、球面认知投影升维（v1.9 · protocol extension）</h3>';
+  s+='<div class="note"><b>'+SP.ext_verdict+' '+SP.ext_pass+'/'+SP.ext_total+'</b> ｜ '+SP.note
+    +'。'+SP.sphere.frames+' 帧（仰角 '+SP.sphere.elevations.join('/')+'° × 方位 '+SP.sphere.azimuth
+    +'）· 跨仰角 span p95 '+SP.sphere.cross_elevation.span_p95+' · 三环留一 p95 '
+    +[-20,0,20].map(function(e){return SP.sphere.rings[String(e)].leave_one.p95;}).join(' / ')+'。</div>';
+  s+='<table><tr><th>扩展判据</th><th>实测</th><th>结论</th></tr>';
+  for(var z1=0;z1<SP.ext_checks.length;z1++)s+='<tr><td>'+SP.ext_checks[z1].name+'</td><td>'
+    +String(SP.ext_checks[z1].measured).replace(/</g,'‹').replace(/>/g,'›')+'</td><td>'
+    +gt(SP.ext_checks[z1].pass_?'PASS':'FAIL')+'</td></tr>';
+  s+='</table><table><tr><th>扰动候选</th><th>自交对</th><th>投影偏差%</th><th>裁决</th></tr>';
+  for(var z2=0;z2<SP.candidates.length;z2++){
+    var C=SP.candidates[z2];
+    s+='<tr><td>'+C.name+' λ='+C.lam+'</td><td>'+C.selfint+'</td><td>'+C.proj_mean_rel_pct
+      +'</td><td>'+C.verdict+'</td></tr>';
+  }
+  s+='</table><div class="note">'+SP.response.note+'。'+SP.honest.note+'</div>';
   s+='<h3>六、硬边界 H1–H9（不可突破，原样外显）</h3><div class="hb">';
   for(var b=0;b<HB.length;b++){var h=HB[b];s+='<div><b>'+h.id+' '+h.name+'</b> — '+h.desc+'</div>';}
   s+='</div><div class="note">本页数据由 scripts/calibrate.py 与 scripts/audit.py 离线真算后内联，页面只读展示，不进渲染循环。'
@@ -993,13 +1020,13 @@ function updateHud(){
   else if(mode==='spout')h.textContent='⑤ 壶嘴交界 · 圆锥台纵剖放大\n局部 3D 随拖拽旋转 · F 键直达\n轴 28° / 半锥角 25° · 根部 20/20 内埋 0.025';
   else if(mode==='audit')h.textContent='复刻审计 · '+GEO.form_summary+'\n999 协议 '+GEO.eval_v1.status+' '+GEO.eval_v1.pass_n+'/'+GEO.eval_v1.check_n+' · 骨架审核 '+GEO.skeleton.verdict+' '+GEO.skeleton.pass_n+'/'+GEO.skeleton.check_n+' · 不得标复刻完成';
   else if(mode==='fusion')h.textContent='⑧ 融合互证 · '+GEO.fusion.verdict+' '+GEO.fusion.pass_n+'/'+GEO.fusion.check_n
-    +'\n9999 协议 '+GEO.fusion.rate_pct+'% / '+GEO.fusion.target_pct+'% · 6 引擎 + 1 仲裁 · 360° 认知投影';
+    +'\n9999 协议 '+GEO.fusion.rate_pct+'% / '+GEO.fusion.target_pct+'% · 6 引擎 + 1 仲裁 · 球面 '+GEO.sphere.sphere.frames+' 帧投影';
   else if(mode==='handle')h.textContent='⑦ 莲花提梁 · 全局 '+GEO.handle_score.score_pct+'% / 冻结协议 '+GEO.eval_v1.status+' '+GEO.eval_v1.pass_n+'/'+GEO.eval_v1.check_n+'\n'+GEO.handle_strokes.count+' 笔 S/V/G/C 分类 · 几何贴合 '+GEO.handle_score.grid_score_pct+'% · 99.9% 未达不宣称';
   else h.textContent='反投影校验 · 原稿裁图半透明衬底\n红线为网格投影，仅供目检落位';
 }
 function updateFoot(){
   document.getElementById('f1').textContent='自检 '+SC.ok+'/'+SC.total+' ｜ '+SC.V+' v / '+SC.F+' f / '+SC.E+' e ｜ 边界边 '+SC.BND+' ｜ 四边面 '+(SC.QUAD/SC.F*100).toFixed(1)+'%';
-  document.getElementById('f2').textContent='六相 '+MAT[mi].n+' ｜ 零外链 '+SC.ext+' ｜ '+GEO.form_summary+' ｜ 999 协议 '+GEO.eval_v1.status+' ｜ 骨架 '+GEO.skeleton.verdict+' ｜ 9999 '+GEO.fusion.verdict+' ｜ 不得标复刻完成';
+  document.getElementById('f2').textContent='六相 '+MAT[mi].n+' ｜ 零外链 '+SC.ext+' ｜ '+GEO.form_summary+' ｜ 999 协议 '+GEO.eval_v1.status+' ｜ 骨架 '+GEO.skeleton.verdict+' ｜ 9999 '+GEO.fusion.verdict+' ｜ 球面 '+GEO.sphere.ext_verdict+' ｜ 不得标复刻完成';
 }
 
 /* ---------- OBJ 导出 ---------- */
@@ -1256,7 +1283,8 @@ function drawFusion(){
     ctx.fillText('IoU p05 '+P.iou_p05+' ｜ 面积 CV '+P.area_cv+' ｜ 留一 p95 '+(P.blind_leave_one_out.rel_err_p95*100).toFixed(3)+'%',20,y+20);
     ctx.fillText('精确自交 '+F.self_intersection.intersect_pairs+' 对（①提梁 '+F.self_intersection.by_part['1']+' / ②莲瓣 '+F.self_intersection.by_part['2']+'）',20,y+40);
     ctx.fillText('升维候选差 '+F.candidate.mean_rel_pct+'% → 裁决否决，成品不改',20,y+60);
-    ctx.fillStyle=ACC;ctx.fillText('9999 只评价协议，非几何复刻度；几何 99.9% 仍不可达，不得标复刻完成',20,y+82);
+    ctx.fillStyle=GRN;ctx.fillText('球面 '+F.sphere.frames+' 帧 · 扰动候选 3/3 否决 · 成品未改',20,y+82);
+    ctx.fillStyle=ACC;ctx.fillText('9999 只评价协议，非几何复刻度；几何 99.9% 仍不可达，不得标复刻完成',20,y+102);
     return;
   }
   // 桌面右栏
@@ -1305,6 +1333,9 @@ function drawFusion(){
   ctx.fillText('9999 只评价融合互证协议，非几何复刻度；几何 99.9% 仍不可达。',x0,y4+20);
   ctx.fillStyle=ACC;
   ctx.fillText('H1–H9 未解锁，实物账空缺，不得标复刻完成。',x0,y4+38);
+  ctx.fillStyle=GRN;
+  ctx.fillText('球面升维 '+GEO.sphere.sphere.frames+' 帧 · '+GEO.sphere.ext_verdict+' '
+    +GEO.sphere.ext_pass+'/'+GEO.sphere.ext_total+' ｜ 扰动候选 3/3 否决（单调假设被反例证伪）',x0,y4+58);
   ctx.fillStyle=INK;ctx.font=F12;
   ctx.fillText('离线真算 · 数据内联自 fusion_v2.json ｜ 脚本 fusion_engine.py / make_fusion_image.py ｜ 零外链',x0,H-bot-6);
 }
