@@ -1,23 +1,23 @@
-# 全量同步清单（v2.1）
+# 全量同步清单（v2.2）
 
 > 由 `scripts/make_manifest.py` 生成；文件级 SHA-256 供第三方核对完整性。
-> 共 **133** 个文件、**17.86 MB**。
+> 共 **138** 个文件、**16.67 MB**。
 
 ## 分类汇总
 
 | 类别 | 文件数 | 字节 |
 | --- | --- | --- |
-| 产物 / 只读数据 | 27 | 5544300 |
-| 代码 / 能力单元 | 31 | 2354704 |
+| 产物 / 只读数据 | 28 | 5695359 |
+| 代码 / 能力单元 | 31 | 377440 |
 | 存疑另库 | 8 | 6332055 |
-| 方法文档 | 22 | 166375 |
+| 方法文档 | 23 | 173112 |
 | 来源留痕 | 26 | 1207873 |
-| 根配置 / 清单 | 6 | 42429 |
-| 验收截图 | 13 | 3076188 |
+| 根配置 / 清单 | 6 | 45058 |
+| 验收截图 | 16 | 3644400 |
 
 ## 同步范围
 
-**纳入**：本项目自建脚本与能力单元（含 6 引擎 + 1 仲裁、帧回读、内核契约、发布闸门）；方法内核 / 元认知 / 自检体系文档；用户侧需求指令谱与版本演化；专家指导研究成果；上游方法摘要与来源标注；全部产物、验收截图、存疑另库留痕；根配置与依赖清单。
+**纳入**：本项目自建脚本与能力单元（含 6 引擎 + 1 仲裁、帧回读、内核契约、发布闸门、自创手提把）；方法内核 / 元认知 / 自检体系文档；用户侧需求指令谱与版本演化；专家指导研究成果；上游方法摘要与来源标注；全部产物、验收截图、存疑另库留痕；根配置与依赖清单。
 
 **不纳入**：平台系统提示词、内置技能与工具清单、调用参数与委托原文、内部规则与架构不在同步范围。
 
@@ -26,9 +26,9 @@
 | 路径 | 字节 | SHA-256 | 类别 |
 | --- | --- | --- | --- |
 | `.gitignore` | 181 | `bf19fa7dd95eccc8…` | 根配置 / 清单 |
-| `CHANGELOG.md` | 22637 | `b1b20d1a67d17b24…` | 根配置 / 清单 |
+| `CHANGELOG.md` | 24387 | `8550094d12af0f72…` | 根配置 / 清单 |
 | `LICENSE` | 1246 | `7a4f3c48149d7b41…` | 根配置 / 清单 |
-| `README.md` | 17994 | `03f3e12880732c5c…` | 根配置 / 清单 |
+| `README.md` | 18873 | `f77188097355de53…` | 根配置 / 清单 |
 | `archive/README.md` | 1418 | `e72699db24fd855b…` | 存疑另库 |
 | `archive/draw_engineering.py` | 6885 | `04f4562a0015b2d7…` | 存疑另库 |
 | `archive/draw_lid_detail.py` | 8690 | `83eb48b313e4d77e…` | 存疑另库 |
@@ -39,12 +39,13 @@
 | `archive/早期工程图/般若自在烧壶_五态预览.png` | 457167 | `bdd4c9252ef40056…` | 存疑另库 |
 | `assets/audit.json` | 4457 | `c5de7b28d8353fef…` | 产物 / 只读数据 |
 | `assets/calibration.json` | 77447 | `827d0484cc5ea01d…` | 产物 / 只读数据 |
-| `assets/chain_registry.json` | 9745 | `58837e0d339ce495…` | 产物 / 只读数据 |
+| `assets/chain_registry.json` | 10111 | `201188cf9773f6c6…` | 产物 / 只读数据 |
 | `assets/core_checks.json` | 1733 | `6cab7afa4dc3e99a…` | 产物 / 只读数据 |
+| `assets/design_handle.json` | 7245 | `2241c6d82b390abc…` | 产物 / 只读数据 |
 | `assets/eval_v1.json` | 2311 | `be9022770ec14e98…` | 产物 / 只读数据 |
 | `assets/evaluation-spec-v1.json` | 4799 | `5dd88e58e89c5a44…` | 产物 / 只读数据 |
 | `assets/evaluation-spec-v2.json` | 4344 | `5fe65c46ef66a323…` | 产物 / 只读数据 |
-| `assets/frame_readback.json` | 5337 | `9dcad8012951e7d5…` | 产物 / 只读数据 |
+| `assets/frame_readback.json` | 5337 | `6893508489e6fe0c…` | 产物 / 只读数据 |
 | `assets/fusion_v2.json` | 15605 | `5782b1b24099158a…` | 产物 / 只读数据 |
 | `assets/geom.json` | 1096135 | `053ebcf7ce437b95…` | 产物 / 只读数据 |
 | `assets/geom_decomp.json` | 1470 | `d0fbed504c6cf822…` | 产物 / 只读数据 |
@@ -58,11 +59,11 @@
 | `assets/sphere_v19.json` | 17880 | `ab4279e22ba46fae…` | 产物 / 只读数据 |
 | `assets/stroke_disputed.json` | 3473 | `50020d032b66f5ac…` | 产物 / 只读数据 |
 | `assets/stroke_ledger.json` | 8332 | `efeaab8facce8287…` | 产物 / 只读数据 |
-| `assets/般若自在烧壶_八态预览.png` | 929948 | `90e1088b99dc993e…` | 产物 / 只读数据 |
-| `assets/般若自在烧壶_壶嘴交界详图.png` | 168023 | `e090b4bdbd516ce5…` | 产物 / 只读数据 |
-| `assets/般若自在烧壶_形制差别对照板.png` | 526428 | `e73abba7f29a12d4…` | 产物 / 只读数据 |
+| `assets/般若自在烧壶_九态预览.png` | 1049936 | `93a514d7285a1e10…` | 产物 / 只读数据 |
+| `assets/般若自在烧壶_壶嘴交界详图.png` | 174823 | `db54db69393ee65b…` | 产物 / 只读数据 |
+| `assets/般若自在烧壶_形制差别对照板.png` | 527001 | `e46b221adcbb9786…` | 产物 / 只读数据 |
 | `assets/般若自在烧壶_拓扑线框三视图.png` | 213066 | `ff01119ba76f1f2a…` | 产物 / 只读数据 |
-| `assets/般若自在烧壶_拓扑线框三视图与3D.html` | 2002645 | `3088a4ec647c1c6d…` | 产物 / 只读数据 |
+| `assets/般若自在烧壶_拓扑线框三视图与3D.html` | 2018732 | `b125c7ddd85dd14e…` | 产物 / 只读数据 |
 | `assets/般若自在烧壶_融合互证360环带.png` | 167742 | `08c10f78faede7d6…` | 产物 / 只读数据 |
 | `docs/00-专家指导方案.md` | 43586 | `bc4ae583d601d4b8…` | 方法文档 |
 | `docs/01-设计优势与不足.md` | 8759 | `3c873b87d19b9725…` | 方法文档 |
@@ -71,34 +72,38 @@
 | `docs/04-壶嘴圆锥台复刻.md` | 1961 | `fde3bb1630584d43…` | 方法文档 |
 | `docs/05-接口契约.md` | 2191 | `bc8243e38f57687a…` | 方法文档 |
 | `docs/06-规格卡.md` | 3618 | `065fe999e50da9b1…` | 方法文档 |
-| `docs/07-升级落地状态.md` | 13329 | `9810ed013f41c2fa…` | 方法文档 |
+| `docs/07-升级落地状态.md` | 14232 | `2cc971d545dafb01…` | 方法文档 |
 | `docs/08-莲花提梁复刻.md` | 4856 | `80e8948005dcab57…` | 方法文档 |
 | `docs/09-逐笔复刻与装壶适配.md` | 7014 | `50fb40750af78e77…` | 方法文档 |
 | `docs/10-莲花复刻99门槛与迭代.md` | 6461 | `a73d0710f26859d4…` | 方法文档 |
 | `docs/11-999冻结协议落地.md` | 7588 | `119bd40b3e017be3…` | 方法文档 |
 | `docs/12-骨架审核与推进.md` | 6173 | `8b7ea2bc8ae92603…` | 方法文档 |
 | `docs/13-方法内核与认知诚实.md` | 5384 | `70af18faf8c4e86b…` | 方法文档 |
-| `docs/14-能力单元与复现工作流.md` | 7141 | `a52f10110cbf8658…` | 方法文档 |
-| `docs/15-需求指令谱与版本演化.md` | 5563 | `a1209a59358be4f4…` | 方法文档 |
+| `docs/14-能力单元与复现工作流.md` | 7305 | `619bf3bcdc0f1120…` | 方法文档 |
+| `docs/15-需求指令谱与版本演化.md` | 5819 | `33bb57f729aa3a65…` | 方法文档 |
 | `docs/16-元认知与自检体系.md` | 5144 | `719ebc27a649fc45…` | 方法文档 |
 | `docs/17-融合互证引擎与9999协议.md` | 7495 | `a2b4a2ca73ea4bcb…` | 方法文档 |
 | `docs/18-360认知投影与饱满立体.md` | 4470 | `a352295c08ffb5c5…` | 方法文档 |
 | `docs/19-球面认知投影升维与扰动裁决.md` | 5043 | `61fcc5c0dc5c1804…` | 方法文档 |
-| `docs/20-跨仓优势互补与帧回读突破.md` | 8838 | `470a91d8ff687b80…` | 方法文档 |
+| `docs/20-跨仓优势互补与帧回读突破.md` | 8838 | `d0db348abd28d6c5…` | 方法文档 |
 | `docs/21-莲花纹饰缩比与对称居中.md` | 5211 | `fff772cad10bef2c…` | 方法文档 |
+| `docs/22-自创第三款手提把与三款并置.md` | 5414 | `f2b6b60f8abbc26c…` | 方法文档 |
 | `docs/figures/fig_roadmap.png` | 244162 | `23e082c584056c21…` | 验收截图 |
 | `docs/figures/fig_speclayer.png` | 169571 | `ba16299a419ed8a0…` | 验收截图 |
-| `docs/screenshots/shot_audit.png` | 306626 | `395e7b8572020e22…` | 验收截图 |
-| `docs/screenshots/shot_back.png` | 350622 | `2d8a5509cf0c0f09…` | 验收截图 |
-| `docs/screenshots/shot_eval999.png` | 329694 | `99648980f13ebb57…` | 验收截图 |
-| `docs/screenshots/shot_fusion.png` | 261877 | `f9826203ecf88975…` | 验收截图 |
-| `docs/screenshots/shot_handle.png` | 253022 | `97d5a243a27f7b5d…` | 验收截图 |
-| `docs/screenshots/shot_mobile.png` | 209243 | `a484d6ab8cdfbd98…` | 验收截图 |
-| `docs/screenshots/shot_skeleton.png` | 283965 | `06d8ef263c1771f6…` | 验收截图 |
-| `docs/screenshots/shot_solid.png` | 132054 | `cde55b472ad81df9…` | 验收截图 |
-| `docs/screenshots/shot_spout.png` | 204207 | `7b559e4bf5185df5…` | 验收截图 |
-| `docs/screenshots/shot_views.png` | 184543 | `9d0d7af0ce1d76c6…` | 验收截图 |
-| `docs/screenshots/shot_wire.png` | 146602 | `c0b417c0f704d5a4…` | 验收截图 |
+| `docs/screenshots/shot_audit.png` | 310609 | `951e83b87a7cc360…` | 验收截图 |
+| `docs/screenshots/shot_back.png` | 354544 | `4af2062ddaee7f5f…` | 验收截图 |
+| `docs/screenshots/shot_design_overlay.png` | 142081 | `c95513e7dea3d2fe…` | 验收截图 |
+| `docs/screenshots/shot_eval999.png` | 333384 | `e571455d3d65b5bd…` | 验收截图 |
+| `docs/screenshots/shot_fusion.png` | 266029 | `b6d6470f568df5fc…` | 验收截图 |
+| `docs/screenshots/shot_handle.png` | 256931 | `71ae930b0b98b13e…` | 验收截图 |
+| `docs/screenshots/shot_handles.png` | 199576 | `60bc18590da9ff6f…` | 验收截图 |
+| `docs/screenshots/shot_handles_hidden.png` | 185278 | `26151945044727d5…` | 验收截图 |
+| `docs/screenshots/shot_mobile.png` | 210764 | `e765b73ab74c685d…` | 验收截图 |
+| `docs/screenshots/shot_skeleton.png` | 287598 | `8f89761ae55712fe…` | 验收截图 |
+| `docs/screenshots/shot_solid.png` | 136025 | `e8662d6fb99351d0…` | 验收截图 |
+| `docs/screenshots/shot_spout.png` | 207756 | `a66b3a72dbf10328…` | 验收截图 |
+| `docs/screenshots/shot_views.png` | 188744 | `0d2507581db5f525…` | 验收截图 |
+| `docs/screenshots/shot_wire.png` | 151348 | `93694b1efa163686…` | 验收截图 |
 | `package.json` | 347 | `8ac4356b7cdb6d44…` | 根配置 / 清单 |
 | `reference/README.md` | 2451 | `c084e5851b18e95e…` | 来源留痕 |
 | `reference/cases__bodhi__README.md` | 8879 | `a79fd7139cc49bfb…` | 来源留痕 |
@@ -127,26 +132,26 @@
 | `reference/参考图/CMP_20261214004529243_57f54007.png` | 76210 | `83838e0ab44cbeb2…` | 来源留痕 |
 | `reference/参考图/CMP_20261214004529608_358cfa92.png` | 190214 | `2c0dc9cf9e4e64d9…` | 来源留痕 |
 | `requirements.txt` | 24 | `48bfe14efbd39394…` | 根配置 / 清单 |
-| `scripts/_check.js` | 1996192 | `ac4af2db0fa710a7…` | 代码 / 能力单元 |
 | `scripts/_paths.py` | 953 | `74bcfee028bb290a…` | 代码 / 能力单元 |
 | `scripts/audit.py` | 15847 | `70d7c57da5505cc8…` | 代码 / 能力单元 |
 | `scripts/audit_skeleton.py` | 13050 | `ea43df2d94fe69e7…` | 代码 / 能力单元 |
 | `scripts/build_geom.py` | 59470 | `138d48629d443a61…` | 代码 / 能力单元 |
-| `scripts/build_html.py` | 92078 | `0a96cd3b6644177a…` | 代码 / 能力单元 |
-| `scripts/build_registry.py` | 7048 | `43b179f0115f266d…` | 代码 / 能力单元 |
+| `scripts/build_html.py` | 100986 | `38c4210100ceb8dd…` | 代码 / 能力单元 |
+| `scripts/build_registry.py` | 7160 | `1c2352decb10afe2…` | 代码 / 能力单元 |
 | `scripts/calibrate.py` | 7399 | `968d21fcc4229795…` | 代码 / 能力单元 |
 | `scripts/classify_strokes.py` | 5111 | `4eddaba7c0fb8fd3…` | 代码 / 能力单元 |
 | `scripts/core_checks.py` | 4944 | `2e9963acf5f269d4…` | 代码 / 能力单元 |
 | `scripts/decompose_geom.py` | 7627 | `9c0483b4f8983dae…` | 代码 / 能力单元 |
+| `scripts/design_handle.py` | 9119 | `80f709bd657f8777…` | 代码 / 能力单元 |
 | `scripts/extract_strokes.py` | 3551 | `d280e495275536a2…` | 代码 / 能力单元 |
 | `scripts/frame_readback.js` | 9710 | `2bd7505c3b2b6f3a…` | 代码 / 能力单元 |
 | `scripts/freeze_spec.py` | 6060 | `a672018f8b96add2…` | 代码 / 能力单元 |
 | `scripts/freeze_spec_v2.py` | 5195 | `4af53e4c415f5b1b…` | 代码 / 能力单元 |
 | `scripts/fusion_engine.py` | 25852 | `bd8e4cc500557e0d…` | 代码 / 能力单元 |
 | `scripts/gate_local.py` | 8603 | `4057e8547e8c0e83…` | 代码 / 能力单元 |
-| `scripts/make_compare.py` | 8526 | `27676d7929d12c98…` | 代码 / 能力单元 |
+| `scripts/make_compare.py` | 8820 | `ebcf69be72540b5f…` | 代码 / 能力单元 |
 | `scripts/make_fusion_image.py` | 6775 | `08e9f96df7614802…` | 代码 / 能力单元 |
-| `scripts/make_manifest.py` | 4502 | `2d59e3b3401fb7a3…` | 代码 / 能力单元 |
+| `scripts/make_manifest.py` | 4520 | `1ca8d478ea0981cc…` | 代码 / 能力单元 |
 | `scripts/measure_diff.py` | 3380 | `d3ce1b17dbd28fce…` | 代码 / 能力单元 |
 | `scripts/measure_handle.py` | 12178 | `66f7554106a3e1a5…` | 代码 / 能力单元 |
 | `scripts/optimize_handle.py` | 4573 | `7fbc0274738093ee…` | 代码 / 能力单元 |
@@ -155,14 +160,14 @@
 | `scripts/scan_handle.py` | 1461 | `c107cb35c1223b6b…` | 代码 / 能力单元 |
 | `scripts/score_handle.py` | 9607 | `da1de3969460b377…` | 代码 / 能力单元 |
 | `scripts/upgrade_sphere.py` | 10449 | `28fde43199546049…` | 代码 / 能力单元 |
-| `scripts/verify.js` | 3487 | `42c994efb09e5dc4…` | 代码 / 能力单元 |
+| `scripts/verify.js` | 3964 | `9c280125eeb8ebc9…` | 代码 / 能力单元 |
 | `scripts/verify2.js` | 2709 | `d6bffcbb672375df…` | 代码 / 能力单元 |
 | `scripts/verify_eval.py` | 10769 | `55bdd1adf3e5f500…` | 代码 / 能力单元 |
 
 ## 复现
 
 ```bash
-python scripts/make_manifest.py   # 25. 重算全量清单
+python scripts/make_manifest.py   # 26. 重算全量清单
 git status --short               # 应为空（清单自洽）
 ```
 

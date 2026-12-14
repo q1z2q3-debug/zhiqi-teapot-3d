@@ -29,12 +29,21 @@ fs.mkdirSync(SHOT_DIR, { recursive: true });
     panel: document.getElementById('panel').textContent.slice(0, 120)
   }));
   console.log(JSON.stringify(info, null, 2));
-  for (const m of ['solid', 'wire', 'views', 'back', 'spout', 'audit', 'handle', 'fusion']) {
+  for (const m of ['solid', 'wire', 'views', 'back', 'spout', 'audit', 'handle', 'fusion', 'handles']) {
     await page.click('#modes button[data-m="' + m + '"]');
     await new Promise(r => setTimeout(r, 700));
     await page.screenshot({ path: path.join(SHOT_DIR, 'shot_' + m + '.png') });
   }
+  // v2.2：新创款可隐藏 + ① 态叠加预览，各留一张证据截图
+  await page.click('#bHide');
+  await new Promise(r => setTimeout(r, 400));
+  await page.screenshot({ path: path.join(SHOT_DIR, 'shot_handles_hidden.png') });
+  await page.click('#bHide');
   await page.click('#modes button[data-m="solid"]');
+  await page.keyboard.press('v');
+  await new Promise(r => setTimeout(r, 400));
+  await page.screenshot({ path: path.join(SHOT_DIR, 'shot_design_overlay.png') });
+  await page.keyboard.press('v');
   for (let i = 0; i < 3; i++) { await page.click('#bG'); await new Promise(r => setTimeout(r, 250)); }
   await page.click('#bO');
   await new Promise(r => setTimeout(r, 300));

@@ -33,10 +33,11 @@ STEPS = [
     ("build_registry.py", "构建链登记册", "协议层", "chain_registry.json"),
     ("core_checks.py", "内核契约（顶点重算）", "几何账", "core_checks.json"),
     ("ornament_v21.py", "纹饰缩比 / 对称居中观测（对比上一版）", "观测 extension", "ornament_v21.json"),
-    ("build_html.py", "单文件 3D HTML（八态）", "交付层", "般若自在烧壶_拓扑线框三视图与3D.html"),
-    ("verify.js", "运行时自检 + 八态截图", "交付层", None),
+    ("design_handle.py", "自创第三款手提把（尚象棱提梁）", "设计层 D", "design_handle.json"),
+    ("build_html.py", "单文件 3D HTML（九态）", "交付层", "般若自在烧壶_拓扑线框三视图与3D.html"),
+    ("verify.js", "运行时自检 + 九态截图", "交付层", None),
     ("verify2.js", "OBJ / 六相 / 移动端", "交付层", None),
-    ("make_compare.py", "对照板 / 详图 / 八态预览", "交付层", "般若自在烧壶_八态预览.png"),
+    ("make_compare.py", "对照板 / 详图 / 九态预览", "交付层", "般若自在烧壶_九态预览.png"),
     ("gate_local.py", "发布前总闸门", "协议层", "gate_v20.json"),
 ]
 

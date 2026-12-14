@@ -32,6 +32,7 @@ FRB = json.load(open(str(ASSETS / "frame_readback.json")))
 CORE = json.load(open(str(ASSETS / "core_checks.json")))
 REG = json.load(open(str(ASSETS / "chain_registry.json")))
 ORN = json.load(open(str(ASSETS / "ornament_v21.json")))
+DH = json.load(open(str(ASSETS / "design_handle.json")))
 C = CALIB["calibration"]
 geo["audit"] = AUDIT
 geo["calib"] = dict(
@@ -143,6 +144,7 @@ geo["sphere"] = SPH
 geo["frame"] = FRB
 geo["core"] = CORE
 geo["ornament"] = ORN
+geo["design_handle"] = DH
 geo["registry"] = dict(schema=REG["schema"], note=REG["note"], upstream=REG["upstream"],
                        steps=len(REG["steps"]), protocols=[p["name"] for p in REG["protocols"]],
                        badges=REG["badges"], gate=REG["gate"])
@@ -236,7 +238,7 @@ body.dark #modes{background:rgba(17,26,33,.92)}
   padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
 #modes button[aria-pressed=true]{background:var(--ink);color:#fbf8ef}
 body.dark #modes button[aria-pressed=true]{background:#37b3a8;color:#08151c}
-#tools{position:fixed;right:16px;top:12px;z-index:8;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:38vw}
+#tools{position:fixed;right:16px;top:48px;z-index:8;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:38vw}
 #tools button{border:1px solid var(--line);background:rgba(255,253,246,.92);color:var(--ink);
   font:inherit;font-size:11.5px;padding:5px 9px;border-radius:8px;cursor:pointer;white-space:nowrap}
 body.dark #tools button{background:rgba(17,26,33,.92);color:#cfe0e8}
@@ -277,7 +279,8 @@ body.dark footer{background:rgba(17,26,33,.94)}
 @media(max-width:820px){
   #audit{top:78px;max-height:calc(100vh - 122px);padding:12px;font-size:11px}
   header{left:10px;top:8px}h1{font-size:15px}header p{display:none}
-  #modes{top:42px}#modes button{font-size:10.5px;padding:5px 7px}
+  #modes{top:42px;left:8px;transform:none;width:calc(100vw - 16px);max-width:none;
+    overflow-x:auto;justify-content:flex-start}#modes button{font-size:10.5px;padding:5px 7px;flex:0 0 auto}
   #tools{top:6px;right:8px;max-width:62vw;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
   #tools button{flex:0 0 auto;font-size:10px;padding:4px 6px}
   #panel{right:8px;left:8px;width:auto;bottom:44px;max-height:42vh}
@@ -298,6 +301,7 @@ body.dark footer{background:rgba(17,26,33,.94)}
   <button data-m="audit" aria-pressed="false">⑥ 复刻审计</button>
   <button data-m="handle" aria-pressed="false">⑦ 莲花提梁</button>
   <button data-m="fusion" aria-pressed="false">⑧ 融合互证</button>
+  <button data-m="handles" aria-pressed="false">⑨ 手提把三款</button>
 </div>
 <div id="tools">
   <button id="bG">六相 G</button>
@@ -306,6 +310,7 @@ body.dark footer{background:rgba(17,26,33,.94)}
   <button id="bS">OBJ S</button>
   <button id="bSpin">暂停旋转</button>
   <button id="bR">复位 R</button>
+  <button id="bHide">隐藏新创款 B</button>
 </div>
 <div id="insc">般若自在烧壶<small>铭文 · 叠加层不进网格</small></div>
 <div id="hud"></div>
@@ -339,6 +344,7 @@ var MAT = [
 var cvs = document.getElementById('c'), ctx = cvs.getContext('2d');
 var W=0,H=0,DPR=1, S=1, OX=0, OY=0, baseSc=1, topPad=70, botPad=46, DW=1440, DH=1486;
 var mode='solid', mi=0, yaw=0.40, pitch=0.16, zoom=1, spin=true, showPanel=false, showImg=false;
+var showDesign=true, overlayDesign=false;
 var IMGEL={};
 for (var k in IMG){ var im=new Image(); im.src=IMG[k]; IMGEL[k]=im; }
 
@@ -1081,12 +1087,15 @@ function updateHud(){
   else if(mode==='audit')h.textContent='复刻审计 · '+GEO.form_summary+'\n999 协议 '+GEO.eval_v1.status+' '+GEO.eval_v1.pass_n+'/'+GEO.eval_v1.check_n+' · 骨架审核 '+GEO.skeleton.verdict+' '+GEO.skeleton.pass_n+'/'+GEO.skeleton.check_n+' · 不得标复刻完成';
   else if(mode==='fusion')h.textContent='⑧ 融合互证 · '+GEO.fusion.verdict+' '+GEO.fusion.pass_n+'/'+GEO.fusion.check_n
     +'\n9999 协议 '+GEO.fusion.rate_pct+'% / '+GEO.fusion.target_pct+'% · 6 引擎 + 1 仲裁 · 球面 '+GEO.sphere.sphere.frames+' 帧投影';
+  else if(mode==='handles')h.textContent='⑨ 手提把三款 · 原两款保留 + 自创款'
+    +'\n新创款 '+(showDesign?'已开栏':'已隐藏')+'（B 切换）· ① 态 V 叠加预览 · 主网格不变';
   else if(mode==='handle')h.textContent='⑦ 莲花提梁 · 全局 '+GEO.handle_score.score_pct+'% / 冻结协议 '+GEO.eval_v1.status+' '+GEO.eval_v1.pass_n+'/'+GEO.eval_v1.check_n+'\n'+GEO.handle_strokes.count+' 笔 S/V/G/C 分类 · 几何贴合 '+GEO.handle_score.grid_score_pct+'% · 99.9% 未达不宣称';
   else h.textContent='反投影校验 · 原稿裁图半透明衬底\n红线为网格投影，仅供目检落位';
 }
 function updateFoot(){
   document.getElementById('f1').textContent='自检 '+SC.ok+'/'+SC.total+' ｜ '+SC.V+' v / '+SC.F+' f / '+SC.E+' e ｜ 边界边 '+SC.BND+' ｜ 四边面 '+(SC.QUAD/SC.F*100).toFixed(1)+'%';
-  document.getElementById('f2').textContent='六相 '+MAT[mi].n+' ｜ 零外链 '+SC.ext+' ｜ '+GEO.form_summary+' ｜ 999 协议 '+GEO.eval_v1.status+' ｜ 骨架 '+GEO.skeleton.verdict+' ｜ 9999 '+GEO.fusion.verdict+' ｜ 球面 '+GEO.sphere.ext_verdict+' ｜ 帧回读 '+GEO.frame.verdict+' ｜ 不得标复刻完成';
+  document.getElementById('f2').textContent='六相 '+MAT[mi].n+' ｜ 零外链 '+SC.ext+' ｜ '+GEO.form_summary+' ｜ 999 协议 '+GEO.eval_v1.status+' ｜ 骨架 '+GEO.skeleton.verdict+' ｜ 9999 '+GEO.fusion.verdict+' ｜ 球面 '+GEO.sphere.ext_verdict+' ｜ 帧回读 '+GEO.frame.verdict+' ｜ ⑨ 三款 '+(showDesign?'显示':'隐藏')
+    +(overlayDesign?' · 叠加预览':'')+' ｜ 不得标复刻完成';
 }
 
 /* ---------- OBJ 导出 ---------- */
@@ -1407,6 +1416,165 @@ function drawFusion(){
   ctx.fillText('离线真算 · 数据内联自 fusion_v2.json ｜ 脚本 fusion_engine.py / make_fusion_image.py ｜ 零外链',x0,H-bot-6);
 }
 
+/* ---------- ⑨ 手提把三款（原两款保留 + 自创款可隐藏） ---------- */
+function drawHandles(){
+  var mob=innerWidth<820, pad=mob?92:74, bot=46;
+  var cols=showDesign?(mob?1:3):2;
+  var rows=showDesign?(mob?3:1):(mob?2:1);
+  var cw=(W-40)/cols, ch=(H-pad-bot-56)/rows;
+  var INK='#33322f', INK2='#78746b', ACC='#a8482f', GRN='#2f6f5e';
+  ctx.fillStyle=INK;ctx.font='19px "WenQuanYi Micro Hei",serif';ctx.textAlign='left';
+  ctx.fillText('⑨ 手提把三款 · 原两款保留 / 自创款新开一栏（可隐藏）',20,pad);
+  ctx.fillStyle=INK2;ctx.font='12px "WenQuanYi Micro Hei",serif';
+  ctx.fillText('甲 原稿款(线描复原) ｜ 乙 莲花拱提梁(现行) ｜ 丙 尚象棱提梁(自创 D 级)'
+    +' ｜ 按 B 隐藏/显示新创款 · ① 态按 V 叠加预览 · 主网格 8 分件不变',20,pad+20);
+  function cell(i){
+    var ci=i%cols, ri=Math.floor(i/cols);
+    var x0=20+ci*cw, y0=pad+40+ri*ch;
+    var s=Math.min((cw-30)/1.85,(ch-52)/1.95);
+    var cx=x0+cw/2, cy=y0+(ch-30)/2+18;
+    ctx.strokeStyle='rgba(120,118,112,.25)';ctx.lineWidth=1;
+    ctx.strokeRect(x0+5,y0+4,cw-12,ch-14);
+    return {x0:x0,y0:y0,cx:cx,cy:cy,s:s,
+      P:function(q){return [cx+q[0]*s, cy-(q[1]-1.02)*s];}};
+  }
+  function poly(C,pts,col,w,dash){
+    ctx.save();ctx.strokeStyle=col;ctx.lineWidth=w||1;if(dash)ctx.setLineDash(dash);
+    ctx.beginPath();
+    for(var i=0;i<pts.length;i++){var q=C.P(pts[i]);if(i===0)ctx.moveTo(q[0],q[1]);else ctx.lineTo(q[0],q[1]);}
+    ctx.stroke();ctx.restore();
+  }
+  function label(C,t,sub,col){
+    ctx.fillStyle=col||INK;ctx.font='15px "WenQuanYi Micro Hei",serif';ctx.textAlign='center';
+    ctx.fillText(t,C.cx,C.y0+22);
+    ctx.fillStyle=INK2;ctx.font='11px "WenQuanYi Micro Hei",serif';
+    ctx.fillText(sub,C.cx,C.y0+40);
+  }
+  function foot(C,lines){
+    ctx.fillStyle=INK2;ctx.font='11px "WenQuanYi Micro Hei",serif';ctx.textAlign='left';
+    for(var i=0;i<lines.length;i++)ctx.fillText(lines[i],C.x0+16,C.y0+ch-24-i*14);
+  }
+  var FT=GEO.handle_measure.fit, AF=GEO.arc_fit, HP=GEO.handle_params;
+  // 壶身正视淡影：三栏共用同一比例基准，让「手把 ↔ 壶型」的匹配关系可直接目检
+  function potGhost(C){
+    var body=GEO.parts[0], seg=GEO.seg, nr=GEO.rows.length;
+    var L=[],R=[];
+    for(var r=0;r<nr;r++){
+      var xs=[];for(var k=0;k<seg;k++)xs.push(body.verts[r*seg+k][0]);
+      L.push([Math.min.apply(null,xs),GEO.rows[r][0],0]);
+      R.push([Math.max.apply(null,xs),GEO.rows[r][0],0]);
+    }
+    poly(C,L,'rgba(120,118,112,.30)',1);poly(C,R,'rgba(120,118,112,.30)',1);
+    poly(C,[L[0],R[0]],'rgba(120,118,112,.30)',1);
+    poly(C,[L[nr-1],R[nr-1]],'rgba(120,118,112,.30)',1);
+    for(var z=0;z<GEO.parts.length;z++){
+      var q=GEO.parts[z];
+      if(q.group!=='lid'&&q.group!=='knob'&&q.group!=='spout')continue;
+      var xx=q.verts.map(function(v){return v[0];}), yy=q.verts.map(function(v){return v[1];});
+      poly(C,[[Math.min.apply(null,xx),Math.max.apply(null,yy),0],
+              [Math.max.apply(null,xx),Math.max.apply(null,yy),0]],'rgba(120,118,112,.22)',1);
+    }
+  }
+
+  // 甲 · 原稿款：锻铁圆线拱 + 藤编握把 + 挂环（线描复原，不进网格）
+  function drawA(C){
+    label(C,'甲 · 原稿 · 藤编挂环提梁','原稿 M 级读数复原线描 · 非网格');
+    var arc=[];
+    for(var j=0;j<=80;j++){
+      var t=Math.PI*j/80, ct=Math.cos(t), st=Math.max(Math.sin(t),0);
+      var x=HP.half_span*(ct<0?-1:1)*Math.pow(Math.abs(ct),0.82);
+      arc.push([x,0.811+(FT.arch_top_y-0.811)*Math.pow(st,0.82),0]);
+    }
+    poly(C,arc,'#33322f',2.2);
+    poly(C,arc.map(function(q){return [q[0]*0.963,q[1]-0.047,q[2]];}),'#8a8a84',1.6);
+    // 藤皮螺旋 48 圈
+    for(var k=0;k<48;k++){
+      var t2=Math.PI*(0.30+0.40*k/47);
+      var ct2=Math.cos(t2), st2=Math.max(Math.sin(t2),0);
+      var xx=HP.half_span*(ct2<0?-1:1)*Math.pow(Math.abs(ct2),0.82);
+      var yy=0.811+(FT.arch_top_y-0.811)*Math.pow(st2,0.82);
+      poly(C,[[xx-0.036,yy-0.036,0],[xx+0.036,yy+0.036,0]],'rgba(180,140,80,.72)',1.2);
+    }
+    for(var sx=-1;sx<=1;sx+=2){
+      poly(C,[[sx*HP.half_span,0.811,0],[sx*HP.half_span,0.800,0]],'#33322f',2.2);
+      var ring=[];for(var a=0;a<=24;a++){var th=2*Math.PI*a/24;ring.push([sx*HP.half_span+0.062*Math.cos(th),0.800+0.062*Math.sin(th),0]);}
+      poly(C,ring,'#5c5a55',1.4);
+    }
+    foot(C,['锻铁圆线 ×1 · 藤皮螺旋缠绕 ×1','挂环 ×2 扣入提耳｜对照原稿三视图','状态：原样保留（不参与本轮改动）']);
+  }
+
+  // 乙 · 现行莲花款：直接取主网格的稀疏拓扑线 + 逐笔轮廓
+  function drawB(C){
+    label(C,'乙 · 莲花拱提梁（现行款）','主网格 ① ② ③ ⑧ 分件 · v2.1 纹饰占手把 1/2');
+    var ids=[1,2,3,8];
+    ctx.strokeStyle='rgba(51,50,47,.42)';ctx.lineWidth=.8;
+    for(var z=0;z<ids.length;z++){
+      var p=partById(ids[z]), tp=p.topo||[];
+      for(var e=0;e<tp.length;e++){
+        var a=C.P(p.verts[tp[e][0]]), b=C.P(p.verts[tp[e][1]]);
+        ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+      }
+    }
+    ctx.strokeStyle='rgba(168,72,48,.45)';ctx.lineWidth=.8;
+    var HO=GEO.handle_outlines;
+    for(var o=0;o<HO.length;o+=3){
+      ctx.beginPath();
+      for(var i2=0;i2<HO[o].length;i2++){var q2=C.P(HO[o][i2]);if(i2===0)ctx.moveTo(q2[0],q2[1]);else ctx.lineTo(q2[0],q2[1]);}
+      ctx.stroke();
+    }
+    foot(C,['逐笔描线层 100% ｜ 几何网格层单列','纹饰缩比 0.5 · 跨度 0.5000 · 镜像 1e-09','状态：原样保留（现行装配）']);
+  }
+
+  // 丙 · 自创款：八方折拱 · 平握段
+  function drawC(C){
+    label(C,'丙 · 尚象棱提梁（自创 D 级）','正 8 边形截面 · 8 段折拱 · 平顶握段',ACC);
+    var D=GEO.design_handle, V=D.verts, F=D.faces;
+    ctx.strokeStyle='rgba(168,72,48,.62)';ctx.lineWidth=.85;
+    for(var fi=0;fi<F.length;fi++){
+      var f=F[fi];ctx.beginPath();
+      for(var q=0;q<=f.length;q++){
+        var p=C.P(V[f[q%f.length]]);
+        if(q===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);
+      }
+      ctx.stroke();
+    }
+    poly(C,D.centerline,'#a8482f',1.9);
+    var CL=D.centerline, a3=CL[4], b3=CL[6];
+    poly(C,[a3,b3],'#2f6f5e',3.2);
+    var qa=C.P(a3),qb=C.P(b3);
+    ctx.fillStyle=GRN;ctx.font='11px "WenQuanYi Micro Hei",serif';ctx.textAlign='center';
+    ctx.fillText('平握段 '+D.params.grip_len,(qa[0]+qb[0])/2,(qa[1]+qb[1])/2-14);
+    foot(C,['截面呼应壶身 8 主棱 / 斜肩 8 片','握段 '+D.params.grip_len+' · 拱顶 '+D.params.arch_top
+      +' · 盖钮净空 '+(D.params.arch_top-1.108).toFixed(4),'自检 '+D.verdict+' '+D.pass_n+'/'+D.check_n
+      +' ｜ 独立候选层，不进主网格']);
+  }
+
+  var C0=cell(0), C1=cell(1);
+  potGhost(C0);potGhost(C1);
+  drawA(C0); drawB(C1);
+  if(showDesign){var C2=cell(2);potGhost(C2);drawC(C2);}
+  ctx.fillStyle=showDesign?GRN:INK2;ctx.font='12px "WenQuanYi Micro Hei",serif';ctx.textAlign='left';
+  ctx.fillText(showDesign
+    ? '三款并排 · 新创款已开栏（B 隐藏）｜ V 在 ① 态叠加预览轮廓 ｜ 不改写任何既有判据'
+    : '新创款已隐藏 · 当前只显示原两款（B 显示）｜ 主网格与全部读数未动',
+    20,H-bot-12);
+}
+
+/* ---------- ① 态叠加预览新创款轮廓（不进 GEO.parts） ---------- */
+function drawDesignOverlay(){
+  var D=GEO.design_handle, V=D.verts, F=D.faces;
+  ctx.save();ctx.strokeStyle='rgba(168,72,48,.55)';ctx.lineWidth=.9;
+  for(var fi=0;fi<F.length;fi++){
+    var f=F[fi];ctx.beginPath();
+    for(var q=0;q<=f.length;q++){
+      var p=proj3(V[f[q%f.length]]);
+      if(q===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
 /* ---------- 交互 ---------- */
 function setMode(m){
   mode=m;
@@ -1414,8 +1582,8 @@ function setMode(m){
   document.body.classList.toggle('dark',m==='wire');
   showImg=(m==='back');
   document.getElementById('bP').classList.toggle('on',showImg);
-  document.getElementById('insc').style.display=(m==='views'||m==='back'||m==='spout'||m==='audit'||m==='handle'||m==='fusion')?'none':'block';
-  document.getElementById('hud').style.display=(m==='spout'||m==='audit'||m==='handle'||m==='fusion')?'none':'block';
+  document.getElementById('insc').style.display=(m==='views'||m==='back'||m==='spout'||m==='audit'||m==='handle'||m==='fusion'||m==='handles')?'none':'block';
+  document.getElementById('hud').style.display=(m==='spout'||m==='audit'||m==='handle'||m==='fusion'||m==='handles')?'none':'block';
   var ap=document.getElementById('audit');
   ap.classList.toggle('off',m!=='audit');
   if(m==='audit')ap.innerHTML=auditHTML();
@@ -1428,6 +1596,11 @@ document.getElementById('bP').onclick=function(){showImg=!showImg;this.classList
 document.getElementById('bS').onclick=exportOBJ;
 document.getElementById('bSpin').onclick=function(){spin=!spin;this.textContent=spin?'暂停旋转':'继续旋转';};
 document.getElementById('bR').onclick=function(){yaw=0.40;pitch=0.16;zoom=1;};
+document.getElementById('bHide').onclick=function(){
+  showDesign=!showDesign;
+  this.textContent=showDesign?'隐藏新创款 B':'显示新创款 B';
+  this.classList.toggle('on',!showDesign);updateHud();updateFoot();
+};
 
 var drag=false,px=0,py=0,pinch=0;
 cvs.addEventListener('pointerdown',function(e){if(e.isPrimary){drag=true;px=e.clientX;py=e.clientY;}});
@@ -1446,7 +1619,9 @@ addEventListener('keydown',function(e){
   var k=e.key.toLowerCase();
   if(k==='1')setMode('solid');else if(k==='2')setMode('wire');else if(k==='3')setMode('views');else if(k==='4')setMode('back');
   else if(k==='5'||k==='f')setMode('spout');else if(k==='6'||k==='a')setMode('audit');else if(k==='7'||k==='h')setMode('handle');
-  else if(k==='8'||k==='u')setMode('fusion');
+  else if(k==='8'||k==='u')setMode('fusion');else if(k==='9'||k==='t')setMode('handles');
+  else if(k==='b')document.getElementById('bHide').click();
+  else if(k==='v'){overlayDesign=!overlayDesign;updateHud();updateFoot();}
   else if(k==='g')document.getElementById('bG').click();else if(k==='o')document.getElementById('bO').click();
   else if(k==='p')document.getElementById('bP').click();else if(k==='s')exportOBJ();
   else if(k==='r')document.getElementById('bR').click();
@@ -1461,8 +1636,9 @@ layout();SC=selfcheck();updatePanel();updateHud();updateFoot();setMode('solid');
   applyScale();
   ctx.clearRect(0,0,W,H);
   if((mode==='solid'||mode==='wire'||mode==='spout')&&spin)yaw+=0.0032;
-  if(mode==='solid')drawSolid();else if(mode==='wire')drawWire();else if(mode==='spout')drawSpout();
+  if(mode==='solid'){drawSolid();if(overlayDesign)drawDesignOverlay();}else if(mode==='wire')drawWire();else if(mode==='spout')drawSpout();
   else if(mode==='handle')drawHandle();else if(mode==='fusion')drawFusion();
+  else if(mode==='handles')drawHandles();
   else if(mode==='audit')drawViews(false);else drawViews(mode==='back');
 })();
 </script>

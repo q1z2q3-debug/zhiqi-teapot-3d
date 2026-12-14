@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""四张参考图 ↔ 本轮新版：形制差别对照板 + 壶嘴详图 + 八态预览。"""
+"""四张参考图 ↔ 本轮新版：形制差别对照板 + 壶嘴详图 + 九态预览。"""
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -16,7 +16,7 @@ NEW_PNG   = str(ASSETS / "般若自在烧壶_拓扑线框三视图.png")
 SHOT_DIR  = str(SHOTS)
 OUT_CMP   = str(ASSETS / "般若自在烧壶_形制差别对照板.png")
 OUT_SPOUT = str(ASSETS / "般若自在烧壶_壶嘴交界详图.png")
-OUT_FIVE  = str(ASSETS / "般若自在烧壶_八态预览.png")
+OUT_FIVE  = str(ASSETS / "般若自在烧壶_九态预览.png")
 
 BG = (248, 245, 236); INK = (51, 50, 47); INK2 = (120, 118, 112)
 LINE = (214, 208, 194); ACC = (168, 72, 48); GREEN = (58, 110, 92)
@@ -91,7 +91,7 @@ for i, t in enumerate(remain):
     d.text((830, 1206 + i*23), t, font=f(14), fill=INK2, anchor="lm")
 
 d.line([(50, 1392), (W-50, 1392)], fill=LINE, width=1)
-d.text((60, 1408), "构建自检 48/48 ｜ 页面运行时 52/52 ｜ 骨架 PASS 9/9 ｜ 999 协议 PARTIAL ｜ 9999 协议 PARTIAL 33/44（75.0%）｜ 球面 PARTIAL 6/7 ｜ 纹饰 v2.1 PASS 7/7 ｜ 帧回读 PASS 10/10 ｜ 闸门 PASS 10/10 ｜ 形制判据 16/29 PASS ｜ 7838 v / 7920 f ｜ 边界边 0",
+d.text((60, 1408), "构建自检 48/48 ｜ 页面运行时 52/52 ｜ 骨架 PASS 9/9 ｜ 999 协议 PARTIAL ｜ 9999 协议 PARTIAL 33/44（75.0%）｜ 球面 PARTIAL 6/7 ｜ 纹饰 v2.1 PASS 7/7 ｜ ⑨ 三款 / 自创款 PASS 11/11 ｜ 帧回读 PASS 10/10 ｜ 闸门 PASS 10/10 ｜ 形制判据 16/29 PASS ｜ 7838 v / 7920 f ｜ 边界边 0",
        font=f(14), fill=INK, anchor="lm")
 d.text((W-60, 1408), "单文件 · 零外链 · 断网可开 ｜ 非工程开模图", font=f(14), fill=INK2, anchor="rm")
 im.save(OUT_CMP, "PNG")
@@ -102,12 +102,13 @@ sp = load(SHOT_DIR + "/shot_spout.png").crop((0, 58, 1440, 862))
 sp.save(OUT_SPOUT, "PNG")
 print("SPOUT", OUT_SPOUT, sp.size)
 
-# ===================== 3) 八态预览 =====================
+# ===================== 3) 九态预览 =====================
 items = [("solid", "① 三维实体"), ("wire", "② 拓扑线框"), ("views", "③ 正交三视"),
          ("back", "④ 反投影校验"), ("spout", "⑤ 壶嘴交界"), ("audit", "⑥ 复刻审计"),
-         ("handle", "⑦ 莲花提梁"), ("fusion", "⑧ 融合互证")]
+         ("handle", "⑦ 莲花提梁"), ("fusion", "⑧ 融合互证"),
+         ("handles", "⑨ 手提把三款")]
 CW, CH = 720, 430
-out = Image.new("RGB", (CW*2, CH*5), BG)
+out = Image.new("RGB", (CW*2, CH*6), BG)
 d2 = ImageDraw.Draw(out)
 for i, (k, label) in enumerate(items):
     pic = load(SHOT_DIR + "/shot_" + k + ".png").resize((CW, CH-34), Image.LANCZOS)
@@ -117,10 +118,12 @@ for i, (k, label) in enumerate(items):
     d2.text((x+16, y+17), label, font=f(18), fill=INK, anchor="lm")
     d2.line([(x, y+33), (x+CW, y+33)], fill=LINE, width=1)
 
-x, y = 0, 4*CH
+x, y = 0, 5*CH
 d2.rectangle([x, y, x+CW*2, y+CH], fill=BG)
 d2.text((x+30, y+36), "v1.1 · 四图形制校准 + 专家方案升级", font=f(22), fill=INK, anchor="lm")
 lines = [
+    "⑨ 手提把三款：原两款保留 + 自创款可隐藏",
+    "  自创「尚象棱提梁」正 8 边截面 / 8 段折拱 / 平握段",
     "宽高比 1.000 → 1.296（原稿 1.297）",
     "盖 / 口 圆角方 → 正圆，俯视同心圆",
     "直壁 回转体 → 削角八方 8 主棱",
@@ -136,7 +139,7 @@ lines = [
     "球面升维 108 帧 · 扰动候选 3/3 否决",
     "纹饰 v2.1：占手把 0.5000 · 对称居中 · 缩比 0.5",
     "跨仓互补：帧回读 10/10 · 内核契约 10/10",
-    "  登记册 24 步 · 发布闸门 10/10",
+    "  登记册 26 步 · 发布闸门 10/10",
     "6 引擎 + 1 仲裁 · 9999 PARTIAL 33/44",
     "  360° 36 帧 · 留一 p95 6.17% · 最坏 90°",
     "  饱满度 凸包比 0.577 · 精确自交 4574 对",
@@ -149,6 +152,7 @@ lines = [
     "⑥ 复刻审计：标定 / 分区归因 / 规格层 / 硬边界",
     "⑦ 莲花提梁：逐笔对照 + 复刻度仪表（v1.4）",
     "⑧ 融合互证：360 环带 + 7×7 矩阵 + 饱满度（v1.8）",
+    "⑨ 手提把三款：丙 尚象棱提梁（自创 D 级）",
     "7838 v / 7920 f · 边界边 0 · 四边面 96.061%",
 ]
 for i, t in enumerate(lines):
