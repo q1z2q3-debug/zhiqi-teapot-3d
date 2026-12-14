@@ -91,6 +91,15 @@ def main():
             frame_readback=f"{fr['verdict']} {fr['pass_n']}/{fr['check_n']}",
             mesh=f"{geo['V']} v / {geo['F']} f / {geo['E']} e · 边界 {geo['BND']} · 零面积 {geo['ZERO_AREA']}",
         ),
+        sibling_tracks=[
+            dict(name="v8.0-提梁壶3D复刻", branch="master（远端并行线，独立子目录）",
+                 entry="v8.0-提梁壶3D复刻/提梁壶3D复刻.html",
+                 badge="verified-teapot-v8.0 · T1–T44 全绿 · 10000/10000（60/60 项）",
+                 note="双 marching cubes 立体模型、六引擎融合互证、360 认知投影、升维/降维推理共生；以独立子目录并入，不覆盖不合并"),
+            dict(name="v8.1 技能借鉴升级", branch="master（远端并行线）",
+                 badge="120 项硬量测 / T45 全绿 · 借 7 SKILL + 4 能力单元",
+                 note="与主线并排；本册只登记不复制、不评判")
+        ],
         gate="gate_local.py 按本册逐条核对：脚本/产物存在、SHA 一致、徽标与实测读数一致",
         honest="登记册完整 ≠ 形制正确；H1–H9 未解锁，不得标复刻完成",
     )

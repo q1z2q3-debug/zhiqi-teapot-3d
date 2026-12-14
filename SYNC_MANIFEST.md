@@ -1,18 +1,18 @@
 # 全量同步清单（v2.0）
 
 > 由 `scripts/make_manifest.py` 生成；文件级 SHA-256 供第三方核对完整性。
-> 共 **129** 个文件、**17.08 MB**。
+> 共 **128** 个文件、**15.19 MB**。
 
 ## 分类汇总
 
 | 类别 | 文件数 | 字节 |
 | --- | --- | --- |
-| 产物 / 只读数据 | 26 | 5615733 |
-| 代码 / 能力单元 | 30 | 2331481 |
+| 产物 / 只读数据 | 26 | 5616349 |
+| 代码 / 能力单元 | 29 | 345878 |
 | 存疑另库 | 7 | 5243846 |
-| 方法文档 | 21 | 158367 |
+| 方法文档 | 21 | 159962 |
 | 来源留痕 | 26 | 1207873 |
-| 根配置 / 清单 | 6 | 38641 |
+| 根配置 / 清单 | 6 | 39130 |
 | 验收截图 | 13 | 3312605 |
 
 ## 同步范围
@@ -26,9 +26,9 @@
 | 路径 | 字节 | SHA-256 | 类别 |
 | --- | --- | --- | --- |
 | `.gitignore` | 181 | `bf19fa7dd95eccc8…` | 根配置 / 清单 |
-| `CHANGELOG.md` | 20086 | `3d598b288ae2ad3d…` | 根配置 / 清单 |
+| `CHANGELOG.md` | 20389 | `3389d922b3f746fd…` | 根配置 / 清单 |
 | `LICENSE` | 1246 | `7a4f3c48149d7b41…` | 根配置 / 清单 |
-| `README.md` | 16757 | `855a1d4bba8532a4…` | 根配置 / 清单 |
+| `README.md` | 16943 | `02b8995cad4df4a3…` | 根配置 / 清单 |
 | `archive/README.md` | 951 | `33e7790d8fdff56f…` | 存疑另库 |
 | `archive/draw_engineering.py` | 6885 | `04f4562a0015b2d7…` | 存疑另库 |
 | `archive/draw_lid_detail.py` | 8690 | `83eb48b313e4d77e…` | 存疑另库 |
@@ -38,7 +38,7 @@
 | `archive/早期工程图/般若自在烧壶_五态预览.png` | 457167 | `bdd4c9252ef40056…` | 存疑另库 |
 | `assets/audit.json` | 4459 | `be683c659cf09b92…` | 产物 / 只读数据 |
 | `assets/calibration.json` | 77447 | `827d0484cc5ea01d…` | 产物 / 只读数据 |
-| `assets/chain_registry.json` | 8752 | `389d1d61fa533d28…` | 产物 / 只读数据 |
+| `assets/chain_registry.json` | 9368 | `d209d53706418822…` | 产物 / 只读数据 |
 | `assets/core_checks.json` | 1733 | `2c500c5c955a10fe…` | 产物 / 只读数据 |
 | `assets/eval_v1.json` | 2311 | `be9022770ec14e98…` | 产物 / 只读数据 |
 | `assets/evaluation-spec-v1.json` | 4799 | `f0902d416b5f5652…` | 产物 / 只读数据 |
@@ -82,7 +82,7 @@
 | `docs/17-融合互证引擎与9999协议.md` | 7495 | `a2b4a2ca73ea4bcb…` | 方法文档 |
 | `docs/18-360认知投影与饱满立体.md` | 4470 | `a352295c08ffb5c5…` | 方法文档 |
 | `docs/19-球面认知投影升维与扰动裁决.md` | 5043 | `61fcc5c0dc5c1804…` | 方法文档 |
-| `docs/20-跨仓优势互补与帧回读突破.md` | 7243 | `2540aa3734fac2de…` | 方法文档 |
+| `docs/20-跨仓优势互补与帧回读突破.md` | 8838 | `470a91d8ff687b80…` | 方法文档 |
 | `docs/figures/fig_roadmap.png` | 244162 | `23e082c584056c21…` | 验收截图 |
 | `docs/figures/fig_speclayer.png` | 169571 | `ba16299a419ed8a0…` | 验收截图 |
 | `docs/screenshots/shot_audit.png` | 311415 | `ab941edeabf45f04…` | 验收截图 |
@@ -124,13 +124,12 @@
 | `reference/参考图/CMP_20261214004529243_57f54007.png` | 76210 | `83838e0ab44cbeb2…` | 来源留痕 |
 | `reference/参考图/CMP_20261214004529608_358cfa92.png` | 190214 | `2c0dc9cf9e4e64d9…` | 来源留痕 |
 | `requirements.txt` | 24 | `48bfe14efbd39394…` | 根配置 / 清单 |
-| `scripts/_check.js` | 1986343 | `44d23bdcf3d2e682…` | 代码 / 能力单元 |
 | `scripts/_paths.py` | 953 | `74bcfee028bb290a…` | 代码 / 能力单元 |
 | `scripts/audit.py` | 15847 | `70d7c57da5505cc8…` | 代码 / 能力单元 |
 | `scripts/audit_skeleton.py` | 13050 | `ea43df2d94fe69e7…` | 代码 / 能力单元 |
 | `scripts/build_geom.py` | 55871 | `2a47bd91393ec17a…` | 代码 / 能力单元 |
 | `scripts/build_html.py` | 90069 | `f45426111a610bcd…` | 代码 / 能力单元 |
-| `scripts/build_registry.py` | 6184 | `02397f4176402c55…` | 代码 / 能力单元 |
+| `scripts/build_registry.py` | 6924 | `7da3a638f50a7940…` | 代码 / 能力单元 |
 | `scripts/calibrate.py` | 7399 | `968d21fcc4229795…` | 代码 / 能力单元 |
 | `scripts/classify_strokes.py` | 5111 | `4eddaba7c0fb8fd3…` | 代码 / 能力单元 |
 | `scripts/core_checks.py` | 4944 | `2e9963acf5f269d4…` | 代码 / 能力单元 |

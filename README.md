@@ -185,7 +185,7 @@ OBJ 越界引用    0
 
 **跨仓互补**：方法口径借上游 `zhiqi-shangxiang` 的 registry / gate / 全绿陷阱 / 内核整合 / 元认知审视报告，见 [`docs/20`](docs/20-跨仓优势互补与帧回读突破.md)；两仓并排不合并。
 
-**仓库地址**：https://github.com/q1z2q3-debug/zhiqi-teapot-3d（公开，master 分支；与上游 `zhiqi-shangxiang` 并排）。凭证不进仓、不进 remote URL。
+**仓库地址**：https://github.com/q1z2q3-debug/zhiqi-teapot-3d（公开；与上游 `zhiqi-shangxiang` 并排）。`master` 上有另一条并行线 `v8.0-提梁壶3D复刻/`（T1–T44 全绿、10000/10000、双立体模型）与 v8.1；本线 v2.0 推独立分支 `v2.0-frame-readback`，并排不覆盖不合并。凭证不进仓、不进 remote URL。
 
 **诚实声明**：本版「9999」只评价融合互证协议，不是几何复刻度，当前未达标；详见 [`docs/17`](docs/17-融合互证引擎与9999协议.md) 与 [`docs/18`](docs/18-360认知投影与饱满立体.md)。本版「999」指描线层在冻结协议与盲测下追求的 99.9% 覆盖率，当前未达标；旧 100% 为聚合口径。几何 99.9% 不可达，五账分列，H1–H9 未解锁前不得标「原物复刻完成」，当前最高只支持 L1 的部分主张。详见 [`docs/11-999冻结协议落地.md`](docs/11-999冻结协议落地.md) 与 [`docs/12-骨架审核与推进.md`](docs/12-骨架审核与推进.md)。
 
