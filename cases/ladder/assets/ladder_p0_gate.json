@@ -1,0 +1,32 @@
+{
+ "verdict": "PASS",
+ "pass_n": 6,
+ "check_n": 6,
+ "gates": [
+  [
+   "判据全绿",
+   true
+  ],
+  [
+   "三图入库",
+   true
+  ],
+  [
+   "同画布证据层",
+   true
+  ],
+  [
+   "预期 FAIL 未被包装",
+   true
+  ],
+  [
+   "端点诊断反例生效",
+   true
+  ],
+  [
+   "重跑确定性（calib md5 一致）",
+   true
+  ]
+ ],
+ "deterministic": true
+}
