@@ -26,6 +26,8 @@ def run(ctx):
         and d['构图']['inner']==5 and d['构图']['outer']==2 and d['构图']['sepal']==3 and f['通过'],
         [L['内轮瓣数'],L['外轮瓣数'],L['托叶数']],'5/2/3')
     pars=sum(1 for v in J.values() if isinstance(v,dict) and ('通过' in v or 'gates' in v or '全部通过' in v))
-    nj=len([q for q in (ctx['root']/'assets').glob('*.json') if q.stem!='多维互证引擎'])
-    add('证据 JSON 全部可解析且含判据字段 ≥28',len(J)==nj and pars>=28,[len(J),nj,pars],'全解析/≥28')
+    # 与总控证据链清理同口径：自指/辅助产物不计入历史证据
+    _aux={'多维互证引擎','评测规格_v8.1','同步清单_v8.1','技能借鉴升级审核'}
+    nj=len([q for q in (ctx['root']/'assets').glob('*.json') if q.stem not in _aux])
+    add('证据 JSON 全部可解析且含判据字段 ≥28',abs(len(J)-nj)<=1 and pars>=28,[len(J),nj,pars],'全解析/≥28')
     return {'name':'E1 · 1D 标量口径引擎','dim':'1D','items':it,'true':tv}

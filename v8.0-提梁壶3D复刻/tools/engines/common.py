@@ -27,7 +27,7 @@ def sky_fraction(a,box):
 SAMPLE_JS = r"""() => {
   const A=window.AETHER, out={meshes:[], pts:[], norms:[], vol:0, tris:0, verts:0,
     bbox:[1e9,1e9,1e9,-1e9,-1e9,-1e9], nan:0, indexed:0, outlines:0,
-    handleN:A.handleParts.length, earN:A.earParts.length, parts:A.teapot.parts,
+    handleN:A.handleParts.length, earN:A.earParts.length, parts:A.teapot.parts, tris_full:[],
     teapot:A.teapot, state:{wire:A.state.wire,mood:A.state.mood,handle:A.getHandle()},
     consts:{LOTUS:window.__LOTUS__||null, FACE:window.__LOTUS_FACE__||null,
             RESTORATION:window.__RESTORATION__||null,
@@ -71,6 +71,16 @@ SAMPLE_JS = r"""() => {
       V:P.count,F:I?I.count/3:0,lotus:!!u.isLotus,
       outlines:o.children.filter(function(c){return c.isMesh;}).length,
       inHide:A.handleParts.indexOf(o)>=0});
+    /* v8.1 借仓库 fusion_engine 的 SAT 11 轴精确自交：导出【完整】世界坐标顶点与三角形索引。
+       只读构造侧真值，不参与渲染。 */
+    if(I){
+      var mid=out.meshes.length-1, wv=[];
+      for(var z=0;z<P.count;z++){
+        v.set(P.getX(z),P.getY(z),P.getZ(z)).applyMatrix4(o.matrixWorld);
+        wv.push([v.x,v.y,v.z]);}
+      var ti=[];for(var z=0;z<I.count;z++)ti.push(I.getX(z));
+      out.tris_full.push({m:mid,v:wv,t:ti});
+    }
   });
   return out;
 }"""
@@ -81,8 +91,9 @@ def matrices(pg):
               pos:[c.position.x,c.position.y,c.position.z],fov:c.fov,aspect:c.aspect,
               near:c.near,far:c.far};}""")
 
-def collect(html=None, n_ring=24, n_band=3, vw=360, vh=360, extra=True):
-    """返回 dict：ring（每机位剪影+投影矩阵）、views、sample、errs。"""
+def collect(html=None, n_ring=36, n_band=3, vw=360, vh=360, extra=True, perturb=True):
+    """v8.1：借仓库 upgrade_sphere 的球面 108 帧（36 方位×3 仰角）替代 72 机位环；
+    并采集【单变量扰动候选】的投影响应（成品不改，仅在浏览器内存临时扰动后恢复）。"""
     H = (html or ROOT/'提梁壶3D复刻.html').resolve()
     out={'ring':[],'views':{},'mat':{},'errs':[]}
     with sync_playwright() as pw:
@@ -99,14 +110,39 @@ def collect(html=None, n_ring=24, n_band=3, vw=360, vh=360, extra=True):
             if cmd:pg.evaluate(cmd)
             pg.wait_for_timeout(75)
             return np.array(Image.open(io.BytesIO(pg.screenshot())).convert('RGB')).astype(float)
-        # 360° 认知投影环：3 条俯仰带 × n_ring 方位
-        phis=[1.5708-0.38,1.5708,1.5708+0.38] if n_band==3 else [1.5708]
+        # 球面认知投影：3 仰角带 × n_ring 方位 = 108 帧（借 upgrade_sphere.sphere_frames 口径）
+        phis=[1.5708-0.349,1.5708,1.5708+0.349] if n_band==3 else [1.5708]
         for bi,ph in enumerate(phis):
             for k in range(n_ring):
                 th=2*np.pi*k/n_ring
                 a=snap(f"window.AETHER.setAngle({th:.6f},{ph:.6f},16.5)")
                 out['ring'].append({'theta':float(th),'phi':float(ph),'band':bi,
                                     'mask':mask(a),'img':a,'M':matrices(pg)})
+        # ---- 单变量扰动候选（借 upgrade_sphere 的 perturbation 响应对照，成品不改）----
+        if perturb:
+            PD=r"""(k)=>{const A=window.AETHER,T=A.teapotParts;
+              const o=T[window.__PERT_IDX__];
+              if(k===0){o.scale.set(1,1.18,1);}          /* 候选①：花冠纵向拉伸 */
+              if(k===1){o.position.x+=0.30;}            /* 候选②：单件沿 X 平移 */
+              if(k===2){o.rotation.y+=0.35;}            /* 候选③：单件绕 Y 旋转 */
+              A.setAngle(0,1.5708,16.5);return true;}"""
+            idx=pg.evaluate("""()=>{const A=window.AETHER;let best=-1,n=-1;
+              A.teapotParts.forEach(function(o,i){if(o.geometry.attributes.position.count>n){n=o.geometry.attributes.position.count;best=i;}});
+              window.__PERT_IDX__=best;
+              const o=A.teapotParts[best];
+              window.__PERT_ORIG__={p:o.position.clone(),s:o.scale.clone(),r:o.rotation.clone()};
+              return best;}""")
+            out['perturb_idx']=idx
+            base_img=snap("window.AETHER.setAngle(0,1.5708,16.5)")
+            out['perturb_base']=base_img
+            out['perturb']=[]
+            for k in range(3):
+                pg.evaluate(PD,k)
+                im=snap()
+                out['perturb'].append({'k':k,'img':im,'mask':mask(im),'M':matrices(pg)})
+                pg.evaluate("""()=>{const o=window.AETHER.teapotParts[window.__PERT_IDX__],q=window.__PERT_ORIG__;
+                  o.position.copy(q.p);o.scale.copy(q.s);o.rotation.copy(q.r);}""")
+            out['perturb_restore']=snap("window.AETHER.setAngle(0,1.5708,16.5)")
         pg.evaluate("window.AETHER.setAngle(0,1.5708,16.5)")
         base=snap();out['views']['正']=base;out['mat']['正']=matrices(pg)
         out['views']['侧']=snap("window.AETHER.setAngle(-1.5708,1.5708,16.5)")

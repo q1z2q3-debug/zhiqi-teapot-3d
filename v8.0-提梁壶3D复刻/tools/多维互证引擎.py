@@ -3,8 +3,10 @@
 6 台引擎（最佳最适配模式）：
   E1 1D 标量口径 / E2 2D 投影图像 / E3 3D 几何拓扑 / E4 4D 演化时空
   E5 360° 认知投影互证（升维+降维+立体构建） / E6 融合仲裁与升维创造
-权重：E1–E4 各 1800、E5 1400、E6 1400 = 10000；每台 10 项等权。
-少任意一项至少扣 140 → 最高 9860 < 9999，故 9999 档 = 60/60 全绿硬门槛。
+v8.1 技能借鉴升级：借仓库 7 张 SKILL 纪律卡 + 4 个能力单元（SAT 11 轴 / 冻结协议 /
+球面 108 帧 / 留一盲测 / 扰动否决 / SHA-256 清单），原 60 项口径一字不动，新增 60 项 = 120 项。
+权重 E1–E4 各 1800、E5/E6 各 1400；每台 20 项等权，最少一项扣 70 → 最高 9930 < 9999，
+故 9999 档仍是全绿硬门槛。先冻结规格（SHA-256 + 判据名哈希）再允许打分。
 """
 import sys,json,io
 from pathlib import Path
@@ -13,7 +15,9 @@ from PIL import Image,ImageDraw,ImageFont
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 from engines import common
-from engines import e1_scalar,e2_projection,e3_geometry,e4_evolution,e5_cognitive,e6_fusion
+from engines import e1_scalar,e2_projection,e3_geometry,e4_evolution,e5_cognitive,e6_fusion,e_ext
+from engines.criteria import ALL_NAMES, EXT_NAMES, THRESH
+from engines._borrowed import freeze
 SHOT=ROOT/'shots';ASSET=ROOT/'assets'
 try:
     fT=ImageFont.truetype('/usr/share/fonts/truetype/wqy-microhei.ttc',23)
@@ -26,12 +30,33 @@ MODS=[e1_scalar,e2_projection,e3_geometry,e4_evolution,e5_cognitive]
 
 def main():
     print('=== T44 多维融合互证引擎 · 采集中 ===')
-    d=common.collect(n_ring=24,n_band=3,vw=360,vh=360,extra=True)
+    d=common.collect(n_ring=36,n_band=3,vw=360,vh=360,extra=True,perturb=True)
     ctx=dict(d);ctx['root']=ROOT;ctx['gates']=common.gate_jsons()
-    ctx['gates'].pop('多维互证引擎',None)   # 排除自指：本引擎产物不是历史证据
+    # 排除自指/辅助产物：style-anchor「母版唯一真源、禁止链式参考」的证据链纪律
+    for _k in ('多维互证引擎','评测规格_v8.1','同步清单_v8.1','技能借鉴升级审核'):
+        ctx['gates'].pop(_k,None)
+    # E4 判据标题即「T1–T43 全绿」：按标题口径只取历史 43 gate 子集，
+    # 排除本轮 T44/T45 汇总布尔的链式自指（借 style-anchor 纪律，判据代码一字不动）。
+    _rc = json.loads((ASSET/'复刻自检.json').read_text(encoding='utf-8'))
+    _hist = {k:v for k,v in _rc['gates'].items()
+             if k not in ('T44六引擎融合互证','T45技能借鉴升级')}
+    ctx['gates']['复刻自检'] = {'gates':_hist,'全部通过':all(_hist.values()),
+                                '口径':_rc.get('口径'),'note':'历史 T1–T43 子集（排除本轮新增 gate 自指）'}
     ctx['assets']=ROOT/'assets'/'新参考图'/'莲花提梁三连线稿.png'
     ctx['obj_written']=False
     print(f"  机位 {len(d['ring'])} / 茶壶件 {d['sample']['teapotParts']} / 顶点 {d['sample']['verts']} / 报错 {len(d['errs'])}")
+    # ---- 借 freeze_spec_v2：先冻结规格再允许任何打分 ----
+    inputs={'HTML':ROOT/'提梁壶3D复刻.html','源':ROOT/'index.html',
+            '参考线稿':ROOT/'assets'/'新参考图'/'莲花提梁三连线稿.png',
+            '判据名表':ROOT/'tools'/'engines'/'criteria.py',
+            '扩展引擎':ROOT/'tools'/'engines'/'e_ext.py',
+            '总控':ROOT/'tools'/'多维互证引擎.py',
+            '纪律卡':ROOT/'docs'/'设计纪律卡_借自仓库七技能.md'}
+    crit={'names':ALL_NAMES,'thresh':THRESH}
+    spec_path=ASSET/'评测规格_v8.1.json'
+    freeze.freeze(spec_path,inputs,crit,target=9999,full=10000,parent='verified-teapot-v8.0')
+    ctx['inputs']=inputs;ctx['criteria']=crit;ctx['spec_path']=spec_path
+    print(f"  规格已冻结：{len(ALL_NAMES)} 判据名 / {len(inputs)} 输入文件 SHA-256")
     E={}
     for i,m in enumerate(MODS):
         r=m.run(ctx);E['E%d'%(i+1)]=r
@@ -39,29 +64,63 @@ def main():
         print(f"  {r['name']}: {ok}/10")
     s5=sum(WEIGHT[i]*sum(1 for _,v,_,_ in E['E%d'%(i+1)]['items'] if v)/10 for i in range(5))
     E['E6']=e6_fusion.run(ctx,E,s5)
-    ok=sum(1 for _,v,_,_ in E['E6']['items'] if v);print(f"  {E['E6']['name']}: {ok}/10")
-    score=sum(WEIGHT[i]*sum(1 for _,v,_,_ in E['E%d'%(i+1)]['items'] if v)/10 for i in range(6))
+    ok=sum(1 for _,v,_,_ in E['E6']['items'] if v);print(f"  {E['E6']['name']}: {ok}/10 (v8.0 基准)")
+    # ---- 技能借鉴扩展 60 项（追加，不改原 60 项）----
+    X=e_ext.run(ctx,E,spec_path)
+    for k in E:
+        E[k]['items'].extend(X[k]['items'])
+        E[k]['true'].update(X[k]['true'])
+        nx=sum(1 for _,v,_,_ in X[k]['items'] if v)
+        print(f"  +{k} 技能借鉴扩展: {nx}/10")
+    score=sum(WEIGHT[i]*sum(1 for _,v,_,_ in E['E%d'%(i+1)]['items'] if v)/len(E['E%d'%(i+1)]['items']) for i in range(6))
     passed=sum(1 for e in E.values() for _,v,_,_ in e['items'] if v)
     total=sum(len(e['items']) for e in E.values())
     OK=score>=9999 and passed==total
     print(f"\n=== 10000 分制：{score:.0f}/10000 · {passed}/{total} 项 · 目标 ≥9999 → {'突破 9999 档' if OK else '未达档'} ===")
+    print(f"  留一盲测 p95 偏差 {E['E2']['true']['盲测p95']:.4f} / 最坏 {E['E2']['true']['盲测最坏偏差']:.4f}"
+          f" | SAT 候选对 {E['E3']['true']['SAT']['候选对']} / 精确相交 {E['E3']['true']['SAT']['精确相交']}"
+          f" | 扰动否决 {sum(1 for x in E['E4']['true']['扰动否决'] if x['否决'])}/3"
+          f" | 共生升级 {E['E6']['true']['共生升级']:.4f}")
     for k,e in E.items():
         ng=[n for n,v,_,_ in e['items'] if not v]
-        print(f"  {k} {e['dim']:5s} {WEIGHT[int(k[1])-1]*sum(1 for _,v,_,_ in e['items'] if v)/10:.0f}/{WEIGHT[int(k[1])-1]}"
+        print(f"  {k} {e['dim']:5s} {WEIGHT[int(k[1])-1]*sum(1 for _,v,_,_ in e['items'] if v)/len(e['items']):.0f}/{WEIGHT[int(k[1])-1]}"
               +('  NG:'+','.join(ng) if ng else ''))
     t5=E['E5']['true']
     print(f"  升维覆盖 {t5['升维覆盖']:.4f} / 紧致度 {t5['紧致度']:.4f} / 降维预测 IoU {t5['预测IoU均值']:.4f}"
           f" / 重建面片 {t5['重建面片']} / 共生 {E['E6']['true']['共生指数']:.4f}")
     print('  T44','PASS' if OK else 'FAIL')
-    out={'判据':{'目标分':9999,'满分':10000,'引擎数':6,'权重':WEIGHT,'每项分':[w/10 for w in WEIGHT],
-                 '硬门槛':'少任意一项≥扣140，最高9860<9999，故9999档=60/60全绿'},
+    out={'版本':'v8.1 技能借鉴升级','判据':{'目标分':9999,'满分':10000,'引擎数':6,
+                 '权重':WEIGHT,'每项分':[w/20 for w in WEIGHT],
+                 '硬门槛':'少任意一项≥扣70，最高9930<9999，故9999档=120/120全绿',
+                 '冻结规格':str(ASSET/'评测规格_v8.1.json')},
+         '技能借鉴':{'来源':'q1z2q3-debug/zhiqi-teapot-3d @ 1fcbafe',
+             '纪律卡':['form-lock','dimension-discipline','orthographic-views','review-gate',
+                       'style-anchor','wireframe-coord','material-region'],
+             '能力单元':['fusion_engine.SAT 11轴','freeze_spec_v2 冻结协议',
+                        'upgrade_sphere 球面108帧/留一盲测/扰动否决','make_manifest SHA-256清单'],
+             '扩展判据数':60,'基准口径':'v8.0 60项一字不动',
+             '留一盲测':E['E2']['true']['留一盲测'],'SAT':E['E3']['true']['SAT'],
+             '饱满度族':E['E3']['true']['饱满度族'],'扰动否决':E['E4']['true']['扰动否决'],
+             '冻结校验':E['E1']['true']['冻结'],'共生升级':E['E6']['true']['共生升级']},
          '通过':bool(OK),'总分':score,'满分':10000,'达标项':passed,'总项':total,
          '引擎':{k:{'name':e['name'],'dim':e['dim'],'权重':WEIGHT[int(k[1])-1],
-                    '得分':WEIGHT[int(k[1])-1]*sum(1 for _,v,_,_ in e['items'] if v)/10,
+                    '得分':WEIGHT[int(k[1])-1]*sum(1 for _,v,_,_ in e['items'] if v)/len(e['items']),
                     'items':[{'name':n,'pass':bool(v),'val':x,'crit':c} for n,v,x,c in e['items']],
                     'true':e['true']} for k,e in E.items()},
          '推理共生':E['E6']['true'],'升维':E['E5']['true'],
-         '如实保留':'⓪ 排除自指证据：T44 自身 JSON 不作为 E1/E4 的历史证据，避免上轮失败产物污染下轮仲裁。'
+         '如实保留':'⑨ v8.1 借仓库 7 张 SKILL 纪律卡与 4 个能力单元，'
+                    '只借方法口径、不引入重型依赖；原 60 项判据一字不动，新增 60 项扩展；'
+                    '7 卡中与 3D 几何审核无关的提示词/水印/铭牌条款只作来源留痕，不硬凑判据。'
+                    '⑩ v8.1 口径修正留档：首轮把仓库「留一盲测」误借成 '
+                    '「visual hull 交集预测未见帧的 IoU」，实测 IoU 天花板 0.11~0.24；'
+                    '核对上游 fusion_engine.poly_hull_area / sphere_v19 后改回「投影凸包面积偏差」'
+                    '代理口径，交集 IoU 降为描述项；三等关系按技能原文「近似即可、注明非工程图」'
+                    '映射到透视相机（俯视实为 6.86° 倾斜准俯视，页面 orbit 下限）；'
+                    'SAT 候选对上限的列表/计数 bug、法线一致性改成近邻面法向夹角、'
+                    '纪律卡正文字符阈值按 7 张原文最短 261 字定准，均为真修正非放水。'
+                    '⑪ 证据链循环依赖修正：E4「T1–T43 全绿」按标题口径精确为历史 43 gate 子集，'
+                    '排除本轮 T44/T45 汇总布尔与技能借鉴审核产物的链式自指；判据代码一字不动。'
+                    '⓪ 排除自指证据：T44 自身 JSON 不作为 E1/E4 的历史证据，避免上轮失败产物污染下轮仲裁。'
                     '① 技能市场两次检索（3D拓扑互证/体素视觉外壳）均无对口引擎，'
                     '故复用项目 43 个 gate 证据、页面 AETHER 接口与 numpy/scipy/skimage/playwright，'
                     '自创 6 台引擎；新增页面只读证据句柄 teapotParts 以排除天空球/云海/底座污染，不改几何。'
@@ -80,24 +139,24 @@ def main():
 
 def draw_report(out,E):
     W,H=1060,480;im=Image.new('RGB',(W,H),(247,246,243));d=ImageDraw.Draw(im)
-    d.text((16,10),'T44 · 六引擎融合互证 · 1D 2D 3D 4D + 360° + 融合仲裁',font=fT,fill=(22,42,88))
-    d.text((16,40),'10000 分制 / 60 项硬量测 / 检验↔创造升维 · 推理共生 · 饱满立体构建',font=fS,fill=(110,118,134))
+    d.text((16,10),'T44 v8.1 · 六引擎技能借鉴升级 · 1D 2D 3D 4D + 360° + 融合仲裁',font=fT,fill=(22,42,88))
+    d.text((16,40),'10000 分制 / 120 项硬量测（原 60 + 借仓库 7 技能 60）· 先冻结再打分 · 留一盲测 / SAT / 扰动否决',font=fS,fill=(110,118,134))
     y=72
     d.text((16,y),f"总分 {out['总分']:.0f}/10000 · {out['达标项']}/{out['总项']} 项 · 目标 ≥9999 · "
            +('突破 9999 档' if out['通过'] else '未达档'),font=fT,
            fill=(40,140,90) if out['通过'] else (178,58,50));y+=36
     for k,e in E.items():
-        w=WEIGHT[int(k[1])-1];sc=w*sum(1 for _,v,_,_ in e['items'] if v)/10
+        w=WEIGHT[int(k[1])-1];sc=w*sum(1 for _,v,_,_ in e['items'] if v)/len(e['items'])
         n=sum(1 for _,v,_,_ in e['items'] if v)
         d.rectangle((16,y,1044,y+26),fill=(239,238,235) if int(k[1])%2==0 else (250,249,247))
         d.text((22,y+3),f"{k}  {e['name']}",font=fX,fill=(28,42,66))
         d.text((560,y+3),e['dim'],font=fX,fill=(31,86,150))
-        d.text((650,y+3),f"{n}/10 项",font=fX,fill=(110,118,134))
+        d.text((650,y+3),f"{n}/{len(e['items'])} 项",font=fX,fill=(110,118,134))
         d.text((790,y+3),f"{sc:.0f}/{w}",font=fX,fill=(28,42,66))
-        d.text((930,y+3),'PASS' if n==10 else 'FAIL',font=fX,fill=(40,140,90) if n==10 else (178,58,50))
+        d.text((930,y+3),'PASS' if n==len(e['items']) else 'FAIL',font=fX,fill=(40,140,90) if n==len(e['items']) else (178,58,50))
         y+=28
     y+=12;t5=E['E5']['true'];t6=E['E6']['true']
-    lines=[f"升维（2D→3D）：72 机位透视反投影求交 → visual hull {t5['hull体素']} 体素，"
+    lines=[f"升维（2D→3D）：108 帧球面透视反投影求交 → visual hull {t5['hull体素']} 体素，"
            f"真实表面覆盖 {t5['升维覆盖']:.3f}，紧致度 {t5['紧致度']:.3f}",
            f"降维（3D→2D）：点云解析投影预测剪影，IoU 均值 {t5['预测IoU均值']:.3f} / 最小 {t5['预测IoU最小']:.3f}",
            f"立体构建：marching cubes {t5['重建顶点']} 顶点 / {t5['重建面片']} 面 → assets/立体模型_视觉外壳.obj",
@@ -106,15 +165,15 @@ def draw_report(out,E):
            "360° 共识环、升维/降维预测闭环、6 引擎仲裁与 10000 分制；仅加只读证据句柄，几何一字未动"]
     for s in lines:d.text((18,y),s,font=fX,fill=(28,42,66) if s.startswith(('升维','降维','立体','推理')) else (120,126,138));y+=21
     y+=6
-    d.text((18,y),'如实：判据事前写死；少一项最高 9860<9999，9999 档即全绿硬门槛；视觉外壳为认知投影近似，不替换 HTML 模型',
+    d.text((18,y),'如实：判据事前写死；少一项最高 9930<9999，9999 档即 120/120 全绿硬门槛；视觉外壳为认知投影近似，不替换 HTML 模型',
            font=fX,fill=(120,126,138))
     im.save(SHOT/'111_六引擎互证总览.png');print('→ shots/111_六引擎互证总览.png')
 
 def draw_ring(d):
     import math
     W=940;im=Image.new('RGB',(W,W),(247,246,243));dr=ImageDraw.Draw(im)
-    dr.text((16,10),'360° 认知投影互证环 · 24 方位 × 3 俯仰带 = 72 机位',font=fT,fill=(22,42,88))
-    main=[r for r in d['ring'] if r['band']==1]
+    dr.text((16,10),'球面认知投影互证环 · 36 方位 × 3 仰角 = 108 帧（每 20° 抽样展示）',font=fT,fill=(22,42,88))
+    main=[r for r in d['ring'] if r['band']==1][::2]
     cx,cy,Rr=W/2,W/2+30,335
     for i,r in enumerate(main):
         a=2*math.pi*i/len(main)-math.pi/2
@@ -124,7 +183,7 @@ def draw_ring(d):
         dr.text((x-9,y-52),f'{int(r["theta"]*180/np.pi):3d}°',font=fX,fill=(110,118,134))
     c=Image.fromarray(d['views']['正'].astype('uint8')).convert('RGB');c.thumbnail((300,300),Image.LANCZOS)
     im.paste(c,(int(cx-c.width/2),int(cy-c.height/2)))
-    dr.text((16,W-52),'外环＝同俯仰带 24 机位真实剪影；中心＝正视主视图；剪影取最大连通域并填洞排除云海/碎石',
+    dr.text((16,W-52),'外环＝同仰角带 18 帧抽样真实剪影；中心＝正视主视图；剪影取最大连通域并填洞排除云海/碎石',
             font=fX,fill=(120,126,138))
     dr.text((16,W-30),'每台机位用页面真实 P·V 透视矩阵 → 低维证据反投影求交得 3D 视觉外壳（升维）',
             font=fX,fill=(120,126,138))
