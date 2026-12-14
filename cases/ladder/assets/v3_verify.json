@@ -1,0 +1,23 @@
+{
+ "modes": [
+  "solid",
+  "wire",
+  "topo4",
+  "wire3d"
+ ],
+ "errs": [],
+ "rot": {
+  "dyaw": 1.44,
+  "dpitch": 0.42,
+  "sparse": 2904,
+  "cull": true,
+  "spin": true
+ },
+ "mobile": {
+  "sw": 390,
+  "iw": 390,
+  "over": false
+ },
+ "hud": "自检 11/11 ｜ 4268 v / 4456 f / 8712 e ｜ Σχ 12 · 边界 0 | 分段轮廓 40 环 × 64 点 ｜ 削角 0.33728 ｜ 剖面 sha16 6a6c73a54a0376b8 | P0 标注一致性 FAIL（冲突 0.52816） ｜ 双证据层 NOT_COMPARABLE | rep-spec-v3 PARTIAL 6/9 · 主视缺口 4.1872 | 逐行共识 57.2% ｜ 输入准入 FAIL ｜ paradata 5/5（④提梁 F 级推定）",
+ "foot": "铸铁壶 突破 · 四档 ｜ 拖拽旋转 · 滚轮缩放 · 1–4 切档 · 0 复位 · F/R/Q/P ｜ 零外链断网可开 · 矢量主交付：铸铁壶_突破版_完整拓扑线框四视图.svg ｜ 协议 v3 PARTIAL 6/9 · 输入准入 FAIL · 不得标复刻完成"
+}

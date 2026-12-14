@@ -1,0 +1,31 @@
+{
+ "protocol": "rep-spec-v3 · 阈值未改",
+ "before": {
+  "loss": 7.873,
+  "xor": 0.08954,
+  "width": 0.10268,
+  "haus": 20.0
+ },
+ "after": {
+  "loss": 38.9133,
+  "xor": 0.12447,
+  "width": 0.40067,
+  "haus": 34.98571
+ },
+ "checks_before": {
+  "xor": false,
+  "width": false,
+  "haus": false
+ },
+ "checks_after": {
+  "xor": false,
+  "width": false,
+  "haus": false
+ },
+ "improvement": {
+  "loss": -31.0402,
+  "haus": -14.986,
+  "xor": -0.03494
+ },
+ "note": "同一冻结判据、同一标定、同一阈值下两个几何候选的真算对照；不是口径变更，故可比（v2 三格账本仍 NOT_COMPARABLE）。"
+}

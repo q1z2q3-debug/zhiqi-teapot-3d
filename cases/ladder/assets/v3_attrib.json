@@ -1,0 +1,54 @@
+{
+ "project": "zhiqi-teapot-3d / cases/ladder",
+ "stage": "P1",
+ "title": "双证据层分区归因（模型正交投影 ↔ 图75 UV 青线）",
+ "scale": {
+  "px_per_unit": 232.0,
+  "cx": 285.0,
+  "y0": 1040.0,
+  "note": "模型半宽=1.0 ↔ 232 px；y=0 ↔ 底收 y1040"
+ },
+ "regions": {
+  "壶身直壁": {
+   "n_ref": 1844,
+   "n_model": 1893,
+   "p50": 5.9,
+   "p95": 27.38,
+   "ref_to_model_p95": 15.75,
+   "model_to_ref_p95": 32.06,
+   "verdict": "FAIL"
+  },
+  "提梁拱": {
+   "n_ref": 2667,
+   "n_model": 1663,
+   "p50": 16.16,
+   "p95": 69.58,
+   "ref_to_model_p95": 68.25,
+   "model_to_ref_p95": 72.21,
+   "verdict": "FAIL"
+  },
+  "壶嘴": {
+   "n_ref": 393,
+   "n_model": 271,
+   "p50": 6.65,
+   "p95": 60.7,
+   "ref_to_model_p95": 63.86,
+   "model_to_ref_p95": 15.87,
+   "verdict": "FAIL"
+  },
+  "盖与钮": {
+   "n_ref": 659,
+   "n_model": 60,
+   "p50": 10.13,
+   "p95": 19.4,
+   "ref_to_model_p95": 19.08,
+   "model_to_ref_p95": 46.22,
+   "verdict": "FAIL"
+  }
+ },
+ "pass_n": 0,
+ "check_n": 4,
+ "verdict": "PARTIAL",
+ "rule": "阈值 12 px 预注册；不按分件合并总分、不放大 τ、不事后改口径；FAIL 如实留",
+ "honest": "UV 网格是曲面经纬而非正交轮廓，偏差含 UV 密度与透视/标注线，不等同形制误差"
+}

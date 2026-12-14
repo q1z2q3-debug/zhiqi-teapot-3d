@@ -35,7 +35,17 @@ INFO = dict(tag=os.environ.get("TEA_TAG","P1"), attrib=dict(pass_n=AT["pass_n"],
                             best=CD["decision"]["best"]["p95"], replace=CD["decision"]["replace"]),
             topo=dict(n_edges=TV["n_edges"], n_segments=TV["n_segments"]),
             p0="标注一致性 FAIL（冲突 0.52816）", dual="双证据层 NOT_COMPARABLE",
-            rep="复刻协议 v2 · 9 条 PARTIAL 0/9 · 缺口 2585→252")
+            rep="复刻协议 v2 · 9 条 PARTIAL 0/9 · 缺口 2585→252",
+            v3=(dict(protocol="rep-spec-v3", verdict=json.load(open(os.path.join(A,"rep_v3_eval.json")))["verdict"],
+                     pass_n=json.load(open(os.path.join(A,"rep_v3_eval.json")))["pass_n"],
+                     consensus=json.load(open(os.path.join(A,"rep_consensus.json")))["consensus_rate"],
+                     gate=json.load(open(os.path.join(A,"rep_input_gate.json")))["verdict"],
+                     loss=json.load(open(os.path.join(A,"rep_v3_decision.json")))["adopted"]["loss"])
+                if os.environ.get("TEA_TAG")=="突破" else None),
+            paradata=([dict(id=q["id"],name=q["name"],**q.get("paradata",dict(grade="?",source="",confidence=0)))
+                       for q in G["parts"]] if os.environ.get("TEA_TAG")=="突破" else []))
+if INFO["tag"]!="突破":
+    INFO.pop("v3",None); INFO.pop("paradata",None)
 
 HTML = r'''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -208,12 +218,17 @@ function draw(){
   +' ｜ '+G.V+' v / '+G.F+' f / '+G.E+' e ｜ Σχ '+G.chi+' · 边界 '+G.BND
   +'<br>分段轮廓 '+G.n_ring+' 环 × '+G.seg+' 点 ｜ 削角 '+G.cham+' ｜ 剖面 sha16 '+G.ring_sha16
   +'<br>P0 '+INFO.p0+' ｜ '+INFO.dual
-  +'<br>'+(INFO.tag==='复刻' ? INFO.rep+' ｜ 路线：参考剖面驱动重建'
+  +'<br>'+(INFO.tag==='突破'
+      ? INFO.v3.protocol+' '+INFO.v3.verdict+' '+INFO.v3.pass_n+'/9 · 主视缺口 '+INFO.v3.loss
+        +'<br>逐行共识 '+(INFO.v3.consensus*100).toFixed(1)+'% ｜ 输入准入 '+INFO.v3.gate
+        +' ｜ paradata 5/5（④提梁 F 级推定）'
+      : INFO.tag==='复刻' ? INFO.rep+' ｜ 路线：参考剖面驱动重建'
       : '分区归因 '+INFO.attrib.verdict+' '+INFO.attrib.pass_n+'/'+INFO.attrib.check_n
         +' ｜ 候选回检 '+INFO.candidates.baseline+'→'+INFO.candidates.best+' px，替换 '+INFO.candidates.replace);
  document.getElementById('foot').textContent='铸铁壶 '+INFO.tag+' · 四档 ｜ 拖拽旋转 · 滚轮缩放 · 1–4 切档 · 0 复位 · F/R/Q/P ｜ 零外链断网可开 · 矢量主交付：'
-  +(INFO.tag==='复刻'?'铸铁壶_复刻_完整拓扑线框四视图.svg':'铸铁壶_完整拓扑线框四视图.svg')
-  +' ｜ '+(INFO.tag==='复刻'?'复刻协议 PARTIAL 0/9 · 不得标复刻完成':INFO.attrib.verdict+' '+INFO.attrib.pass_n+'/'+INFO.attrib.check_n+' · 不得标复刻完成');
+  +(INFO.tag==='突破'?'铸铁壶_突破版_完整拓扑线框四视图.svg':INFO.tag==='复刻'?'铸铁壶_复刻_完整拓扑线框四视图.svg':'铸铁壶_完整拓扑线框四视图.svg')
+  +' ｜ '+(INFO.tag==='突破'?'协议 v3 '+INFO.v3.verdict+' '+INFO.v3.pass_n+'/9 · 输入准入 '+INFO.v3.gate+' · 不得标复刻完成'
+      :INFO.tag==='复刻'?'复刻协议 PARTIAL 0/9 · 不得标复刻完成':INFO.attrib.verdict+' '+INFO.attrib.pass_n+'/'+INFO.attrib.check_n+' · 不得标复刻完成');
 }
 var drag=false,lx=0,ly=0;
 cv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;spin=false;});

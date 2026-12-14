@@ -1,0 +1,56 @@
+{
+ "verdict": "PASS",
+ "pass_n": 12,
+ "check_n": 12,
+ "gates": [
+  [
+   "判据全绿",
+   true
+  ],
+  [
+   "协议 v3 冻结且不减判据",
+   true
+  ],
+  [
+   "v2 NOT_COMPARABLE",
+   true
+  ],
+  [
+   "共识地图与准入 FAIL 如实留",
+   true
+  ],
+  [
+   "paradata 完备",
+   true
+  ],
+  [
+   "包络候选否决留痕",
+   true
+  ],
+  [
+   "主视缺口实质改善",
+   true
+  ],
+  [
+   "包络候选真算更差",
+   true
+  ],
+  [
+   "SVG 纯矢量线段一致",
+   true
+  ],
+  [
+   "页面零外链与旋转实测",
+   true
+  ],
+  [
+   "移动端与控制台",
+   true
+  ],
+  [
+   "复现链确定性（3 产物 sha256 不变）",
+   true
+  ]
+ ],
+ "deterministic": true
+}

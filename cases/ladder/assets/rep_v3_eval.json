@@ -1,0 +1,79 @@
+{
+ "protocol": "rep-spec-v3",
+ "verdict": "PARTIAL",
+ "pass_n": 6,
+ "check_n": 9,
+ "checks": [
+  {
+   "name": "门形拱垂直度",
+   "got": 0.0,
+   "limit": 0.02,
+   "ok": true,
+   "note": "立柱环 32 · y 单调 True"
+  },
+  {
+   "name": "门形拱顶弧",
+   "got": 0.12469,
+   "limit": 0.2,
+   "ok": true,
+   "note": "sin^p 拟合残差"
+  },
+  {
+   "name": "藤编握把独立封闭",
+   "got": "χ2/BND0",
+   "limit": "χ2/BND0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "剖面与逐行读数同源",
+   "got": 0.0,
+   "limit": 1e-06,
+   "ok": true,
+   "note": "6a6c73a54a0376b8"
+  },
+  {
+   "name": "结构闭合与无越界",
+   "got": "χ12/BND0/Z0",
+   "limit": "χ12/0/0",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "paradata 完备",
+   "got": 5,
+   "limit": 5,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "L 格剪影 XOR",
+   "got": 0.08195,
+   "limit": 0.035,
+   "ok": false,
+   "note": ""
+  },
+  {
+   "name": "L 格逐行宽度 p95",
+   "got": 0.10635,
+   "limit": 0.1,
+   "ok": false,
+   "note": ""
+  },
+  {
+   "name": "L 格边界 Haus p95",
+   "got": 15.26,
+   "limit": 6.0,
+   "ok": false,
+   "note": ""
+  }
+ ],
+ "relation": "NOT_COMPARABLE to v2",
+ "evidence_account": {
+  "consensus_rate": 0.57219,
+  "conflict_segments": 4,
+  "input_gate": "FAIL",
+  "p0_conflict": 0.52816
+ },
+ "honest": "读数来自 AI 生成 UV 线框，非实物取样；不宣称开模尺寸，不得标复刻完成。"
+}

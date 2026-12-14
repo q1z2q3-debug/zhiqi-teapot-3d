@@ -169,12 +169,17 @@ function draw(){
   +' ｜ '+G.V+' v / '+G.F+' f / '+G.E+' e ｜ Σχ '+G.chi+' · 边界 '+G.BND
   +'<br>分段轮廓 '+G.n_ring+' 环 × '+G.seg+' 点 ｜ 削角 '+G.cham+' ｜ 剖面 sha16 '+G.ring_sha16
   +'<br>P0 '+INFO.p0+' ｜ '+INFO.dual
-  +'<br>'+(INFO.tag==='复刻' ? INFO.rep+' ｜ 路线：参考剖面驱动重建'
+  +'<br>'+(INFO.tag==='突破'
+      ? INFO.v3.protocol+' '+INFO.v3.verdict+' '+INFO.v3.pass_n+'/9 · 主视缺口 '+INFO.v3.loss
+        +'<br>逐行共识 '+(INFO.v3.consensus*100).toFixed(1)+'% ｜ 输入准入 '+INFO.v3.gate
+        +' ｜ paradata 5/5（④提梁 F 级推定）'
+      : INFO.tag==='复刻' ? INFO.rep+' ｜ 路线：参考剖面驱动重建'
       : '分区归因 '+INFO.attrib.verdict+' '+INFO.attrib.pass_n+'/'+INFO.attrib.check_n
         +' ｜ 候选回检 '+INFO.candidates.baseline+'→'+INFO.candidates.best+' px，替换 '+INFO.candidates.replace);
  document.getElementById('foot').textContent='铸铁壶 '+INFO.tag+' · 四档 ｜ 拖拽旋转 · 滚轮缩放 · 1–4 切档 · 0 复位 · F/R/Q/P ｜ 零外链断网可开 · 矢量主交付：'
-  +(INFO.tag==='复刻'?'铸铁壶_复刻_完整拓扑线框四视图.svg':'铸铁壶_完整拓扑线框四视图.svg')
-  +' ｜ '+(INFO.tag==='复刻'?'复刻协议 PARTIAL 0/9 · 不得标复刻完成':INFO.attrib.verdict+' '+INFO.attrib.pass_n+'/'+INFO.attrib.check_n+' · 不得标复刻完成');
+  +(INFO.tag==='突破'?'铸铁壶_突破版_完整拓扑线框四视图.svg':INFO.tag==='复刻'?'铸铁壶_复刻_完整拓扑线框四视图.svg':'铸铁壶_完整拓扑线框四视图.svg')
+  +' ｜ '+(INFO.tag==='突破'?'协议 v3 '+INFO.v3.verdict+' '+INFO.v3.pass_n+'/9 · 输入准入 '+INFO.v3.gate+' · 不得标复刻完成'
+      :INFO.tag==='复刻'?'复刻协议 PARTIAL 0/9 · 不得标复刻完成':INFO.attrib.verdict+' '+INFO.attrib.pass_n+'/'+INFO.attrib.check_n+' · 不得标复刻完成');
 }
 var drag=false,lx=0,ly=0;
 cv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;spin=false;});

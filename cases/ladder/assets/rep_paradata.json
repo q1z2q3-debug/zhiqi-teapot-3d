@@ -1,0 +1,45 @@
+{
+ "parts": [
+  {
+   "id": 1,
+   "name": "壶身本体",
+   "grade": "R",
+   "source": "L 格逐行实测轮廓反算 r(y)，40 环只作线性插值",
+   "confidence": 0.92,
+   "uncertainty": 0.08
+  },
+  {
+   "id": 2,
+   "name": "壶盖",
+   "grade": "A",
+   "source": "盖/钮由 R 级器形尺度与形制先验推定",
+   "confidence": 0.55,
+   "uncertainty": 0.45
+  },
+  {
+   "id": 3,
+   "name": "壶嘴",
+   "grade": "I",
+   "source": "圆锥台参数由三视标注弱反推",
+   "confidence": 0.45,
+   "uncertainty": 0.55
+  },
+  {
+   "id": 4,
+   "name": "拱门提梁",
+   "grade": "F",
+   "source": "门形拱为装壶适配后的形制判断，立柱/顶弧由读数定",
+   "confidence": 0.62,
+   "uncertainty": 0.38
+  },
+  {
+   "id": 5,
+   "name": "藤编握把",
+   "grade": "A",
+   "source": "藤编握把来自左格缠绕纹/中格粗头/右格横杆的形态先验",
+   "confidence": 0.5,
+   "uncertainty": 0.5
+  }
+ ],
+ "note": "每分件携带 (grade, source, confidence)：对应《伦敦宪章》4.4/4.10 不确定性可视化；构建口径与评价口径同为 L 格主视。"
+}

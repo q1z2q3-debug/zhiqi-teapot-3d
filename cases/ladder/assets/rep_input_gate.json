@@ -1,0 +1,35 @@
+{
+ "checks": [
+  {
+   "name": "多视图一致性（共识覆盖率 ≥ 0.80）",
+   "value": 0.57219,
+   "threshold": 0.8,
+   "ok": false
+  },
+  {
+   "name": "标注自洽性（尺寸链闭合环 surplus = 0）",
+   "value": 2,
+   "threshold": 0,
+   "ok": false
+  },
+  {
+   "name": "各向异性（双轴标定偏差 ≤ 0.10）",
+   "value": 1.1888,
+   "threshold": 0.1,
+   "ok": false
+  }
+ ],
+ "surplus": {
+  "横向": 2,
+  "纵向": 1
+ },
+ "anisotropy": {
+  "L": 0.0937,
+  "M": 1.1888,
+  "R": 0.2597
+ },
+ "action": "任一不通过 → 进入『换输入』流程，不进入优化流程；FAIL 如实留，不包装。",
+ "note": "上游 review-gate 只管产物侧，本关卡管输入侧（本仓原生增补）。",
+ "verdict": "FAIL",
+ "pass_n": 0
+}

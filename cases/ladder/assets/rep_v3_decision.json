@@ -1,0 +1,37 @@
+{
+ "protocol": "rep-spec-v3",
+ "candidates": {
+  "envelope_arch": {
+   "loss": 38.9133,
+   "verdict": "REJECTED",
+   "archive": "archive/v3.3_实测包络驱动提梁_被否稿.json"
+  },
+  "single_view_build": {
+   "loss": 4.1872,
+   "verdict": "ADOPTED"
+  }
+ },
+ "baseline_v2_in_v3_view": {
+  "loss": 7.873,
+  "note": "NOT_COMPARABLE 到 v2 三格账"
+ },
+ "adopted": {
+  "loss": 4.1872,
+  "L": {
+   "xor": 0.08195,
+   "width": 0.10635,
+   "haus": 15.26434
+  },
+  "checks": {
+   "xor": false,
+   "width": false,
+   "haus": false
+  },
+  "V": 4268,
+  "F": 4456,
+  "E": 8712,
+  "selfcheck": "11/11"
+ },
+ "loop": "检验（冻结判据）→ 创造（包络驱动）→ 检验（真算更差）→ 否决替换、另库留痕 → 采纳单格最优",
+ "honest": "读数来自 AI 生成 UV 线框，非实物取样；棱线/壶嘴参数属 A/I 级推定，不宣称开模尺寸，不得标复刻完成"
+}
