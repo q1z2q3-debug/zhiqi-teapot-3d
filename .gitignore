@@ -1,0 +1,11 @@
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+.crop_*.png
+_check.js
+*.log
+# 冷存口径：GB 级母本与大页不进仓，挂 Releases（包内保留原路径）
+*.psd
+*.blend
+*.stl

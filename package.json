@@ -1,0 +1,13 @@
+{
+  "name": "zhiqi-teapot-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "般若自在烧壶 · 拓扑线框三视图与单文件 3D（制器尚象方法链复刻案例）",
+  "scripts": {
+    "verify": "node scripts/verify.js",
+    "verify2": "node scripts/verify2.js"
+  },
+  "devDependencies": {
+    "puppeteer": "^22.0.0"
+  }
+}

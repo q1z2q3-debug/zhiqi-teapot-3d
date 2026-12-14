@@ -1,0 +1,227 @@
+{
+ "protocol": "evaluation-spec-v1",
+ "note": "存疑稿另库 · 不删除不覆盖",
+ "strokes": [
+  {
+   "idx": 0,
+   "len_px": 5750.6,
+   "cls": "S",
+   "reason": "结构笔（长度 ≥ P60=391px）：L=5751, span=1081",
+   "x": [
+    49.0,
+    1047.0
+   ],
+   "y": [
+    110.0,
+    1191.0
+   ],
+   "disputed": true,
+   "grade": "R",
+   "ledger": "转录账"
+  },
+  {
+   "idx": 12,
+   "len_px": 399.5,
+   "cls": "S",
+   "reason": "结构笔（长度 ≥ P60=391px）：L=400, span=134",
+   "x": [
+    814.0,
+    925.0
+   ],
+   "y": [
+    443.0,
+    577.0
+   ],
+   "disputed": true,
+   "grade": "R",
+   "ledger": "转录账"
+  },
+  {
+   "idx": 13,
+   "len_px": 395.8,
+   "cls": "S",
+   "reason": "结构笔（长度 ≥ P60=391px）：L=396, span=152",
+   "x": [
+    899.0,
+    986.0
+   ],
+   "y": [
+    465.0,
+    617.0
+   ],
+   "disputed": true,
+   "grade": "R",
+   "ledger": "转录账"
+  },
+  {
+   "idx": 14,
+   "len_px": 394.8,
+   "cls": "S",
+   "reason": "结构笔（长度 ≥ P60=391px）：L=395, span=130",
+   "x": [
+    740.0,
+    832.0
+   ],
+   "y": [
+    276.0,
+    406.0
+   ],
+   "disputed": true,
+   "grade": "R",
+   "ledger": "转录账"
+  },
+  {
+   "idx": 15,
+   "len_px": 391.2,
+   "cls": "S",
+   "reason": "结构笔（长度 ≥ P60=391px）：L=391, span=122",
+   "x": [
+    270.0,
+    367.0
+   ],
+   "y": [
+    274.0,
+    396.0
+   ],
+   "disputed": true,
+   "grade": "R",
+   "ledger": "转录账"
+  },
+  {
+   "idx": 16,
+   "len_px": 391.0,
+   "cls": "S",
+   "reason": "结构笔（长度 ≥ P60=391px）：L=391, span=124",
+   "x": [
+    661.0,
+    785.0
+   ],
+   "y": [
+    218.0,
+    338.0
+   ],
+   "disputed": true,
+   "grade": "R",
+   "ledger": "转录账"
+  },
+  {
+   "idx": 17,
+   "len_px": 389.4,
+   "cls": "V",
+   "reason": "体积笔（P25–P60）：L=389, span=124",
+   "x": [
+    321.0,
+    445.0
+   ],
+   "y": [
+    215.0,
+    334.0
+   ],
+   "disputed": true,
+   "grade": "R",
+   "ledger": "转录账"
+  },
+  {
+   "idx": 20,
+   "len_px": 303.0,
+   "cls": "V",
+   "reason": "体积笔（P25–P60）：L=303, span=119",
+   "x": [
+    87.0,
+    206.0
+   ],
+   "y": [
+    663.0,
+    708.0
+   ],
+   "disputed": true,
+   "grade": "R",
+   "ledger": "转录账"
+  },
+  {
+   "idx": 22,
+   "len_px": 292.6,
+   "cls": "V",
+   "reason": "体积笔（P25–P60）：L=293, span=115",
+   "x": [
+    898.0,
+    1013.0
+   ],
+   "y": [
+    663.0,
+    708.0
+   ],
+   "disputed": true,
+   "grade": "R",
+   "ledger": "转录账"
+  },
+  {
+   "idx": 28,
+   "len_px": 240.6,
+   "cls": "V",
+   "reason": "体积笔（P25–P60）：L=241, span=93",
+   "x": [
+    765.0,
+    858.0
+   ],
+   "y": [
+    398.0,
+    456.0
+   ],
+   "disputed": true,
+   "grade": "R",
+   "ledger": "转录账"
+  },
+  {
+   "idx": 29,
+   "len_px": 231.9,
+   "cls": "G",
+   "reason": "手势笔（P10–P25）：L=232, span=98",
+   "x": [
+    718.0,
+    756.0
+   ],
+   "y": [
+    291.0,
+    389.0
+   ],
+   "disputed": true,
+   "grade": "R",
+   "ledger": "转录账"
+  },
+  {
+   "idx": 33,
+   "len_px": 218.1,
+   "cls": "G",
+   "reason": "手势笔（P10–P25）：L=218, span=97",
+   "x": [
+    898.0,
+    922.0
+   ],
+   "y": [
+    376.0,
+    473.0
+   ],
+   "disputed": true,
+   "grade": "R",
+   "ledger": "转录账"
+  },
+  {
+   "idx": 34,
+   "len_px": 217.8,
+   "cls": "C",
+   "reason": "修饰笔（< P10=218px）：L=218, span=94",
+   "x": [
+    174.0,
+    205.0
+   ],
+   "y": [
+    370.0,
+    464.0
+   ],
+   "disputed": true,
+   "grade": "R",
+   "ledger": "转录账"
+  }
+ ]
+}

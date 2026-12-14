@@ -1,0 +1,248 @@
+{
+ "schema": 1,
+ "note": "器型谱的唯一数据源：首页卡片由本册生成，闸门据本册立判据。新增一件器物 = 加一条记录 + 落文件，不改 mkhome.py。entry/thumb 用仓库内相对路径原样写中文，生成时再 quote。 登记了 rebuild 的案例会被闸门在洁净沙箱里重跑一遍，md5 不符即红。",
+ "cases": [
+  {
+   "key": "mdt_wai",
+   "title": "曼陀罗 · 外",
+   "meta": "肩部回纹程序绘，格子近方",
+   "entry": "cases/patterns/mdt_wai/03_曼陀罗外.html",
+   "thumb": "cases/patterns/mdt_wai/04_上器.png",
+   "crop": "vase",
+   "badge": "接缝 1.09",
+   "class": "纹样轨"
+  },
+  {
+   "key": "mdt_zhong",
+   "title": "曼陀罗 · 中",
+   "meta": "八瓣放射，三朵团花",
+   "entry": "cases/patterns/mdt_zhong/03_曼陀罗中.html",
+   "thumb": "cases/patterns/mdt_zhong/04_上器.png",
+   "crop": "vase",
+   "badge": "接缝 0.81",
+   "class": "纹样轨"
+  },
+  {
+   "key": "hulu",
+   "title": "葫芦瓶 · 七子",
+   "meta": "口朝上，双鼓按 φ 反推",
+   "entry": "cases/hulu/03_葫芦娃.html",
+   "thumb": "cases/hulu/04_上器.png",
+   "crop": "vase",
+   "badge": "接缝 0.96",
+   "class": "案例轨"
+  },
+  {
+   "key": "yonge",
+   "title": "咏鹅梅瓶",
+   "meta": "AI 白描母本 → 矢量 → 上色 → 上器",
+   "entry": "cases/yonge/04_咏鹅梅瓶.html",
+   "thumb": "cases/yonge/03_上色.png",
+   "crop": "vase",
+   "badge": "四态",
+   "class": "案例轨"
+  },
+  {
+   "key": "xiaoqiao",
+   "title": "小桥流水人家",
+   "meta": "满铺构图，题句入画",
+   "entry": "cases/xiaoqiao/03_小桥流水人家.html",
+   "thumb": "cases/xiaoqiao/04_上器.png",
+   "crop": "vase",
+   "badge": "青花",
+   "class": "案例轨"
+  },
+  {
+   "key": "qinyuanchun",
+   "title": "沁园春 · 雪",
+   "meta": "红料 1.79%，第一版定稿",
+   "entry": "cases/qinyuanchun/03_沁园春雪.html",
+   "thumb": "cases/qinyuanchun/04_上器.png",
+   "crop": "vase",
+   "badge": "青花釉里红",
+   "class": "案例轨"
+  },
+  {
+   "key": "kongxiang",
+   "title": "舍利子空相水洗",
+   "meta": "图52 逐行 50 点实测、只作线性插值；中腰圆滑鼓棱、圈足竖直至底、黑牌只在上半锥台",
+   "entry": "cases/kongxiang/01_形制对齐版.html",
+   "thumb": "cases/kongxiang/03_正视.png",
+   "crop": "none",
+   "box": [
+    760,
+    560
+   ],
+   "badge": "自检 14/14",
+   "class": "数字转译",
+   "single_file": true,
+   "obj": "cases/kongxiang/02_模型.obj",
+   "audit": {
+    "report": "cases/kongxiang/09_审计.json",
+    "selfcheck": "14/14",
+    "selfcheck_j": "8/8",
+    "vertices": 3072,
+    "faces": 2880,
+    "edges": 2448,
+    "parts": 1,
+    "unit_px": 100.0,
+    "quad_only": true,
+    "buttons": 20
+   },
+   "rebuild": {
+    "builder": "cases/kongxiang/源/生成_空相水洗_形制对齐版.py",
+    "out": "舍利子空相水洗_形制对齐版.html",
+    "md5": "427a031a97a9d9b27ef9e3536ba18b78",
+    "ref": "cases/kongxiang/01_形制对齐版.html",
+    "needs": [
+     "cases/kongxiang/源/badge_b64.txt",
+     "cases/kongxiang/源/badge.png",
+     "cases/kongxiang/源/读数表.txt"
+    ],
+    "note": "四依赖洁净重跑 0.3s，页面 md5 逐字节相同；无图像库依赖。读数表.txt 原包即 0 字节，照原样留空"
+   },
+   "sources": {
+    "reports": "cases/kongxiang/报告/",
+    "shots": "cases/kongxiang/验收图/",
+    "cognition": "playbook/元认知内核/",
+    "doc": "docs/11-水洗形制对齐与全绿陷阱.md"
+   },
+   "relation": "同一内核换器型：浅腹出腰水器；无 H（连接点）、有 Q（比例表）"
+  },
+  {
+   "key": "bodhi",
+   "title": "菩提無礙壺",
+   "meta": "按 TEA-01 三视逐行实测重建器形，默认单纯壶、V 键请回托碟",
+   "entry": "cases/bodhi/01_单纯壶版.html",
+   "thumb": "cases/bodhi/03_正视.png",
+   "crop": "none",
+   "box": [
+    520,
+    760
+   ],
+   "badge": "自检 65/65",
+   "class": "数字转译",
+   "single_file": true,
+   "obj": "cases/bodhi/02_模型.obj",
+   "audit": {
+    "report": "cases/bodhi/09_审计.json",
+    "selfcheck": "65/65",
+    "vertices": 3588,
+    "faces": 3544,
+    "edges": 7128,
+    "parts": 6,
+    "unit_mm": 68.1818,
+    "quad_only": true,
+    "points": [
+     "H0",
+     "H1",
+     "HL",
+     "HT",
+     "HC",
+     "S0",
+     "S0a",
+     "S0b",
+     "S0c",
+     "L0",
+     "K0",
+     "B0",
+     "B1"
+    ],
+    "selfcheck_j": "13/13",
+    "points_n": 13,
+    "buttons": 29
+   },
+   "rebuild": {
+    "builder": "cases/bodhi/源/生成_单纯壶隐藏托盘版.py",
+    "out": "菩提無礙壺_单纯壶版.html",
+    "md5": "4579f31556d9ce4acaec237354798818",
+    "ref": "cases/bodhi/01_单纯壶版.html",
+    "needs": [
+     "cases/bodhi/源/菩提無礙壺_网格.json",
+     "cases/bodhi/源/菩提無礙壺_题名子集.ttf",
+     "cases/bodhi/assets/fonts/MaShanZheng-Regular.ttf",
+     "cases/bodhi/assets/fonts/NotoSerif_壺_subset.ttf"
+    ],
+    "note": "洁净沙箱只带四个依赖重跑，成品 md5 逐字节相同；2026-12-12 实测通过"
+   },
+   "sources": {
+    "builder_lines": 2061,
+    "reports": "cases/bodhi/报告/",
+    "playbook": "playbook/菩提壶/",
+    "prompts": "prompts/菩提壶/",
+    "shots": "cases/bodhi/验收图/"
+   },
+   "site": "https://q1z2q3-debug.github.io/bodhi-teapot-3d/",
+   "repo": "https://github.com/q1z2q3-debug/bodhi-teapot-3d",
+   "relation": "并排不合并：成品页、构建链、方法卡入本站；历史成品、逐版截图、网格史留在专题仓"
+  },
+  {
+   "key": "bodhi_mat",
+   "title": "菩提 · 六相材质层",
+   "meta": "同一页面 G 键切六相：汝窑开片／紫泥／德化微透／染付回纹带／描金／几何彩陶；素坯态与原始页逐像素相同",
+   "entry": "cases/bodhi/13_六相材质层.html",
+   "thumb": "cases/bodhi/14_六相六格_实体.png",
+   "crop": "none",
+   "box": [
+    1200,
+    460
+   ],
+   "badge": "自检 66/66",
+   "class": "材质维度",
+   "section": "materials",
+   "single_file": true,
+   "audit": {
+    "report": "cases/bodhi/13_审计.json",
+    "selfcheck": "66/66",
+    "selfcheck_j": "13/13",
+    "vertices": 3588,
+    "faces": 3544,
+    "edges": 7128,
+    "parts": 5,
+    "buttons": 30
+   },
+   "rebuild": {
+    "builder": "cases/bodhi/源/生成_六相材质层.py",
+    "out": "菩提無礙壺_六相材质层.html",
+    "md5": "eedf2fbaa8eaa49bc90a42868933ea8d",
+    "ref": "cases/bodhi/13_六相材质层.html",
+    "needs": [
+     "cases/bodhi/源/菩提無礙壺_网格.json",
+     "cases/bodhi/源/菩提無礙壺_题名子集.ttf",
+     "cases/bodhi/assets/fonts/MaShanZheng-Regular.ttf",
+     "cases/bodhi/assets/fonts/NotoSerif_壺_subset.ttf"
+    ],
+    "note": "与 01 同一网格与字体，多一层 FS 材质分支；素坯态（G 回到 0）逐像素等于 01"
+   },
+   "sources": {
+    "base": "cases/bodhi/01_单纯壶版.html",
+    "doc": "docs/10-六相与材质维度.md",
+    "shot": "cases/bodhi/14_六相六格_实体.png"
+   },
+   "relation": "01 的材质扩层：几何、字体、自检前 65 条全部不动，第 66 条专验「只换着色不动网格」"
+  },
+  {
+   "key": "bodhi_six",
+   "title": "菩提 · 一壶六相",
+   "meta": "同一壶型六种材质与地域风格：汝窑／紫砂／德化／有田／骨瓷／摩洛哥彩陶，各附同型线框三视",
+   "entry": "cases/bodhi/11_六相材质解读.html",
+   "thumb": "cases/bodhi/12_六相六格.png",
+   "crop": "none",
+   "box": [
+    980,
+    560
+   ],
+   "badge": "六相 · 零外链",
+   "class": "材质维度",
+   "section": "materials",
+   "single_file": true,
+   "sources": {
+    "workflow": "playbook/六相工作流/",
+    "wire6": "playbook/六相工作流/projects/bodhi-water-washer/wire6/",
+    "localize": "cases/bodhi/源/六相_本地化记录.md",
+    "doc": "docs/10-六相与材质维度.md"
+   },
+   "relation": "同器第七种呈现：器形走 01 那一条链，本页只换材质层，不改几何"
+  }
+ ]
+}
