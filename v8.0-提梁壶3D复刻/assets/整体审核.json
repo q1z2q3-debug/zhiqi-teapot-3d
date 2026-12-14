@@ -1,0 +1,87 @@
+{
+  "判据": {
+    "bodyWidth_mm": 120,
+    "bodyHeight_mm": 110,
+    "totalHeight_mm": 190,
+    "ratio": "1:2",
+    "mmPerUnit": 31.25,
+    "modelFullWidth": 3.84,
+    "rimOuter_mm_max": 12,
+    "rimShrinkRatio_min": 0.4,
+    "rimToPear": 0.335,
+    "rimToPear_tol": 0.02,
+    "taperRatio": 2.98,
+    "taperRatio_tol": 0.5,
+    "interfaces": [
+      "壶身",
+      "壶盖",
+      "壶钮",
+      "提梁",
+      "缠绕套",
+      "左耳座",
+      "右耳座",
+      "壶嘴",
+      "滤孔"
+    ],
+    "v39_rim_mm": 20.6,
+    "drawing_ratio_labeled": 1.091,
+    "drawing_ratio_measured": 1.42
+  },
+  "名义尺度": {
+    "通过": true,
+    "值": {
+      "unit": "mm",
+      "scale": 1.2,
+      "mmPerUnit": 31.25,
+      "bodyWidth": 120,
+      "bodyHeight": 110,
+      "totalHeight": 190,
+      "ratio": "1:2",
+      "rimOuter": 9.9,
+      "rimInner": 6.6,
+      "drawingSelfConsistent": false
+    }
+  },
+  "图形自洽性": {
+    "gate": "未通过·如实挂起",
+    "标注比": 1.091,
+    "图上量得比": 1.42,
+    "如实声明": true
+  },
+  "接口矩阵": {
+    "通过": true,
+    "部件": [
+      "右耳座",
+      "壶嘴",
+      "壶盖",
+      "壶身",
+      "壶钮",
+      "左耳座",
+      "提梁",
+      "滤孔",
+      "缠绕套"
+    ]
+  },
+  "壶口收缩": {
+    "通过": true,
+    "v39_mm": 20.6,
+    "v40_mm": 9.875,
+    "收缩比例": 0.5206310679611651,
+    "rimToPear": 0.335,
+    "taperRatio": 2.98
+  },
+  "三视图关键点": {
+    "图75宽高比": 1.4169096209912537,
+    "3D宽高比": 1.1001821493624773,
+    "硬判据": false
+  },
+  "未通过gate": [
+    "图形自洽性",
+    "材质与色卡标定",
+    "相机内参",
+    "背面环绕实测"
+  ],
+  "控制台错误": 0,
+  "外部引用": 0,
+  "通过": true
+}

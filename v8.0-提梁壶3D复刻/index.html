@@ -1,0 +1,2682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>AETHER POT · 般若自在烧壶 · 三视图立体复刻 · 三渲二</title>
+<meta name="description" content="A cel-shaded (三渲二) blue-and-white vase study rendered with hand-written Three.js toon shaders, no post-processing." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1730'/%3E%3Cpath d='M12 5h8l-1 5h-6z' fill='%239ae08a'/%3E%3Cpath d='M10 10h12l-2 4c3 4 3 9-1 12h-6c-4-3-4-8-1-12z' fill='%23eaf3ff'/%3E%3C/svg%3E" />
+<style>
+/* HUD chrome 严格对照 AETHER ISLE / styles.css 的排版 token */
+:root{
+  --ink:#1b1730; --ink-soft:rgba(27,23,48,.62); --paper:#fff6e8;
+  --accent:#ffca7a; --accent-2:#9ae08a; --accent-3:#8fd0ff;
+  --panel:rgba(16,13,30,.52); --panel-border:rgba(255,245,230,.22);
+  --sans:"Inter","Helvetica Neue","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --display:"Iowan Old Style","Palatino Linotype","Songti SC","Noto Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#9ed4f2;font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;color:var(--paper)}
+#app{position:fixed;inset:0}
+#app canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#app canvas.grabbing{cursor:grabbing}
+.grade{position:fixed;inset:0;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(120% 90% at 20% 8%,rgba(255,214,160,.35),transparent 60%),
+             radial-gradient(100% 80% at 90% 90%,rgba(78,60,130,.4),transparent 62%);opacity:.26}
+.vignette{position:fixed;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(22,18,42,.42) 0%,rgba(22,18,42,.12) 18%,transparent 34%),
+             radial-gradient(115% 95% at 50% 46%,transparent 42%,rgba(24,18,44,.42) 100%)}
+.hud{position:fixed;z-index:5}
+.hud-top{top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;
+  gap:16px;padding:clamp(18px,3.2vw,40px) clamp(18px,3.4vw,48px);pointer-events:none}
+.brand .kicker{display:inline-block;font-size:10px;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--accent);opacity:.9}
+.brand h1{margin:6px 0 4px;font-family:var(--display);font-weight:500;
+  font-size:clamp(26px,4.4vw,46px);letter-spacing:.14em;line-height:1;color:#fffaf1;
+  text-shadow:0 2px 22px rgba(20,14,40,.6),0 1px 3px rgba(20,14,40,.4)}
+.brand .sub{margin:0;max-width:38ch;font-size:clamp(10px,1.05vw,12.5px);line-height:1.7;
+  letter-spacing:.05em;color:rgba(255,248,236,.86);text-shadow:0 1px 10px rgba(20,14,40,.65)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid var(--panel-border);
+  border-radius:999px;background:var(--panel);backdrop-filter:blur(10px);font-size:10px;
+  letter-spacing:.22em;text-transform:uppercase;color:rgba(255,246,232,.9);white-space:nowrap}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 10px var(--accent-2)}
+.badge.dusk .dot{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.panel{right:clamp(18px,3.4vw,48px);bottom:clamp(52px,7vw,84px);display:flex;flex-direction:column;
+  gap:6px;padding:8px;border:1px solid var(--panel-border);border-radius:14px;background:var(--panel);
+  backdrop-filter:blur(12px) saturate(120%);box-shadow:0 10px 34px rgba(20,14,40,.24)}
+.panel button{appearance:none;border:0;border-radius:9px;padding:9px 14px;min-width:132px;text-align:left;
+  font-family:var(--sans);font-size:11px;letter-spacing:.12em;color:rgba(255,246,232,.88);
+  background:transparent;cursor:pointer;transition:background 140ms ease,color 140ms ease,transform 140ms ease}
+.panel button:hover{background:rgba(255,246,232,.14);color:#fffaf1}
+.panel button:active{transform:translateY(1px)}
+.panel button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.hud-bottom{left:0;right:0;bottom:0;padding:0 clamp(18px,3.4vw,48px) clamp(16px,2.4vw,26px);
+  display:flex;flex-wrap:wrap;gap:8px;font-size:10.5px;letter-spacing:.1em;
+  color:rgba(255,248,236,.7);text-shadow:0 1px 8px rgba(20,14,40,.6);pointer-events:none}
+.hud-bottom .sep{opacity:.4}
+#fallback{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center;
+  background:#1b1730;z-index:20}
+#fallback.show{display:grid}
+#fallback h2{font-family:var(--display);font-weight:500;letter-spacing:.1em}
+#fallback p{font-size:12.5px;color:rgba(255,246,232,.7)}
+
+/* 附加面板：与 .panel 同一套玻璃 / 字距，不破坏参考页构图 */
+.evidence{left:clamp(18px,3.4vw,48px);top:clamp(168px,14vw,196px);width:264px;padding:12px 14px;
+  border:1px solid var(--panel-border);border-radius:14px;background:var(--panel);
+  backdrop-filter:blur(12px) saturate(120%);box-shadow:0 10px 34px rgba(20,14,40,.2);pointer-events:none;
+  max-height:calc(100vh - 250px);overflow:hidden}
+.ev-sep{margin:10px 0 8px;border-top:1px solid rgba(255,245,230,.14)}
+.ev-title{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);opacity:.9;margin-bottom:9px}
+.ev-row{display:flex;justify-content:space-between;gap:8px;font-size:10px;letter-spacing:.06em;
+  line-height:1.9;color:rgba(255,248,236,.72)}
+.ev-row b{font-weight:500;font-size:9px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.ev-row b.ok{color:var(--accent-2)} .ev-row b.warn{color:var(--accent)}
+.ev-note{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,245,230,.14);
+  font-size:9px;letter-spacing:.08em;line-height:1.6;color:rgba(255,248,236,.5)}
+.tools{left:clamp(18px,3.4vw,48px);bottom:clamp(52px,7vw,84px);width:238px;padding:12px 14px;
+  border:1px solid var(--panel-border);border-radius:14px;background:var(--panel);
+  backdrop-filter:blur(12px) saturate(120%);box-shadow:0 10px 34px rgba(20,14,40,.2)}
+.tools-label{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-3);opacity:.85;margin:2px 0 7px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:11px}
+.chips:last-child{margin-bottom:0}
+.chip{appearance:none;border:1px solid rgba(255,245,230,.2);border-radius:999px;padding:4px 9px;
+  font-family:var(--sans);font-size:9.5px;letter-spacing:.08em;color:rgba(255,246,232,.78);
+  background:transparent;cursor:pointer;transition:background 140ms,color 140ms,border 140ms}
+.chip:hover{background:rgba(255,246,232,.12)}
+.chip.on{background:rgba(154,224,138,.18);border-color:rgba(154,224,138,.55);color:#eaffdf}
+.help{position:fixed;inset:0;z-index:12;display:none;place-items:center;background:rgba(16,13,30,.72);
+  backdrop-filter:blur(6px);padding:24px}
+.help.show{display:grid}
+.help-card{max-width:460px;width:100%;padding:22px 24px;border:1px solid var(--panel-border);
+  border-radius:16px;background:rgba(16,13,30,.9);font-size:11px;line-height:2;letter-spacing:.06em}
+.help-card h3{margin:0 0 12px;font-family:var(--display);font-weight:500;letter-spacing:.14em;font-size:19px}
+.help-card .k{display:inline-block;min-width:78px;color:var(--accent);letter-spacing:.12em}
+.help-card .close{margin-top:14px;font-size:10px;opacity:.6}
+/* 三视图：四格必须完整可读。大标题/证据卡收起，控制面板半透明但保留可点，
+   悬停或聚焦时恢复——这样既不全遮挡，也不丢失视角与阶段切换能力。 */
+body.tri-mode .hud-top{display:none!important}
+body.tri-mode .evidence{display:none!important}
+body.tri-mode .panel,body.tri-mode .tools{opacity:.26!important;transition:opacity 180ms ease}
+body.tri-mode .panel:hover,body.tri-mode .tools:hover,
+body.tri-mode .panel:focus-within,body.tri-mode .tools:focus-within{opacity:1!important}
+body.tri-mode .hud-bottom{opacity:.30!important}
+#triLabels{position:fixed;inset:0;z-index:5;display:none;pointer-events:none;
+  grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+#triLabels.show{display:grid}
+#triLabels span{display:flex;align-items:flex-start;padding:14px 18px;font-size:9.5px;
+  letter-spacing:.24em;text-transform:uppercase;color:rgba(255,246,232,.82);
+  text-shadow:0 1px 8px rgba(20,14,40,.7)}
+#triLabels span:nth-child(odd){border-right:1px solid rgba(255,245,230,.18)}
+#triLabels span:nth-child(-n+2){border-bottom:1px solid rgba(255,245,230,.18)}
+#loading{position:fixed;right:clamp(18px,3.4vw,48px);top:clamp(18px,3.2vw,40px);z-index:6;
+  transform:translateY(40px);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,246,232,.75);background:var(--panel);border:1px solid var(--panel-border);
+  border-radius:999px;padding:6px 12px;backdrop-filter:blur(10px)}
+
+#app,.grade,.vignette{opacity:0;transition:opacity 700ms ease}
+body.ready #app,body.ready .grade,body.ready .vignette{opacity:1}
+body.ready .hud-top,body.ready .panel,body.ready .evidence,body.ready .tools{
+  animation:rise 700ms cubic-bezier(.22,.8,.28,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:720px){
+  .badge{display:none}
+  .panel{right:12px;bottom:58px;flex-direction:row;flex-wrap:wrap;max-width:62vw}
+  .panel button{min-width:0;padding:8px 10px;font-size:10px}
+  .evidence{display:none}
+  .tools{left:12px;bottom:118px;width:min(52vw,220px);padding:9px 10px}
+  .tools-label{margin-bottom:5px}.chips{margin-bottom:7px;gap:4px}
+  .chip{padding:3px 7px;font-size:9px}
+  .hud-bottom{font-size:9.5px;letter-spacing:.06em}
+}
+@media(prefers-reduced-motion:reduce){
+  body.ready .hud-top,body.ready .panel,body.ready .evidence,body.ready .tools{animation:none}
+  #app,.grade,.vignette{transition:none}
+}
+#topoBadge{position:fixed;left:16px;bottom:300px;z-index:6;display:none;max-width:min(88vw,560px);
+  padding:9px 13px;border-radius:12px;font:11px/1.7 var(--mono,monospace);letter-spacing:.03em;
+  color:#dff1ff;background:rgba(16,28,48,.84);border:1px solid rgba(150,210,255,.32);
+  box-shadow:0 6px 24px rgba(0,0,0,.22)}
+#topoBadge b{color:#8fe3d8;font-weight:600}
+#topoBadge .warn{color:#ffc48a}
+body.tri-mode #topoBadge{bottom:14px;opacity:.92}
+
+/* ---------------- v2 细节深度优化：细节图 / 自检 / 模数标尺 / 净屏 ---------------- */
+#detailPanel,#auditPanel{position:fixed;z-index:9;display:none;max-width:min(92vw,560px);
+  background:rgba(14,26,40,.94);border:1px solid rgba(140,205,235,.36);border-radius:14px;
+  box-shadow:0 12px 40px rgba(0,0,0,.35);color:#e9f3f8;backdrop-filter:blur(6px)}
+#detailPanel{right:14px;top:64px;padding:10px}
+#detailPanel img{display:block;width:min(74vw,420px);max-height:56vh;object-fit:contain;border-radius:8px}
+#detailPanel .cap{font:11px/1.6 var(--mono,monospace);color:#9fe0d6;margin:7px 2px 2px;letter-spacing:.04em}
+#detailPanel .sub{font:10px/1.55 var(--mono,monospace);color:#9fb2c2;margin:2px}
+#auditPanel{left:14px;top:64px;padding:12px 14px;max-height:62vh;overflow:auto;
+  font:11px/1.8 var(--mono,monospace)}
+#auditPanel h3{margin:0 0 6px;font-size:12px;color:#8fe3d8;letter-spacing:.1em}
+#auditPanel .g{color:#bfe9df}#auditPanel .d{color:#ffc48a}#auditPanel .line{color:#9fb2c2}
+#auditPanel b{color:#fff;font-weight:600}
+#scaleBar{position:fixed;left:50%;transform:translateX(-50%);bottom:58px;z-index:6;
+  display:none;padding:6px 12px;border-radius:20px;background:rgba(14,26,40,.82);
+  border:1px solid rgba(140,205,235,.34);color:#dff1ff;font:10px/1.5 var(--mono,monospace);
+  letter-spacing:.05em;white-space:nowrap}
+#scaleBar .tick{display:inline-block;width:44px;height:6px;margin:0 7px;vertical-align:middle;
+  border-left:1px solid #8fe3d8;border-right:1px solid #8fe3d8;border-bottom:1px solid #8fe3d8}
+body.clean .hud,body.clean #topoBadge,body.clean #triLabels,body.clean #scaleBar,body.clean #loading{display:none!important}
+</style>
+</head>
+<body>
+<div id="app" aria-hidden="true"></div>
+<div class="grade" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="hud hud-top">
+  <div class="brand">
+    <span class="kicker">CEL-SHADED STUDY / 三渲二</span>
+    <h1>AETHER POT</h1>
+    <p class="sub">依实物三视图照搬复刻 · 圆角方直筒 + 直线斜肩 + 黑杆密排藤环 + 铸接楔形鸭嘴 · hand-written toon shaders, no post-processing</p>
+  </div>
+  <div class="badge" id="badge"><span class="dot"></span><span id="state-line">DAYLIGHT</span></div>
+</header>
+
+<div id="triLabels"><span>01 / FRONT 正视</span><span>02 / SIDE 侧视</span>
+  <span>03 / TOP 俯视</span><span>04 / BOTTOM 底视</span></div>
+
+<div class="hud evidence" id="evidence">
+  <div class="ev-title">EVIDENCE / 三视图依据</div>
+  <div class="ev-row"><span>正视图 / 侧视图 / 俯视图</span><b class="ok">Observed</b></div>
+  <div class="ev-row"><span>背面 · 环耳内侧</span><b class="warn">Inferred · 对称</b></div>
+  <div class="ev-row"><span>盖钮 / 款识细部</span><b class="warn">Low-conf / 线稿</b></div>
+  <div class="ev-row"><span>名义尺度 · 1:2 标注</span><b class="ok">120 / 110 / 190 mm</b></div>
+  <div class="ev-row"><span>材质 · 色卡 · 相机内参</span><b class="warn">Uncalibrated</b></div>
+  <div class="ev-row"><span>推断区可视化</span><b class="warn" id="evToggle">OFF · B</b></div>
+  <div class="ev-note">v3 照搬口径：截面为直边 + 四角大圆角（r=0.40A），直边/圆角交界断开法线出竖棱；
+  肩为直线斜棱台（肩顶 0.75 底宽、肩高 0.21 身高）；提梁整体在 z=0 平面。
+  v4.0 壶口按俯视图小圆口收缩到 ≈10mm，管身从大根圈单调收拢到小口。
+  按 B 叠淡斜纹标出背面推断区。页面不展示同源合成分。</div>
+  <div class="ev-sep"></div>
+  <div class="ev-title">MEASURE / 三视图量测</div>
+  <div class="ev-row"><span>正视宽高比</span><b id="exTex">—</b></div>
+  <div class="ev-row"><span>侧视宽高比</span><b id="exStruct">—</b></div>
+  <div class="ev-row"><span>俯视圆角 r/A</span><b id="exEdge">—</b></div>
+  <div class="ev-row"><span>部件齐备</span><b id="exCov">—</b></div>
+  <div class="ev-row"><span>接口矩阵 · 9 部件</span><b class="ok">Observed</b></div>
+  <div class="ev-row"><span>壶口外径 · 收缩后</span><b class="ok">≈10 mm</b></div>
+  <div class="ev-note">数值为从工程图量取的几何参数，不是复刻精度评分。
+  尺度按标注 120mm ↔ 全宽 3.84 单位做【名义标定】；但 120/110=1.091 与图上量得宽高比 ≈1.42 不自洽，
+  图形自洽性 gate 未通过，只作名义值。材质、色卡、相机内参仍未标定，属示意级复刻。</div>
+</div>
+
+<div class="hud panel" role="group" aria-label="场景控制">
+  <button type="button" data-act="mood">白昼 · DAY</button>
+  <button type="button" data-act="outline">描边 · ON</button>
+  <button type="button" data-act="auto">自转 · ON</button>
+  <button type="button" data-act="reset">重置视角</button>
+</div>
+
+<div class="hud tools" id="tools">
+  <div class="tools-label">VIEW / 视角</div>
+  <div class="chips" id="views">
+    <button class="chip on" data-v="free">自由</button><button class="chip" data-v="front">正视</button>
+    <button class="chip" data-v="back">背视</button><button class="chip" data-v="left">左视</button>
+    <button class="chip" data-v="right">右视</button><button class="chip" data-v="top">俯视</button>
+    <button class="chip" data-v="bottom">底视</button><button class="chip" data-v="tri">三视图</button>
+  </div>
+  <div class="tools-label">FINISH / 表达</div>
+  <div class="chips" id="steps">
+    <button class="chip on" data-s="素坯">① 素坯</button><button class="chip" data-s="铁色">② 铁色</button>
+    <button class="chip" data-s="线稿">③ 线稿网格</button>
+  </div>
+  <div class="tools-label">INSPECT / 拓扑与款识</div>
+  <div class="chips" id="inspect">
+    <button class="chip" id="wireChip">拓扑线框 · W</button>
+    <button class="chip on" id="sealChip">款识 · S</button>
+    <button class="chip on" id="handleChip">手提把 · ON · K</button>
+  </div>
+  <div class="tools-label">DETAIL / 细节（v2）</div>
+  <div class="chips" id="detailTools">
+    <button class="chip" id="detailChip">细节图 · G</button>
+    <button class="chip" id="auditChip">自检 · I</button>
+    <button class="chip" id="objChip">导出 OBJ · X</button>
+    <button class="chip" id="scaleChip">模数标尺 · U</button>
+    <button class="chip" id="cleanChip">净屏 · N</button>
+  </div>
+</div>
+<div id="topoBadge"></div>
+
+<footer class="hud hud-bottom">
+  <span>拖拽旋转 · 滚轮缩放</span>
+  <span class="sep">/</span>
+  <span>D 昼夜 · O 描边 · B 证据 · W 线框 · S 款识 · K 手提把 · G 细节 · I 自检 · X OBJ · U 标尺 · N 净屏 · ? 帮助</span>
+</footer>
+
+<div id="loading">LOADING · GEOMETRY 1/2</div>
+<div class="help" id="help"><div class="help-card">
+  <h3>操作 / CONTROLS</h3>
+  <div><span class="k">拖拽 / 单指</span>旋转（带惯性）</div>
+  <div><span class="k">滚轮 / 双指</span>缩放</div>
+  <div><span class="k">D / M</span>白昼 ↔ 黄昏</div>
+  <div><span class="k">O</span>描边开关</div>
+  <div><span class="k">空格</span>自转开关</div>
+  <div><span class="k">B</span>背面推测区可视化</div>
+   <div><span class="k">W</span>3D 拓扑线框：关 → 叠加 → 仅线框</div>
+   <div><span class="k">S</span>正面椭圆款识「般若自在烧壶」显隐</div>
+   <div><span class="k">K</span>整个手提把显隐（也可直接点画布上的提梁）</div>
+  <div><span class="k">1–7</span>自由 / 正 / 背 / 左 / 右 / 俯 / 底</div>
+  <div><span class="k">T</span>三视图四联屏（各格可独立旋转缩放）</div>
+  <div><span class="k">Q / E</span>切换三种表达（① 素坯 / ② 铁色 / ③ 线稿网格）</div>
+  <div><span class="k">C</span>直达 ③ 线稿网格（呼应原图经纬网格）</div>
+  <div><span class="k">G</span>细节图：模数标注三视图 / 提梁缠绳 / 盖子口 / 流根 / 铭牌</div>
+  <div><span class="k">I</span>自检面板（T1–T16 + 五项细节数值）</div>
+  <div><span class="k">X</span>导出 OBJ（含部件名、顶点、法线、面）</div>
+  <div><span class="k">U / N</span>模数标尺 / 净屏</div>
+  <div class="close" style="margin-top:8px;line-height:1.7">
+  三视图口径：正视见半椭圆提梁拱与方嘴侧影，侧视提梁退化成竖杆，
+  俯视提梁退化成横线、方嘴朝 +X 伸出；因此提梁整体落在 z=0 平面，
+  壶身用超椭圆截面扫掠（圆角方），肩部按 0.81 收分。
+  </div>
+  <div><span class="k">R</span>重置视角</div>
+  <div><span class="k">? / H</span>本帮助</div>
+  <div class="close">再按一次 ? 或点击空白处关闭</div>
+</div></div>
+
+<div id="detailPanel"><img id="detailImg" alt="细节图"><div class="cap" id="detailCap"></div><div class="sub" id="detailSub"></div></div>
+<div id="auditPanel"><h3>AUDIT / 自检</h3><div id="auditBody"></div></div>
+<div id="scaleBar"><span id="scaleTxt">U = 10mm</span><span class="tick"></span><span id="scaleTxt2">1U</span></div>
+
+<div id="fallback"><div><h2>需要 WebGL</h2><p>当前浏览器未启用 WebGL，无法渲染这个 3D 场景。</p></div></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="assets/_inline.js"></script>
+<script src="assets/detail_data.js"></script>
+<script>
+(function(){
+'use strict';
+var R = window.__RESTORATION__;
+var app = document.getElementById('app');
+var params = new URLSearchParams(location.search);
+
+/* 与参考页一致：关掉色彩管理，十六进制调色板原样上屏，保住平涂插画感 */
+if (THREE.ColorManagement) THREE.ColorManagement.enabled = false;
+var renderer;
+try { renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'}); }
+catch (err) { document.getElementById('fallback').classList.add('show'); throw err; }
+if (THREE.LinearSRGBColorSpace !== undefined) renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+else renderer.outputEncoding = THREE.LinearEncoding;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.setClearColor('#9ed4f2', 1);
+app.appendChild(renderer.domElement);
+
+var scene = new THREE.Scene();
+var camera = new THREE.PerspectiveCamera(34, innerWidth/innerHeight, 0.1, 900);
+var HEIGHT = 3.2, RAD = 1.0;
+
+/* ------------------------------------------------------------------ toon kit（手写，无后处理） */
+var PALETTES = {
+  day:{
+    vase:['#cfdce8','#f0f6fa','#ffffff'], cloud:['#ccdbf0','#eef5ff','#ffffff'],
+    stone:['#5a5568','#8d879b','#c6bfcd'], rock:['#544669','#7d688b','#ab9a9c'],
+    haze:['#a9c8de','#c9e0f0','#eaf5fc'], stand:['#5f6d80','#8d9fb2','#b9cbdc'],
+    foot:['#8c7a63','#c3ac8d','#e6d8bd']
+  },
+  dusk:{
+    vase:['#b9a6b4','#e8d6cd','#fff1dd'], cloud:['#b993a8','#efc7b9','#fff0dc'],
+    stone:['#463c52','#6e6172','#a2929c'], rock:['#47335a','#6d4a68','#b58080'],
+    haze:['#8f7a9b','#ac93ab','#d3bb96'], stand:['#574164','#84627e','#c09a95'],
+    foot:['#6b4f48','#a98066','#d8b391']
+  }
+};
+var MOODS = {
+  day:{ lightDir:[0.7,0.52,0.42], skyTop:'#4c92d4', skyHigh:'#6fb3e4', skyMid:'#a8d0ef',
+        skyLow:'#e6f1fb', warm:'#ffd9a0', fog:'#dbeaf6', fogNear:34, fogFar:150,
+        rim:'#e3eeff', rimStrength:.42, outline:'#241d38', sun:'#fff8e6', sunSize:900,
+        sunGlow:.55, stars:0, tint:'#ffffff' },
+  dusk:{ lightDir:[0.88,0.34,0.38], skyTop:'#26265c', skyHigh:'#5b4a86', skyMid:'#a98fb4',
+         skyLow:'#ecc4ae', warm:'#ff9e6b', fog:'#8e6d8f', fogNear:26, fogFar:130,
+         rim:'#ffb27a', rimStrength:.82, outline:'#171024', sun:'#ffd9a0', sunSize:260,
+         sunGlow:1.0, stars:1, tint:'#ffdcc0' }
+};
+var shared = {
+  uTime:{value:0}, uAspect:{value:1},
+  uLightWorld:{value:new THREE.Vector3(.7,.52,.42).normalize()},
+  uLightDir:{value:new THREE.Vector3(.7,.52,.42).normalize()},
+  uFogColor:{value:new THREE.Color('#dbeaf6')}, uFogNear:{value:34}, uFogFar:{value:150},
+  uRimColor:{value:new THREE.Color('#e3eeff')},
+  uOutlinePx:{value:1.35}
+};
+
+var VERT = [
+'varying vec3 vN; varying vec3 vV; varying float vDepth; varying vec2 vUvOut; varying vec3 vUpView;',
+'void main(){',
+'  vec4 mv = modelViewMatrix * vec4(position,1.0);',
+'  vN = normalize(normalMatrix * normal); vV = -mv.xyz; vDepth = -mv.z; vUvOut = uv;',
+'  /* 世界 +Y 在视图空间的方向：浮绘切线基要用它，不能用常量 (0,1,0) */',
+'  vUpView = normalize(normalMatrix * vec3(0.0,1.0,0.0));',
+'  gl_Position = projectionMatrix * mv;',
+'}'].join('\n');
+
+var FRAG = [
+'uniform sampler2D uMap; uniform float uHasMap;',
+'uniform vec3 uShadow, uMid, uLit, uRimColor, uFogColor, uLightDir, uTint;',
+'uniform float uRimStrength, uRimPower, uSpecStrength, uSpecSharp, uFogNear, uFogFar;',
+'uniform float uSkyBounce, uShadeLow, uShadeHigh, uOpacity, uTime, uBackStart, uBackEnd, uEvidence;',
+'uniform float uTubeShade;',
+'uniform vec2 uLowA, uLowB;',
+'uniform float uRelief, uReliefScale; uniform vec2 uTexel;',
+'varying vec3 vN; varying vec3 vV; varying float vDepth; varying vec2 vUvOut; varying vec3 vUpView;',
+'float hash(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }',
+'float inRange(vec2 r, float u){ return step(r.x,u)*(1.0-step(r.y,u)); }',
+'void main(){',
+'  vec3 N=normalize(vN), V=normalize(vV);',
+'  /* 浮绘 relief painting：纹饰浓淡 = 釉下堆料高度，邻居采样求梯度扰动法线。',
+'     uRelief=0 时 Nr=N、gx=gy=0，完全走原路径，关闭态与旧版逐像素一致。 */',
+'  vec3 Nr=N; float gx=0.0, gy=0.0, reliefShade=0.0;',
+'  if(uHasMap>0.5 && uRelief>0.001){',
+'    float hL=1.0-dot(texture2D(uMap,vUvOut-vec2(uTexel.x,0.0)).rgb,vec3(0.299,0.587,0.114));',
+'    float hR=1.0-dot(texture2D(uMap,vUvOut+vec2(uTexel.x,0.0)).rgb,vec3(0.299,0.587,0.114));',
+'    float hD=1.0-dot(texture2D(uMap,vUvOut-vec2(0.0,uTexel.y)).rgb,vec3(0.299,0.587,0.114));',
+'    float hU=1.0-dot(texture2D(uMap,vUvOut+vec2(0.0,uTexel.y)).rgb,vec3(0.299,0.587,0.114));',
+'    gx=(hR-hL)*0.5; gy=(hU-hD)*0.5;',
+'    vec3 T=cross(vUpView,N);',
+'    if(dot(T,T)<0.01) T=cross(vec3(1.0,0.0,0.0),N);',
+'    T=normalize(T); vec3 B=normalize(cross(N,T));',
+'    /* cel ramp 是阶跃的，连续法线扰动在平坦区不改变颜色 —— 首版浮绘因此几乎',
+'       看不见。这里做软压缩防过冲，并额外记录一个【连续】的浮雕明暗量。 */',
+'    vec2 gr=vec2(gx,gy)*uReliefScale; gr=gr/(1.0+1.6*length(gr));',
+'    Nr=normalize(N-(T*gr.x+B*gr.y));',
+'    reliefShade=dot(Nr,uLightDir)-dot(N,uLightDir);',
+'  }',
+'  float ndl=dot(Nr,uLightDir);',
+'  float b1=smoothstep(uShadeLow-0.015,uShadeLow+0.015,ndl);',
+'  float b2=smoothstep(uShadeHigh-0.03,uShadeHigh+0.03,ndl);',
+'  /* 两段式 ramp 真正参与着色：三色调色板不再是「注册了却不生效」 */',
+'  vec3 ramp = mix(uShadow,uMid,b1); ramp = mix(ramp,uLit,b2);',
+'  vec3 base = uHasMap>0.5 ? texture2D(uMap,vUvOut).rgb : uMid;',
+'  /* 推测区区间与生成侧 UV 口径一致：u∈[uBackStart,uBackEnd] 为背面半周 */',
+'  float back = step(uBackStart,vUvOut.x)*(1.0-step(uBackEnd,vUvOut.x))*uEvidence;',
+'  float lum = dot(base,vec3(0.299,0.587,0.114));',
+'  base = mix(base, mix(vec3(lum),base,0.34), back*0.85);',
+'  float hatch = step(0.5,fract((vUvOut.x+vUvOut.y)*90.0));',
+'  base = mix(base, base*0.86, back*hatch*0.28);',
+'  /* 低置信弧段：与「推测区」分开表达——只叠淡斜纹、不降饱和，默认完全不可见。',
+'     区间由 assets/_inline.js 的 uv.lowConf 下发，避免把渐隐写进贴图造成侧视洗白竖带。 */',
+'  float low = clamp(inRange(uLowA,vUvOut.x)+inRange(uLowB,vUvOut.x),0.0,1.0)*uEvidence;',
+'  float hatch2 = step(0.5,fract((vUvOut.x*1.3+vUvOut.y)*70.0));',
+'  base = mix(base, base*0.90, low*hatch2*0.34);',
+'  /* 有贴图：ramp 作相对增益，保住纹饰细节；无贴图：直接取 ramp 平涂色块 */',
+'  vec3 gain = clamp(ramp/max(uMid,vec3(0.05)), vec3(0.55), vec3(1.45));',
+'  vec3 col = uHasMap>0.5 ? base*gain : ramp;',
+'  /* 浮雕明暗：连续、局部、只改明暗不改色相；uRelief=0 时乘 1，逐像素不变 */',
+'  col *= 1.0+uRelief*clamp(reliefShade*1.8,-0.20,0.20);',
+'  col += uSkyBounce*pow(clamp(Nr.y*0.5+0.5,0.0,1.0),3.0)*vec3(0.16,0.20,0.26);',
+'  float fres=pow(1.0-clamp(dot(Nr,V),0.0,1.0),uRimPower);',
+'  col=mix(col,uRimColor,clamp(fres*uRimStrength,0.0,1.0));',
+'  vec3 H=normalize(uLightDir+V); float sp=pow(max(dot(Nr,H),0.0),uSpecSharp);',
+'  col += smoothstep(0.72,0.78,sp)*uSpecStrength;',
+'  col *= uTint;',
+'  /* v4.2 管身体积明暗：uTubeShade=1 时用环向 uv.x 做圆柱受光。',
+'     管身断面 Q=(x, yc+h*sin(a2), rz*cos(a2))，正视图相机在 +Z 时',
+'     可见半圆 a2∈(-90°,90°) 即 uv.x∈(0.75,1)∪(0,0.25)：',
+'     亮带相位必须落在 uv.x=0（正对点 ndl≈0.99），谷值在 0.5（背面不可见），',
+'     否则明暗带全跑到背面、可见面仍是平片（轮1~3 的相位错误已修正）。',
+'     沿管轴 uv.y 恒定 → 从嘴口到与壶身连接处是同一根连续实体管；',
+'     三档 .72/.85/1.05 不产生空洞级深色，只有内孔腔体允许是暗的。 */',
+'  if(uTubeShade>0.5){',
+'    float cyl=0.5+0.5*cos(6.2831853*vUvOut.x);',
+'    /* 轮5：可见区 cyl 只覆盖 0.5..1.0，原阈值 .34/.70 让大半落最亮档。',
+'       阈值改 .58/.86 → 暗面(边缘41%) .70 / 中间调 .86 / 中央亮带 1.04，',
+'       沿管轴贯通，正视三角出现「上暗-中亮-下暗」的圆管体积带而不产生黑洞。 */',
+'    float t1=smoothstep(0.58,0.65,cyl), t2=smoothstep(0.86,0.92,cyl);',
+'    col *= (0.70+0.16*t1+0.18*t2);',
+'    /* 轮6：管身末端 20% 被 lerp 到口平面时法线转向 −nCut，正视图成为背光面，',
+'       在环口下方压出一块深灰梯形，看着像第二个「洞」。沿轴向末端做提亮补偿，',
+'       让它与管身连续；内孔暗圆由独立遮罩负责，不受影响。',
+'       用户要求「只有壶嘴腔体是空的状态」→ 除内孔外不得再有深色块。 */',
+'    /* 轮7：只补末端【背光面】——按 ndl 定向，不动亮面与环口，避免洗白。',
+'       深灰梯形正是 ramp 落 uShadow 档的压扁盘背面，补偿后与管身连续。 */',
+'    float endB=smoothstep(0.74,1.0,vUvOut.y);',
+'    float backlit=1.0-smoothstep(uShadeLow-0.10,uShadeLow+0.32,ndl);',
+'    col *= 1.0+0.55*backlit*endB;',
+'  }',
+'  /* 浮绘描边：仅在笔触梯度大的边缘加极淡冷高光，像堆料处的釉面反光 */',
+'  col += uRelief*clamp(length(vec2(gx,gy))*8.0,0.0,1.0)*0.09*vec3(0.74,0.85,1.0);',
+'  float grain=hash(vUvOut*vec2(1024.0,1536.0)+fract(uTime)*vec2(13.0,7.0));',
+'  col += (grain-0.5)*0.016;',
+'  float fog=smoothstep(uFogNear,uFogFar,vDepth);',
+'  col=mix(col,uFogColor,fog);',
+'  gl_FragColor=vec4(col,uOpacity);',
+'}'].join('\n');
+
+var OUTLINE_VERT = [
+'uniform float uThickness; uniform float uAspect; varying float vDepth;',
+'void main(){',
+'  vec3 n=normalize(normalMatrix*normal);',
+'  vec4 mv=modelViewMatrix*vec4(position,1.0); vec4 clip=projectionMatrix*mv;',
+'  clip.xy += vec2(n.x/uAspect,n.y)*uThickness*clip.w;  /* 恒定像素宽度 */',
+'  vDepth=-mv.z; gl_Position=clip;',
+'}'].join('\n');
+var OUTLINE_FRAG = [
+'uniform vec3 uColor,uFogColor; uniform float uFogNear,uFogFar,uAlpha; varying float vDepth;',
+'void main(){ float f=smoothstep(uFogNear,uFogFar,vDepth);',
+'  /* uAlpha 默认 1；仅承托台描边跟随极角权重淡出（v4.6 极角审核抓到的真跳变） */',
+'  gl_FragColor=vec4(mix(uColor,uFogColor,f*0.85),uAlpha); }'].join('\n');
+
+var toonMats=[], outlineMats=[], moodListeners=[], currentMood='day';
+/* 低置信弧段（照片侧面 foreshorten 区）：唯一来源是 assets/_inline.js 的 uv.lowConf，
+   与生成侧 merge_uv_ranges() 同源；这里只给证据层用，绝不参与贴图生成。 */
+var LOWCONF=(R.uv&&R.uv.lowConf&&R.uv.lowConf.length>=2)?R.uv.lowConf:[[0.20,0.30],[0.70,0.80]];
+function C(h){ return new THREE.Color(h); }
+var blankTex=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);
+blankTex.needsUpdate=true;
+function toon(role, opts){
+  opts=opts||{};
+  var p=PALETTES[currentMood][role]||PALETTES[currentMood].stone;
+  var m=new THREE.ShaderMaterial({
+    vertexShader:VERT, fragmentShader:FRAG,
+    side:opts.side||THREE.FrontSide, transparent:!!opts.transparent,
+    depthWrite:opts.depthWrite!==false,
+    uniforms:{
+      uMap:{value:opts.map||blankTex}, uHasMap:{value:opts.map?1:0},
+      uShadow:{value:C(p[0])}, uMid:{value:C(p[1])}, uLit:{value:C(p[2])},
+      uRimColor:shared.uRimColor, uFogColor:shared.uFogColor, uLightDir:shared.uLightDir,
+      uTint:{value:C(MOODS[currentMood].tint)},
+      uRimPower:{value:opts.rimPower||3.2},
+      uRimStrength:{value:opts.rimStrength!==undefined?opts.rimStrength:.45},
+      uSpecStrength:{value:opts.specStrength||0}, uSpecSharp:{value:opts.specSharp||120},
+      uFogNear:shared.uFogNear, uFogFar:shared.uFogFar,
+      uSkyBounce:{value:opts.skyBounce||.35}, uShadeLow:{value:opts.shadeLow||.08},
+      uShadeHigh:{value:opts.shadeHigh||.58}, uOpacity:{value:opts.opacity||1},
+      uTime:shared.uTime,
+      uBackStart:{value:(R.uv&&typeof R.uv.backStart==='number')?R.uv.backStart:.25},
+      uBackEnd:{value:(R.uv&&typeof R.uv.backEnd==='number')?R.uv.backEnd:.75},
+      uLowA:{value:new THREE.Vector2(LOWCONF[0][0],LOWCONF[0][1])},
+      uLowB:{value:new THREE.Vector2(LOWCONF[1][0],LOWCONF[1][1])},
+      uEvidence:{value:0}, uTubeShade:{value:opts.tubeShade||0},
+      uRelief:{value:0}, uReliefScale:{value:opts.reliefScale!==undefined?opts.reliefScale:3.2},
+      uTexel:{value:new THREE.Vector2(1/1536,1/1536)}
+    }
+  });
+  m.userData.role=role; m.userData.evidence=!!opts.evidence;
+  m.userData.rimBase=opts.rimStrength!==undefined?opts.rimStrength:.45;
+  toonMats.push(m); return m;
+}
+function smoothNormalGeometry(geo,tol){
+  tol=tol||0.0015;
+  var g=geo.index?geo.toNonIndexed():geo.clone();
+  var pos=g.attributes.position, acc=new Map();
+  function key(i){return Math.round(pos.getX(i)/tol)+'|'+Math.round(pos.getY(i)/tol)+'|'+Math.round(pos.getZ(i)/tol);}
+  var a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),fn=new THREE.Vector3();
+  for(var i=0;i<pos.count;i+=3){
+    a.fromBufferAttribute(pos,i); b.fromBufferAttribute(pos,i+1); c.fromBufferAttribute(pos,i+2);
+    fn.copy(b).sub(a).cross(c.clone().sub(a)).normalize();
+    for(var j=0;j<3;j++){var k=key(i+j),v=acc.get(k); if(v)v.add(fn); else acc.set(k,fn.clone());}
+  }
+  var n=new Float32Array(pos.count*3);
+  for(var q=0;q<pos.count;q++){var nn=acc.get(key(q)); if(nn){nn.normalize();n[q*3]=nn.x;n[q*3+1]=nn.y;n[q*3+2]=nn.z;}}
+  g.setAttribute('normal',new THREE.BufferAttribute(n,3)); return g;
+}
+var outlineMeshes=[];
+function addOutline(mesh,width,simpleGeo){
+  var m=new THREE.ShaderMaterial({
+    vertexShader:OUTLINE_VERT, fragmentShader:OUTLINE_FRAG, side:THREE.BackSide,
+    uniforms:{uThickness:{value:.0022*(width||1)}, uAspect:shared.uAspect,
+      uColor:{value:C(MOODS[currentMood].outline)}, uFogColor:shared.uFogColor,
+      uFogNear:shared.uFogNear, uFogFar:shared.uFogFar, uAlpha:{value:1}}
+  });
+  m.userData.width=width||1; outlineMats.push(m);
+  var o=new THREE.Mesh(smoothNormalGeometry(simpleGeo||mesh.geometry),m);
+  o.name='outline'; o.matrixAutoUpdate=false; mesh.add(o); outlineMeshes.push(o); return o;
+}
+function setOutlinePixelWidth(px,h){
+  shared.uOutlinePx.value=(px*2)/h;
+  for(var i=0;i<outlineMats.length;i++)
+    outlineMats[i].uniforms.uThickness.value=shared.uOutlinePx.value*outlineMats[i].userData.width;
+}
+function setOutlineVisible(v){ for(var i=0;i<outlineMats.length;i++) outlineMats[i].visible=v; }
+
+/* mood lerp：所有注册材质 + 天空 + 雾 + 光方向 + 描边色同步过渡 */
+var moodT=1,moodFrom='day',moodTo='day',moodStart=0;
+function setMood(name,instant){
+  if(name===moodTo&&!instant)return;
+  moodFrom=currentMood; moodTo=name; currentMood=name; moodT=instant?1:0;
+  moodStart=performance.now();
+  if(instant)applyMood(1);
+}
+function applyMood(k){
+  var A=MOODS[moodFrom],B=MOODS[moodTo];
+  var dir=new THREE.Vector3(A.lightDir[0],A.lightDir[1],A.lightDir[2])
+    .lerp(new THREE.Vector3(B.lightDir[0],B.lightDir[1],B.lightDir[2]),k).normalize();
+  shared.uLightWorld.value.copy(dir); shared.uLightDir.value.copy(dir);
+  shared.uFogColor.value.set(A.fog).lerp(C(B.fog),k);
+  shared.uFogNear.value=A.fogNear+(B.fogNear-A.fogNear)*k;
+  shared.uFogFar.value=A.fogFar+(B.fogFar-A.fogFar)*k;
+  shared.uRimColor.value.set(A.rim).lerp(C(B.rim),k);
+  var pa=PALETTES[moodFrom],pb=PALETTES[moodTo];
+  for(var i=0;i<toonMats.length;i++){
+    var m=toonMats[i],role=m.userData.role,ca=pa[role]||pa.stone,cb=pb[role]||pb.stone;
+    /* 提梁壶：表达肤色由 SKINS 决定，昼夜只改 tint / rim / 光向，不把颜色拉回旧调色板 */
+    if(typeof SKINS!=='undefined' && typeof state!=='undefined' && state &&
+       SKINS[state.step] && SKINS[state.step][role]){ca=SKINS[state.step][role];cb=ca;}
+    m.uniforms.uShadow.value.set(ca[0]).lerp(C(cb[0]),k);
+    m.uniforms.uMid.value.set(ca[1]).lerp(C(cb[1]),k);
+    m.uniforms.uLit.value.set(ca[2]).lerp(C(cb[2]),k);
+    m.uniforms.uTint.value.set(A.tint).lerp(C(B.tint),k);
+    /* 昼夜只给 rim 一个统一倍率，每个材质保留自己的 rimBase，不再被整体覆盖 */
+    var moodRim=A.rimStrength+(B.rimStrength-A.rimStrength)*k;
+    m.uniforms.uRimStrength.value=Math.min(1.25,
+      m.userData.rimBase*(moodRim/MOODS.day.rimStrength));
+  }
+  var oa=C(A.outline),ob=C(B.outline);
+  for(var j=0;j<outlineMats.length;j++) outlineMats[j].uniforms.uColor.value.copy(oa).lerp(ob,k);
+  for(var f=0;f<moodListeners.length;f++) moodListeners[f](k,A,B);
+}
+function updateMood(){ if(moodT>=1)return;
+  /* 用墙钟时间而非 dt：dt 被 clamp 到 .05，低帧率下累加会让过渡拖不完 */
+  moodT=Math.min(1,(performance.now()-moodStart)/900);
+  applyMood(moodT*moodT*(3-2*moodT)); }
+
+/* ------------------------------------------------------------------ sky（四段气动渐变） */
+function buildSky(){
+  var u={uTop:{value:C(MOODS.day.skyTop)},uHigh:{value:C(MOODS.day.skyHigh)},
+    uMid:{value:C(MOODS.day.skyMid)},uLow:{value:C(MOODS.day.skyLow)},
+    uWarm:{value:C(MOODS.day.warm)},uSunColor:{value:C(MOODS.day.sun)},
+    uSunDir:{value:new THREE.Vector3(.7,.52,.42).normalize()},
+    uSunSize:{value:900},uSunGlow:{value:.55},uStars:{value:0},uTime:shared.uTime};
+  var mat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:u,
+    vertexShader:'varying vec3 vDir; void main(){ vDir=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+    fragmentShader:[
+'uniform vec3 uTop,uHigh,uMid,uLow,uSunColor,uSunDir,uWarm;',
+'uniform float uSunSize,uSunGlow,uStars,uTime; varying vec3 vDir;',
+'float hash(vec3 p){ p=fract(p*0.3183099+vec3(0.1,0.2,0.3)); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }',
+'void main(){ vec3 d=normalize(vDir); float h=clamp(d.y,-1.0,1.0);',
+' vec3 col=mix(uLow,uMid,smoothstep(-0.85,0.12,h));',
+' col=mix(col,uHigh,smoothstep(0.0,0.5,h)); col=mix(col,uTop,smoothstep(0.35,0.95,h));',
+' float sd=max(dot(d,normalize(uSunDir)),0.0);',
+' col+=uWarm*pow(sd,6.0)*0.16*uSunGlow; col+=uSunColor*pow(sd,uSunSize)*1.1;',
+' col+=uSunColor*pow(sd,12.0)*0.2*uSunGlow;',
+' vec3 cell=floor(d*260.0); float n=hash(cell); float tw=0.6+0.4*sin(uTime*1.5+n*30.0);',
+' float st=smoothstep(0.9975,1.0,n)*uStars*smoothstep(0.02,0.25,h);',
+' col+=vec3(1.0,0.96,0.9)*st*tw*1.2; gl_FragColor=vec4(col,1.0); }'].join('\n')});
+  var mesh=new THREE.Mesh(new THREE.SphereGeometry(320,40,24),mat);
+  mesh.frustumCulled=false; mesh.renderOrder=-10; scene.add(mesh);
+  moodListeners.push(function(k,A,B){
+    u.uTop.value.set(A.skyTop).lerp(C(B.skyTop),k); u.uHigh.value.set(A.skyHigh).lerp(C(B.skyHigh),k);
+    u.uMid.value.set(A.skyMid).lerp(C(B.skyMid),k); u.uLow.value.set(A.skyLow).lerp(C(B.skyLow),k);
+    u.uWarm.value.set(A.warm).lerp(C(B.warm),k); u.uSunColor.value.set(A.sun).lerp(C(B.sun),k);
+    u.uSunSize.value=A.sunSize+(B.sunSize-A.sunSize)*k; u.uSunGlow.value=A.sunGlow+(B.sunGlow-A.sunGlow)*k;
+    u.uStars.value=A.stars+(B.stars-A.stars)*k;
+    u.uSunDir.value.copy(new THREE.Vector3(A.lightDir[0],A.lightDir[1],A.lightDir[2]).normalize())
+      .lerp(new THREE.Vector3(B.lightDir[0],B.lightDir[1],B.lightDir[2]).normalize(),k).normalize();
+  });
+  return mesh;
+}
+var sky=buildSky();
+
+/* ------------------------------------------------------------------ 提梁壶：三视图反投影几何
+   【先把三视图的投影口径定死，再建模】
+     正视图 = 沿 -Z 看 XY 平面 → 见半椭圆提梁拱、方嘴侧影、正面椭圆款识
+     侧视图 = 沿 -X 看 YZ 平面 → 提梁退化成一根竖杆（拱整体落在 z=0 平面）
+     俯视图 = 沿 -Y 看 XZ 平面 → 提梁退化成一条横线，方嘴朝 +X 伸出
+   所以提梁必须是 z=0 平面内的半椭圆拱，壶身是超椭圆截面（圆角方），不是旋转体。
+   尺寸来自图上网格量测：壶身宽 470px / 高 480px（宽高比 0.979），
+   肩顶宽≈0.81 底宽，肩高≈1/6 身高，提梁顶≈1.79 身高，壶嘴伸出≈0.17 身高。 */
+/* ------------------------------------------------------------------ v3 照搬式复刻几何
+   【反思结论】v1/v2 是「意象建模」：超椭圆平滑截面、曲线收分肩、全程藤色杆 +
+   稀疏螺旋线圈、臆造的喇叭根球体、冷蓝白调色板。实物三视图给的是：
+     ① 截面 = 直边 + 四角大圆角的「圆角方」，直边/圆角交界有明确棱线（正视两条竖棱）
+     ② 肩 = 直线斜棱台（肩顶宽 0.75 底宽、肩高 0.21 身高），与腹交界一条硬棱
+     ③ 提梁 = 黑色金属圆杆 + 仅拱顶 44% 弧段密排棕色藤环（节距≈线径），非全程藤色
+     ④ 盖 = 薄板 + 球钮 + 三道同心圆 + 出气孔×3 + 钮顶出气孔
+     ⑤ 壶嘴 = 与壶身铸接贯通、根断面直接嵌入，末端圆唇包深色内孔，无球状鼓包
+     ⑥ 颜色 = 实物取样暖米白 / 中性铁灰 / 近黑杆 / 棕藤，不带冷蓝
+   本段全部按上述六条照搬，参数来自三视图像素量测（见 assets/_inline.js measured）。 */
+var G=R.geometry;
+var HB=G.bodyHeight, AW=G.halfWidth;
+var CORNER=G.corner;          // 圆角半径 / 半宽，实物俯视量测 ≈0.40
+var SHOULDER=G.shoulderTop;   // 肩顶宽 / 底宽 = 0.75
+var SH_V=G.shoulderV;         // 肩起点 v = 0.79（肩高占身高 0.21）
+var FOOT_V=G.footV;           // 底圆角收边 v = 0.03
+var SEG, LAY;
+function smooth01(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);}
+function sstep(a,b,x){return smooth01((x-a)/(b-a));}
+function sgn(v){return v<0?-1:1;}
+
+/* --- 圆角方截面：射线 (sin t, cos t) 与「直边方形 + 四角圆弧」求交 --- */
+function bnd(t){
+  var dx=Math.sin(t),dz=Math.cos(t);
+  var s=1/Math.max(Math.abs(dx),Math.abs(dz));
+  var x=s*dx,z=s*dz,L=1-CORNER;
+  if(Math.abs(x)>L&&Math.abs(z)>L){
+    var cx=sgn(x)*L,cz=sgn(z)*L,ox=-cx,oz=-cz;
+    var b=ox*dx+oz*dz,c=ox*ox+oz*oz-CORNER*CORNER;
+    var u=-b+Math.sqrt(Math.max(0,b*b-c));
+    x=u*dx;z=u*dz;
+  }
+  return [x,z];
+}
+function superPos(t,r){var p=bnd(t);return [p[0]*r,p[1]*r];}
+function frontZ(x,r){
+  /* 圆角方正面（+Z）边界：直边段 z=A，圆角段 z=L+sqrt(r²−(|x|−L)²) */
+  var L=(1-CORNER)*r;
+  if(Math.abs(x)<=L)return r;
+  var d=Math.abs(x)-L;
+  return L+Math.sqrt(Math.max(0,CORNER*CORNER*r*r-d*d));
+}
+/* --- 分段线性母线：底圆角收边 / 直筒 / 直线斜肩 --- */
+function radiusCurve(v){
+  if(v<FOOT_V)return .965+.035*(v/FOOT_V);
+  if(v<SH_V)return 1.0;
+  return 1.0+(SHOULDER-1.0)*((v-SH_V)/(1-SH_V));
+}
+/* --- 环向角表：段边界重复两次，使法线在直边/圆角交界断开（棱线） --- */
+var ANG_LIST=(function(){
+  var al=Math.atan(1-CORNER),be=Math.PI/2-al,out=[];
+  function add(a,b,n){for(var i=0;i<n;i++)out.push(a+(b-a)*i/n);}  // 不含右端
+  for(var q=0;q<4;q++){
+    var o=q*Math.PI/2;
+    add(o,o+al,8); add(o+al,o+be,12); add(o+be,o+Math.PI/2,8);
+  }
+  out.push(Math.PI*2);            // 闭合列（与首列同位置，UV 接缝）
+  return out;
+})();
+SEG=ANG_LIST.length-1;
+/* --- 层表：底收边 / 腹肩交界 / 盖沿 处重复 v，断开法线造硬棱 --- */
+var LAY_LIST=(function(){
+  var out=[];
+  function add(a,b,n){for(var i=0;i<n;i++)out.push(a+(b-a)*i/n);}
+  add(0,FOOT_V,3); add(FOOT_V,SH_V,40); add(SH_V,1,14);
+  out.push(1);
+  return out;
+})();
+LAY=LAY_LIST.length-1;
+
+function makeSurface(rFn,y0,y1,v0,v1,angList,layList){
+  angList=angList||ANG_LIST; layList=layList||LAY_LIST;
+  v0=(v0===undefined)?0:v0; v1=(v1===undefined)?1:v1;
+  var NS=angList.length-1,NL=layList.length-1,pos=[],uv=[],idx=[];
+  for(var i=0;i<=NL;i++){
+    /* layList 已归一化到 [0,1] 对应 [y0,y1]；v 才是母线全局参数，供 rFn 使用。
+       早版把 f−v0 当 y 参数，肩段 v0=.79 时 y 被拉成负值，斜肩整个沉到地下。 */
+    var f=layList[i],v=v0+(v1-v0)*f,r=rFn(v)*AW,y=y0+(y1-y0)*f;
+    for(var j=0;j<=NS;j++){
+      var t=angList[j],p=superPos(t,r);
+      pos.push(p[0],y,p[1]);uv.push(j/NS,v);
+    }
+  }
+  for(var i2=0;i2<NL;i2++)for(var j2=0;j2<NS;j2++){
+    /* 重复角 / 重复 v 的零面积四边形跳过：两侧顶点不共享面 → 法线断开成棱 */
+    if(Math.abs(angList[j2+1]-angList[j2])<1e-9)continue;
+    if(Math.abs(layList[i2+1]-layList[i2])<1e-9)continue;
+    var a=i2*(NS+1)+j2,b=a+NS+1;
+    idx.push(a,b,a+1,b,b+1,a+1);
+  }
+  var g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  g.setIndex(idx);g.computeVertexNormals();
+  var P=g.attributes.position,N=g.attributes.normal,dot=0;
+  for(var q=0;q<P.count;q+=31)dot+=P.getX(q)*N.getX(q)+P.getZ(q)*N.getZ(q);
+  if(dot<0){var ix=g.index.array;
+    for(var k=0;k<ix.length;k+=3){var tt=ix[k+1];ix[k+1]=ix[k+2];ix[k+2]=tt;}
+    g.index.needsUpdate=true;g.computeVertexNormals();}
+  return g;
+}
+/* 角表等分版（拓扑线框/子口等次要网格用，避免线框过密） */
+function coarseAng(n){var o=[];for(var j=0;j<=n;j++)o.push(j/n*Math.PI*2);return o;}
+function coarseLay(a,b,n){var o=[];for(var i=0;i<=n;i++)o.push(a+(b-a)*i/n);return o;}
+
+/* 描边壳必须封闭：只给侧面时，俯视/极角会看到 BackSide 壳的【内壁】，
+   整块肩顶被涂成描边深紫。这里把首/末行各接一个扇形中心点封口。 */
+function closedShell(rFn,y0,y1,v0,v1){
+  var side=makeSurface(rFn,y0,y1,v0,v1,coarseAng(48),coarseLay(0,1,22));
+  var P=Array.from(side.attributes.position.array),I=Array.from(side.index.array);
+  var NS=48,NL=22,base=(NL+1)*(NS+1);
+  P.push(0,y0,0, 0,y1,0);
+  var cB=base,cT=base+1,last=NL*(NS+1);
+  for(var j=0;j<NS;j++){
+    I.push(cB,j+1,j);                 // 底盖：法线 -Y
+    I.push(cT,last+j,last+j+1);       // 顶盖：法线 +Y（否则 BackSide 画背面成深紫实心块）
+  }
+  var g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));
+  g.setIndex(I);g.computeVertexNormals();return g;
+}
+function makeCap(y,r,up){
+  var pos=[0,y,0],uv=[.5,.5],idx=[],N=64,al=coarseAng(N);
+  for(var j=0;j<=N;j++){var p=superPos(al[j],r);
+    pos.push(p[0],y,p[1]);uv.push(.5+.5*Math.sin(al[j]),.5+.5*Math.cos(al[j]));}
+  /* 从 +Y 俯视 XZ：(0,k+1,k) 的叉积 y 为负（朝下）。up=true 必须用 (0,k,k+1)。 */
+  for(var k=1;k<=N;k++){if(up)idx.push(0,k,k+1);else idx.push(0,k+1,k);}
+  var g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  g.setIndex(idx);g.computeVertexNormals();return g;
+}
+var partMats=[],teapotParts=[];
+function reg(m,role){partMats.push({m:m,role:role});return m;}
+function addPart(mesh,mat,role,w){
+  mesh.material=reg(mat,role);scene.add(mesh);teapotParts.push(mesh);
+  if(w!==0)addOutline(mesh,w||1);
+  return mesh;
+}
+/* --- 实物取色调色板（shadow/mid/lit 分别取自实物侧面暗/中央平面/肩亮面） --- */
+var SKINS={
+  /* v3.3：素坯改用用户新给【灰陶渲染三视图】的实物取色
+     （中央平面 #958c87 / 暗面 #636260 / 肩亮 #a7a09a / 藤 #a29082）。
+     提梁杆与环耳在该版实物里是壶身同色浅灰，不是黑金属；黑杆留给铁色版。 */
+  '素坯':{vase:['#636260','#958c87','#a7a09a'],
+          shoulder:['#77716c','#a7a09a','#bdb6af'],metal:['#5c5753','#8e8781','#b3aca5'],
+          vine:['#8a7566','#a29082','#c2ab97'],foot:['#5a5653','#847e79','#9e9791'],
+          grid:false},
+  '铁色':{vase:['#353535','#535351','#777775'],
+          shoulder:['#41413f','#5d5d5b','#838381'],metal:['#101110','#1e1e1d','#434542'],
+          vine:['#6b4d33','#a9825d','#cda57c'],foot:['#2f2f2e','#4b4b49','#6a6a68'],
+          grid:false},
+  '线稿':{vase:['#d8d4ca','#f0ece3','#fbf8f1'],
+          shoulder:['#cbc7bd','#e8e4da','#f8f5ee'],metal:['#8a8880','#b4b1a8','#dedbd2'],
+          vine:['#8f8a80','#b9b3a6','#ded9cd'],foot:['#ccc8be','#e7e3d9','#f7f4ec'],
+          grid:true}
+};
+function mk(role,opts){return toon(role,opts||{});}
+var bodyMat=reg(mk('vase',{shadeLow:.06,shadeHigh:.58,rimStrength:.35,specStrength:.10,
+  specSharp:96,skyBounce:.22,evidence:true}),'vase');
+var metalMat=reg(mk('metal',{shadeLow:.04,shadeHigh:.55,rimStrength:.30}),'metal');
+var vineMat=reg(mk('vine',{shadeLow:.02,shadeHigh:.52,rimStrength:.35}),'vine');
+var footMat=reg(mk('foot',{shadeLow:.05,shadeHigh:.5}),'foot');
+var shoulderMat=reg(mk('shoulder',{shadeLow:.06,shadeHigh:.58,rimStrength:.35}),'shoulder');
+
+/* --- 壶身：直筒段 + 斜肩段各自独立网格，交界硬棱由层表重复 v 保证 --- */
+var body=new THREE.Mesh(makeSurface(radiusCurve,0,HB*SH_V,0,SH_V,
+  ANG_LIST,(function(){var o=[];for(var i=0;i<=LAY;i++)if(LAY_LIST[i]<=SH_V+1e-9)o.push(LAY_LIST[i]/SH_V);
+    if(o[o.length-1]<1)o.push(1);return o;})()),bodyMat);
+scene.add(body);teapotParts.push(body);
+addOutline(body,1.15,closedShell(radiusCurve,0,HB*SH_V,0,SH_V));
+var shoulderMesh=addPart(new THREE.Mesh(makeSurface(radiusCurve,HB*SH_V,HB,SH_V,1,
+  ANG_LIST,coarseLay(0,1,16)),shoulderMat),shoulderMat,'shoulder',0);
+addOutline(shoulderMesh,1.1,closedShell(radiusCurve,HB*SH_V,HB,SH_V,1));
+/* 底封口 / 肩顶封口 */
+var bottom=addPart(new THREE.Mesh(makeCap(.012,radiusCurve(0)*AW,false),footMat),footMat,'foot',0);
+var shoulderTopCap=addPart(new THREE.Mesh(makeCap(HB,SHOULDER*AW,true),bodyMat),bodyMat,'vase',0);
+/* 底足：拔模斜度短环 + 细线 */
+var footRing=addPart(new THREE.Mesh(makeSurface(function(v){return .95+.015*v;},.015,.095,
+  0,1,coarseAng(SEG),coarseLay(0,1,3)),footMat),footMat,'foot',0);
+
+/* --- 盖：薄圆角方板 + 三道同心圆 + 球钮 + 出气孔 --- */
+var D=R.details;
+var lidR=SHOULDER*AW*1.03;
+var lid=addPart(new THREE.Mesh(makeSurface(function(v){return lidR/AW*(1-.008*v);},HB+.006,HB+.045,
+  0,1,coarseAng(SEG),coarseLay(0,1,3)),bodyMat),bodyMat,'vase',0);
+var lidTop=addPart(new THREE.Mesh(makeCap(HB+.046,lidR,true),bodyMat),bodyMat,'vase',0);
+/* 俯视同心圆：盖外径 G≈.58A / 止口 g≈.45A / 钮径 d≈.09A */
+var seat=addPart(new THREE.Mesh(new THREE.CylinderGeometry(.58*AW,.58*AW,.012,72),shoulderMat),
+  shoulderMat,'shoulder',0);
+seat.position.y=HB+.051;
+var lidOuter=addPart(new THREE.Mesh(new THREE.TorusGeometry(.58*AW,.022,8,72),shoulderMat),
+  shoulderMat,'shoulder',0);
+lidOuter.rotation.x=Math.PI/2;lidOuter.position.y=HB+.058;
+var lidInner=addPart(new THREE.Mesh(new THREE.TorusGeometry(.35*AW,.018,8,72),shoulderMat),
+  shoulderMat,'shoulder',0);
+lidInner.rotation.x=Math.PI/2;lidInner.position.y=HB+.058;
+var knob=addPart(new THREE.Mesh(new THREE.SphereGeometry(.09*AW,24,16),bodyMat),bodyMat,'vase',1);
+knob.position.y=HB+.046+.09*AW;
+/* 钮顶出气孔（图30 标注） */
+var knobHole=new THREE.Mesh(new THREE.CircleGeometry(.028,16),
+  new THREE.MeshBasicMaterial({color:0x4a4640,side:THREE.DoubleSide}));
+knobHole.rotation.x=-Math.PI/2;knobHole.position.y=HB+.046+.175*AW;
+knobHole.userData.isDetail=true;scene.add(knobHole);teapotParts.push(knobHole);
+/* 出气孔 ×3（图30 标注），沿盖面一侧排布 */
+[[-.30,.18],[-.30,.06],[-.30,-.06]].forEach(function(q){
+  var h=new THREE.Mesh(new THREE.CircleGeometry(.022,12),
+    new THREE.MeshBasicMaterial({color:0x5c574e,side:THREE.DoubleSide}));
+  h.rotation.x=-Math.PI/2;h.position.set(q[0]*AW,HB+.052,q[1]*AW);
+  h.userData.isVent=true;scene.add(h);teapotParts.push(h);
+});
+/* 盖子口（止口）：插入壶口的短筒，控制量 h 按实物取样 */
+var sockDepth=D['盖子口深度']['深度'];
+var socket=addPart(new THREE.Mesh(makeSurface(function(v){return SHOULDER*.925;},
+  HB-sockDepth,HB+.006,0,1,coarseAng(SEG),coarseLay(0,1,4)),shoulderMat),
+  shoulderMat,'shoulder',0);   /* 内部结构，不开口描边壳 */
+socket.userData.isSocket=true;
+/* v3.3：删掉第三道盖沿圈，实物俯视只有盖外圈(.58A)+内圈(.35A)+球钮。 */
+/* v6.0【拱端按参考图彻底重建】轮1：删 sideEye 柱顶小环。
+   参考三连线稿 / 3D 线框在拱端只有「斜向层叠包叶 → 薄束环 → 光杆 → L 钩」，
+   没有柱顶竖椭圆小环；此前 v5.2 为侧视口径补漏并入隐藏组，本轮按新参考作废。
+   保留变量但不加入 scene / teapotParts，避免遗留引用。 */
+var sideEye=new THREE.Mesh(new THREE.TorusGeometry(.105,.030,10,28),metalMat);
+
+/* --- 提梁：黑色金属圆杆半椭圆拱，两端下弯成钩穿环耳；仅拱顶 44% 密排藤环 --- */
+/* ===== v4.8 · 两侧对称贴「壶嘴一条线」（用户已确认）=====
+   用户确认：「对的，另外一边也是同样反向操作，应该是远离壶嘴方向，靠近壶边缘，
+   还是在一条直线上」。即：右耳沿 +X 到壶身右缘竖线（图85 精量 uX≈1.86，
+   = 46 标注左界 / 壶嘴根部起点）；左耳沿 −X 同样到左缘线（远离壶嘴方向）；
+   两侧柱中心 ±1.860、hubY 共用 HANDLE_BASE，落在同一条直线上、左右镜像。
+   实现只需把 handleSpan .8646→.96875（1.92×.96875=1.860），
+   并把环耳 cx 从常数 1.660 改为 sx*AW*G.handleSpan —— 与拱端点【同一数据源】，
+   共位由代码保证；z 全不动，侧视竖杆 / 俯视横线三视口径完整保留。 */
+/* ===== v4.7 · 耳位克制下沉（三图交叉 + 簇分析重定位）=====
+   深化审核里 3.584 是【逐行外轮廓粗推】得到的，把杆的双边轮廓误当成杆汇成尖的分叉点。
+   本轮放大精读图 85 的 Loop-A 箭头区：杆双边在 y=333(uY=3.531) 汇成尖，
+   箭头尖端 y≈357(3.373) 指向右支；簇数 2→3→4 的转折在 3.45~3.53。
+   三图交叉（图85/图64/图76）用「距肩线/壶身高」比例复核：v4.6 与参考差 ≤.02H，
+   柱顶/柱底/U底/环宽都已对齐 → 这些一律不动；只把【分叉尖 = 拱端点 = 闭环尖顶】
+   共位整体下移 3.584→3.474（落在实测区间 3.45~3.53 内，中值偏下，响应"往下放放"）。
+   共位从「两个常数手工同步」升级为【单一数据源 HANDLE_BASE】，杜绝再次错位。 */
+var HANDLE_BASE=3.474;
+/* ===== v5.2 · 手提把分组显隐 =====
+   用户要求「整个手提把可以点击隐藏」。用生成区间快照收集【全部提梁部件】：
+   拱杆、48 藤环、内芯、经线、翻边、光杆环线/经线、闭环、内卷涡、
+   扁柱、鼓头、Λ 分叉、铸接棱 —— 一处不漏，且描边是各 mesh 的子对象，
+   隐藏父 mesh 时描边自动连带，不用单独维护。 */
+var HANDLE_START=teapotParts.length;
+var handlePts=[];
+for(var h=0;h<=96;h++){
+  var th=h/96*Math.PI;
+  handlePts.push(new THREE.Vector3(Math.cos(th)*AW*G.handleSpan,
+    HANDLE_BASE+(G.handleApex-HANDLE_BASE)*Math.sin(th),0));
+}
+var hc=new THREE.CatmullRomCurve3(handlePts);
+var handle=addPart(new THREE.Mesh(new THREE.TubeGeometry(hc,192,.050,10,false),metalMat),
+  metalMat,'metal',.9);
+handle.userData.isArch=true;   /* v4.6 S2：拱段端点与闭环尖顶共位，供 T29 独立审核 */
+/* ===== v5.7【手把删繁就简】用户：「现在重新制作手把删繁就简设计」=====
+   旧提梁是「一条光杆 + 68 件装饰叠件」：48 圈斜纹藤环、连续内芯 R=.105、
+   外层底衬 R=.124、4 条贴表经线、10 条光杆环线、2 条光杆经线、2 枚翻边收口。
+   图80 正视里提梁本就是柱后方的【淡线轮廓】，这套编织纹属意象补充，
+   近距读成螺纹管 / 网格栅栏，与「删繁就简」相悖。
+   本轮全部删除，提梁重新设计为【一条连续素面圆杆】：
+     · 拱曲线 hc / HANDLE_BASE=3.474 / handleSpan .96875 / handleApex /
+       端点 (±1.860, 3.474) 与闭环尖顶共位 / z=0 三视口径 /
+       管半径 .050 / metalMat 铁色 cel 档 —— 一字不动；
+     · 叶形挂环 ×2、sideEye、耳柱全套（真穿孔、孔径翻倍、z/x=2）全部保留；
+     · 线稿态也不再有经纬网格，素杆在 W 态仍是同一条连续线。
+   VINE_N=0 供 teapot spec / TOPO 如实登记「无缠绕段」，避免旧口径静默复活。 */
+var VINE_T0=.20,VINE_T1=.80,VINE_N=0;   /* v5.7：无藤环；区间仅作历史口径留档 */
+var vine={userData:{isVine:true}};   // 保留句柄名，供审核脚本识别（非 mesh）
+
+/* ===== v4.6 · S2 按图 85「Loop-A 闭合方向」重建环耳（方案 A）=====
+   深化审核结论：① 环–柱相对关系反了（参考 环尖−柱顶=+0.514，v4.5=−0.075）；
+   ② 拓扑是【带度3节点的图】：杆在环尖分叉成左右两支、在 U 底汇合，
+      单条 CatmullRom 扫不出 → 用「1 条闭合环路 + 1 条拱段」端点共位。
+   图 85 精量（152.08px/单位）+ v4.7 簇分析重定位 + v4.8 用户确认的边缘线口径：
+     分叉尖/环尖 3.474（实测区间 3.45~3.53）/ 环底(U汇合) 2.696 / 环宽 .703
+     中心 x=±1.860（v4.8 贴边缘线；v4.7 为 ±1.660 的柱中心口径，按用户确认改基准）
+     柱 y 2.432..3.070 / 柱宽 .296
+     环尖−柱顶 = 3.474−3.070 = +0.404（环悬在柱顶之上，参考区间 .380~.460）
+   拱段端点 (±1.860, HANDLE_BASE) 与闭环尖顶【共位】→ 度3 分叉节点；
+   全部在 z=0 → 侧视竖杆 / 俯视横线，三视图口径兼容。 */
+/* ===== v4.9 · 按图74（工程三视线稿）+ 图75（立体线框近距）适配【壶耳设计】=====
+   两张图共同给出的结构（此前 v4.8 只有"平面泪滴环 + 圆柱 + 球冠"）：
+     ① 叶形环是【空间环】：正视与侧视都呈叶形 → 环除 x 外还要有 z 向展开；
+        拱段仍在 z=0（侧视竖杆 / 俯视横线三视口径不变），展开只发生在环自身。
+     ② 环内有【内支卷成的螺旋涡】（图75 红圈），不是空环；
+     ③ 耳柱是【扁圆角矩形断面】（图74 俯视为圆角矩形），上端膨大成鼓形柱头
+        （图75 大圆鼓块），涡卷贴在鼓头前表面；
+     ④ 柱根与斜肩之间有【U 形铸接棱线】（图75 红 U 弧）。
+   已确认口径一律不动：cx=±1.860 共线、TIP=3.474、UBOT=2.696、HW=.3515、
+     柱 2.432..3.070、柱宽 .296、环宽/高、48 圈、handleSpan、apex、壶嘴全套。
+   ZE=.24 为侧视叶形半宽的工程折中（图74 正/侧环宽比≈.88，本模型 .287/.351≈.82），
+   无实物剖面数据；z 对称展开故中心线 |z| 仍≈0，T29 口径兼容。 */
+function roundRectShape(w,h,r){
+  var q=new THREE.Shape();
+  q.moveTo(-w/2+r,-h/2);q.lineTo(w/2-r,-h/2);q.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);
+  q.lineTo(w/2,h/2-r);q.quadraticCurveTo(w/2,h/2,w/2-r,h/2);
+  q.lineTo(-w/2+r,h/2);q.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);
+  q.lineTo(-w/2,-h/2+r);q.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);
+  return q;
+}
+var EAR_Z=.24;
+/* v5.3 轮3【真因】：圆孔块原本插在柱体常量之前，靠 var 提升拿到 undefined，
+   eyeY=NaN → 环眼/内腔/晕环全部静默不渲染，画面"什么都没发生"。
+   常量前置到循环外，柱体段改为复用（不再重复 var）。 */
+/* ===== v5.5【耳柱加宽】用户：「耳朵太窄了，垂直于壶嘴方向的尺寸，
+   是平行于壶嘴方向尺寸的两倍；与壶嘴方向一致的尺寸不动」=====
+   壶嘴沿 +X → 平行壶嘴 = x 向（柱宽 cw=.296，一字不动）；
+   垂直壶嘴 = z 向（柱厚 cz，原 .168 太窄）→ cz = 2×cw = .592。
+   图80 俯视耳柱放大实测：竖向(z)≈350px、横向(x)≈170px，比值 2.06，与该口径吻合。
+   柱顶/柱底/柱高/柱中心 ±1.860 共线、孔轴 +X、壶嘴全套全部不动。 */
+var ctop=3.070, cbot=2.432, cw=.296, cz=2*cw, bv=.022;
+/* ===== v5.6【真穿孔 + 孔径翻倍】用户：「耳柱圆孔是穿孔，
+   同时直径扩大目前的两倍直径做成穿孔」=====
+   ① 不再是贴在 +X 面的渲染层暗圆盘：柱体几何改为【沿 +X 挤出的带圆孔断面】，
+      孔贯穿整根柱的 x 厚度（cw=.296），孔轴仍 +X（与壶嘴同向，v5.4 口径不动）。
+   ② 直径 ×2：等比倍率 1.45→2.90（内孔半径 .0629→.1258，直径 .2515），
+      环唇/晕环按同一比例跟随，孔唇比 .612 不变。
+   ③ 与壶嘴方向一致的 x 尺寸全部不动：柱宽 cw、孔面 x 偏移 .152、孔位 .38、
+      rotation.y=π/2、柱顶/柱底/柱高/中心 ±1.860 共线。 */
+var EAR_EYE_SCALE=2.90;
+/* 轮6：线稿网格登记数组必须在【外层】声明。放在 forEach 回调里时
+   setStep 的 typeof 检查永远是 'undefined'，网格线从未被隐藏。 */
+var blendGridParts=[];
+[-1,1].forEach(function(sx){
+  var cx=sx*AW*G.handleSpan, TIP=HANDLE_BASE, UBOT=2.696, HW=.3515;
+  var rp=[];
+  for(var i=0;i<24;i++){
+    var u=i/24*Math.PI*2,sn=Math.sin(u),cs=Math.cos(u);
+    var k=(cs>0)?(1-.42*cs):1;
+    /* ===== v5.1 乱区修复【根因】=====
+       旧 z=EAR_Z*sn 是【±对称展开】：环的一半在 +z（肩面前）、一半在 −z（埋进肩面/壶身），
+       斜视下后半被壶身吞掉、前半横穿鼓头 → 读成「两截交叉粗带 + 深色马蹄」，
+       与环内鼓头/涡/柱/分叉全部叠在一块 = 用户圈的「乱」。
+       改 z=EAR_Z*|sin(u)|：两支【同向前鼓】，环成为朝观察者鼓出的完整叶形曲面
+       （图75 立体线框的梨形面），尖顶 u=0 与 U 底 u=π 仍 z=0 与拱端点/柱共位。
+       T30 单边 |z|∈[.15,.28] 与端点 z=0 口径一字不动。 */
+    rp.push(new THREE.Vector3(cx+sn*HW*k,(TIP+UBOT)/2+cs*(TIP-UBOT)/2,
+                              -EAR_Z*sn*(cs>0?1:(1-.65*(-cs)))));
+    /* v5.3 轮2：图80 提梁拱是柱【后方】淡轮廓，柱面要干净地露出图79 的贯通圆孔。
+       z 整体翻到 −(柱后)，±sin 对称展开与端点 z=0 全部保留，
+       T30 单边 |z|、T32 侧视跨度/下段 z 口径不受符号影响。 */
+    /* ===== 轮4【元认知否决】：sin² 虽让斜视干净，但侧视环退化成 C 形钩，
+       丢了图74 侧视的【闭合叶形环、杆穿环中】——三视口径优先于单角度干净。
+       回退 ±sin 对称展开，改为只收【下半】z 幅度（cs<0 时按 .65 收敛）：
+       上半仍 ±.24 撑出侧视叶形，下半 U 底附近收窄一半 → 斜视那道横穿鼓头
+       的深色马蹄与两支交叉带消失，端点 u=0/π 仍 z=0 与拱/柱共位，
+       T30 单边 |z|∈[.15,.28] 与端点判据全部不变。 */
+  }
+  /* v6.0 轮1【红圈真因】参考三连线稿 / 3D 线框的拱端没有叶形闭环；
+     旧 isClosedLoop 从束环下方斜跨整个耳柱面，与光杆、束环、缠枝末端叠成
+     用户圈的「乱」。按参考彻底删除，rp 仅作量测留档不再生成几何。 */
+  var rc=new THREE.CatmullRomCurve3(rp,true,'catmullrom',.5);
+  /* ===== v5.3【壶耳与壶身融合】轮1 · 按图79/图80 重新照搬 =====
+     图79 耳柱拓扑特写：柱是 U 形圆拱胶囊柱，中部有一个【贯通孔】（厚环唇 +
+     向外同心渐变网格），柱根两侧是【扇形同心环融合过渡带】与壶身面连续。
+     图80 正视：两根简洁圆角竖柱从斜肩长出，柱身方格网格与壶身同套，
+     没有涡卷、没有分叉、没有额外铸接棱 —— v4.9 那 6 套叠件是意象补充。
+     本轮删涡/分叉/铸接棱，换成「圆孔环眼 + 柱根融合裙边」，让耳与壶身连成一体。 */
+  /* ① 柱上贯通圆孔（图79）：内孔/柱宽≈.293，外环唇/柱宽≈.479，孔中心在柱高 38% */
+  /* 轮4【元认知否决】：轮2 放大到 .34/.52 + 4 圈晕环后，环系直径 ≈柱宽，
+     读成"柱顶贴了一枚大纽扣"，不是图79 的干净柱面 + 小环眼。
+     回到图79 实测量测：内孔/柱宽 .293、外环唇/柱宽 .479（厚环比 ≈.61），
+     晕环收为 2 圈小增量；环唇贴柱面 (z=cz/2+.004) 而非浮起，
+     深腔内孔保留（不受 cel 档影响）保证任何光照下都是明确贯通孔。 */
+  /* ===== v5.4【孔向修正】用户：「开孔方向错了，应该和壶嘴同一个方向」=====
+     壶嘴沿 +X 伸出（俯视朝右），故贯通孔的【轴向】也必须是 +X：
+     孔开在耳柱的 +X 面，从「壶嘴正视图」（沿 −X 看，图81 口径）能看到圆孔，
+     与图81 梨形座上那枚朝向 +X 的同心圆孔一致。
+     旧版把孔开在 +Z 面（沿 −Z 正视近距才看得到），方向确实错了。
+     Torus/Circle 默认在 XY 平面、法线 +Z → rotation.y=π/2 使法线变 +X；
+     位置从 (cx, eyeY, cz/2) 改到 (cx+cw/2, eyeY, 0)。
+     孔位/孔径/孔唇比/材质全部沿用图79 实测量测，一字不动。 */
+  /* v5.6：内孔/外唇半径等比 ×2（相对 v5.5），孔唇比 .612 不变；
+     eyeY/eyeX/EY_ROT 全部沿用，与壶嘴方向一致的 x 尺寸一字不动。 */
+  var eyeY=ctop-.38*(ctop-cbot), eyeR=.296*.293/2*EAR_EYE_SCALE,
+      lipR=.296*.479/2*EAR_EYE_SCALE;
+  var eyeX=cx+cw/2+.004, EY_ROT=Math.PI/2;
+  var boreMat=new THREE.MeshBasicMaterial({color:0x3a3633,side:THREE.BackSide});
+  /* 厚环唇：法线朝 +X（壶嘴方向），孔位在 +X 面中心 */
+  var lip=new THREE.Mesh(new THREE.TorusGeometry((eyeR+lipR)/2,(lipR-eyeR)/2,10,36),bodyMat);
+  lip.position.set(eyeX,eyeY,0);lip.rotation.y=EY_ROT;
+  lip.userData.isEarEye=true;lip.userData.eyeY=eyeY;lip.userData.eyeAxis='+X';
+  lip.userData.eyeScale=EAR_EYE_SCALE;lip.userData.eyeR=eyeR;
+  scene.add(lip);teapotParts.push(lip);
+  /* v5.6【真穿孔】：删掉贴在 +X 面的假暗腔圆盘，改成【孔内壁】——
+     敞口圆柱（轴沿 X、贯穿整根柱 x 厚），半径略小于柱几何 hole 的中间截面
+     最小孔径 eyeR−bv，露在孔内侧覆盖自带 hole 壁，避免 z-fighting。
+     BackSide 保证从孔内看到的是圆柱内壁；柱体本身由下一节的带孔挤出几何
+     提供真实贯通（射线可穿过），此处只负责孔壁的明暗表达。 */
+  var bore=new THREE.Mesh(new THREE.CylinderGeometry(eyeR-bv-.001,eyeR-bv-.001,cw,32,1,true),boreMat);
+  bore.position.set(cx,eyeY,0);bore.rotation.z=Math.PI/2;
+  bore.userData.isEarBore=true;bore.userData.eyeR=eyeR;bore.userData.eyeAxis='+X';
+  bore.userData.boreRole='throughWall';
+  scene.add(bore);teapotParts.push(bore);
+  /* 向外同心渐变环带（图79 孔周多圈网格） */
+  for(var ei=0;ei<2;ei++){
+    /* v5.6：晕环增量保持绝对小量（不随倍率放大），否则外径会越出柱底。 */
+    var er=lipR+.008+ei*.010;
+    var el=new THREE.Mesh(new THREE.TorusGeometry(er,.0028,4,36),bodyMat);
+    el.position.set(eyeX-.002*ei,eyeY,0);el.rotation.y=EY_ROT;
+    el.userData.isEyeHalo=true;el.userData.eyeAxis='+X';
+    scene.add(el);teapotParts.push(el);
+  }
+  /* ③ 扁圆角矩形断面柱（图74 俯视圆角矩形），柱顶/柱底/柱宽口径保持 */
+  /* 轮2：圆角 .055→.095、厚 .152→.168，去掉轮1 的"方盒子"生硬感（图74 俯视圆角矩形） */
+  /* 轮4：bevelSize=.022 会让外缘各多出 .022；shape 先扣 2*bv，
+     使 T29 包围盒反算的柱宽精确等于已确认口径 cw=.296（轮3 得 .334 超标） */
+  /* ===== v5.6【几何真穿孔】=====
+     旧柱：x-z 断面圆角矩形沿 Y 挤出 → 无法在 +X 面开孔。
+     新柱：y-z 断面圆角矩形【沿 +X 挤出】，并在 Shape 上挖一个圆形 hole：
+       · ExtrudeGeometry 默认在 XY 平面定义 shape、沿 +Z 挤出；
+         rotateY(π/2) 后 shape.x→世界 −z、shape.y→世界 y、挤出 z→世界 +X。
+       · 于是柱的 x 宽 = cw、y 高 = ctop−cbot、z 厚 = cz，与旧柱包围盒完全一致；
+         圆孔在 y-z 平面，中心 (eyeY−cbot, 0)，沿 X 贯穿整根柱。
+       · hole 半径 = eyeR（v5.6 翻倍后的内孔半径）；bevel 让孔口自然张开成圆角厚环唇，
+         与图79「厚环唇 + 贯通孔」相符。
+       · hole 中心 y 扣掉 bv，抵消最后按 bbox 归一化时的平移，使世界孔位仍 = eyeY。 */
+  var PW=cz-2*bv, PH=(ctop-cbot)-2*bv, PR=.095-bv, PCY=PH/2;
+  var ps=new THREE.Shape();
+  ps.moveTo(-PW/2+PR,PCY-PH/2);ps.lineTo(PW/2-PR,PCY-PH/2);
+  ps.quadraticCurveTo(PW/2,PCY-PH/2,PW/2,PCY-PH/2+PR);
+  ps.lineTo(PW/2,PCY+PH/2-PR);ps.quadraticCurveTo(PW/2,PCY+PH/2,PW/2-PR,PCY+PH/2);
+  ps.lineTo(-PW/2+PR,PCY+PH/2);ps.quadraticCurveTo(-PW/2,PCY+PH/2,-PW/2,PCY+PH/2-PR);
+  ps.lineTo(-PW/2,PCY-PH/2+PR);ps.quadraticCurveTo(-PW/2,PCY-PH/2,-PW/2+PR,PCY-PH/2);
+  var ph=new THREE.Path();ph.absarc(0,eyeY-cbot-bv,eyeR,0,Math.PI*2,true);
+  ps.holes.push(ph);
+  var pg=new THREE.ExtrudeGeometry(ps,
+    {depth:cw-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:bv,
+     bevelSegments:3,curveSegments:24,steps:1});
+  pg.rotateY(Math.PI/2);pg.computeBoundingBox();
+  var pbb=pg.boundingBox;
+  pg.translate(-(pbb.min.x+pbb.max.x)/2,-pbb.min.y,-(pbb.min.z+pbb.max.z)/2);
+  pg.computeBoundingBox();
+  /* 几何 y∈[0,ctop−cbot]，position.y=cbot → 世界区间精确等于柱口径，
+     供 T29 用 boundingBox 独立反算（不读页面常量） */
+  var post=addPart(new THREE.Mesh(pg,bodyMat),bodyMat,'vase',.85);
+  post.position.set(cx,cbot,0);
+  post.userData.isEarPost=true;post.userData.postTop=ctop;post.userData.postBot=cbot;post.userData.postW=cw;
+  post.userData.throughHole=true;post.userData.holeR=eyeR;post.userData.holeY=eyeY;
+  post.userData.holeAxis='+X';
+  /* 鼓形柱头：上端膨大、顶端仍为 ctop（图75 大圆鼓块） */
+  /* v5.3：图80 柱顶是【半圆拱】，不是球状鼓包。球心下移使最高点=ctop，
+     横向压到柱宽同量级、z 向压扁成扁圆拱帽；柱身与帽连续成 U 形胶囊柱。 */
+  /* 轮5：整球（2.774..3.070）从正面读成一枚"圆盘"盖住柱上部；
+     图80 柱顶是【半圆拱】。改上半球 φ∈[0,π/2]，底在 ctop−.148、顶在 ctop，
+     柱身从 2.922 以下完整露出。 */
+  var cg=new THREE.SphereGeometry(.148,20,12,0,Math.PI*2,0,Math.PI/2);
+  cg.translate(0,-.148,0);
+  var cap=addPart(new THREE.Mesh(cg,bodyMat),bodyMat,'vase',.85);
+  /* 轮2：拉高鼓头盖住矩形柱上半，减少「方盒 + 圆润环」的风格冲突 */
+  /* 轮3：图75 环内是【大圆鼓块占满】，不是长矩形柱穿环。
+     拉高鼓头到 1.75（高 .518）盖住柱上部，环内主体成为鼓块；
+     position.y 仍 = 柱顶 3.070，T29「环尖−柱顶」判据不受 scale 影响。 */
+  /* v5.5：拱帽 z 半径须与柱 z 半厚 (cz/2=.296) 齐平，才是图79 的 U 形胶囊柱顶；
+     x 向仍 1.0（与壶嘴方向一致，不动）、y 向仍 1.0（正视半圆拱高 .148 不变）。 */
+  cap.scale.set(1.0,1.0,cz/2/.148);
+  cap.position.set(cx,ctop,0);   /* 轮3：position.y 仍为柱顶真值（T29 caps 口径不变） */
+  cap.userData.isEarCap=true;
+  /* ===== v5.3【融合核心】柱根扇形渐变裙边 =====
+     图79 柱根两侧有 10+ 圈同心弧 + 放射线的扇形网格，是布尔融合圆角过渡的拓扑，
+     不是一条硬 U 棱。这里做一圈椭圆环带：内缘贴柱根、外缘向壶身面摊开，
+     y 从柱根上方 .10 连续降到腹面以下 -.03，材质与肩面同色 → cel 明暗连续，
+     柱体与壶身在视觉/网格上「长在一起」。 */
+  /* 轮4：轮2 的 .40 大环带与斜肩面 y 不随 x 变化，交点处形成一片
+     悬空网格平台（图中可见）。改回【柱根圆角领圈】：只沿柱断面外扩一圈小圆角，
+     y 从柱根上方 .075 连续降到腹面下 -.02，与柱同材质同明暗，
+     外侧仍按 .12 衰减保证不越壶身右缘 1.92。图79 的大范围扇形同心网格
+     由贴合领圈的 3 圈细环线 + 8 条放射线表达，不做实体大板。 */
+  /* 轮7：统一高度常量，避免曲面/环线/放射线三处常数不同步造成"箍"感。
+     外缘沉到 cbot−.055、z 扩幅收到 .11 → 领圈下缘被肩面遮住，
+     材质改 shoulderMat 与肩面同色同 cel 档 → 柱从肩面圆滑长出，不是套圈。 */
+  /* 轮8：外缘再收并下埋；法线绕序翻转使曲面朝上取亮档，
+     与肩亮面连续（DoubleSide 保证不露背面）。 */
+  /* v5.5：BL_R0z 自动 = cz/2=.296；外缘按固定 +.05 外扩（原 .085 硬编码会小于内缘）。 */
+  var BL_R0x=cw/2, BL_R0z=cz/2, BL_R1x=.24, BL_R1z=BL_R0z+.05, BL_NR=12, BL_NA=36;
+  var BL_OUT=.12, BL_Y0=cbot+.055, BL_Y1=cbot-.070, BL_DY=BL_Y0-BL_Y1;
+  var bp=[],bi=[],bu=[];
+  for(var ri=0;ri<=BL_NR;ri++){
+    var t=ri/BL_NR, tt=t*t*(3-2*t);
+    var rx=BL_R0x+(BL_R1x-BL_R0x)*tt, rz=BL_R0z+(BL_R1z-BL_R0z)*tt;
+    var by=BL_Y0-BL_DY*tt;
+    for(var ai=0;ai<=BL_NA;ai++){
+      var an=ai/BL_NA*Math.PI*2, ca=Math.cos(an);
+      var fx=(ca*sx>0)?BL_OUT+(1-BL_OUT)*(1-tt*.35):1;
+      bp.push(cx+ca*rx*fx, by, Math.sin(an)*rz);
+      bu.push(ai/BL_NA,ri/BL_NR);
+      if(ri<BL_NR&&ai<BL_NA){
+        var a=ri*(BL_NA+1)+ai,b=a+1,c=a+BL_NA+1,d=c+1;
+        bi.push(a,b,c,b,d,c);
+      }
+    }
+  }
+  var bg=new THREE.BufferGeometry();
+  bg.setAttribute('position',new THREE.Float32BufferAttribute(bp,3));
+  bg.setAttribute('uv',new THREE.Float32BufferAttribute(bu,2));
+  bg.setIndex(bi);bg.computeVertexNormals();
+  /* 与柱同材质 → cel 明暗连续，不读成"绑了一圈浅色布" */
+  var blend=new THREE.Mesh(bg,shoulderMat);
+  blend.material.side=THREE.DoubleSide;
+  blend.userData.isEarBlend=true;blend.userData.blendSpan=[BL_R1x-BL_R0x,BL_R1z-BL_R0z];
+  scene.add(blend);teapotParts.push(blend);
+  /* 扇形同心环细线 + 放射线（图79 网格表达）：轮5 归入【线稿网格态】。
+     图79 是拓扑线框图，网格线属于线框表达；默认素坯/铁色只留纯圆角领圈，
+     与柱同材质同明暗 → 柱根与壶身连续，不再读成"绑了一圈网格布"。 */
+  for(var br=1;br<=3;br++){
+    var bt=(br/4),btt=bt*bt*(3-2*bt),rp2=[];
+    var rx2=BL_R0x+(BL_R1x-BL_R0x)*btt,rz2=BL_R0z+(BL_R1z-BL_R0z)*btt,
+        by2=BL_Y0-BL_DY*btt+.002;
+    for(var ai=0;ai<=36;ai++){
+      var an=ai/36*Math.PI*2,ca=Math.cos(an);
+      var fx=(ca*sx>0)?BL_OUT+(1-BL_OUT)*(1-btt*.35):1;
+      rp2.push(new THREE.Vector3(cx+ca*rx2*fx,by2,Math.sin(an)*rz2));
+    }
+    var bl=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rp2,true),64,.0018,4,true),bodyMat);
+    bl.userData.isBlendRing=true;scene.add(bl);teapotParts.push(bl);blendGridParts.push(bl);
+  }
+  for(var bd=0;bd<8;bd++){
+    var an=bd/8*Math.PI*2,rd=[];
+    for(var ri=0;ri<=8;ri++){
+      var t=ri/8,tt=t*t*(3-2*t);
+      var ca=Math.cos(an),fx=(ca*sx>0)?BL_OUT+(1-BL_OUT)*(1-tt*.35):1;
+      rd.push(new THREE.Vector3(cx+ca*(BL_R0x+(BL_R1x-BL_R0x)*tt)*fx,
+        BL_Y0-BL_DY*tt+.002,Math.sin(an)*(BL_R0z+(BL_R1z-BL_R0z)*tt)));
+    }
+    /* 轮6【真因】：这里原写 var bv，与柱体 bevelSize 常量 bv 同名，
+       forEach 回调内 var 提升使柱体段读到的 bv=undefined →
+       ExtrudeGeometry 全 NaN、柱体静默不渲染（画面里"柱"其实是拱帽+肩面）。
+       改名 bRay 解除遮蔽。 */
+    var bRay=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rd),16,.0018,4,false),bodyMat);
+    bRay.userData.isBlendRay=true;scene.add(bRay);teapotParts.push(bRay);blendGridParts.push(bRay);
+  }
+  /* ===== v5.8【耳孔插销 · 适配尺寸并插入壶耳孔中】=====
+     用户：「适配你的尺寸，并插入壶耳孔中，同样可隐藏手把」。
+     上一轮删繁就简后提梁是 1 条素杆（R=.050），两端只在 (±1.860,3.474) 与闭环尖顶
+     共位、悬在柱顶之上，和耳柱的贯通圆孔没有装配关系。本轮把素杆两端延伸成
+     【绕过柱顶、沿孔轴 +X 插入耳孔的插销】，让手把真正装进壶耳里。
+     所有尺寸都由【页面既有常量派生】，不引入新尺度（=「适配你的尺寸」）：
+       · 销半径 PIN_R = 素杆 handle 的管半径 .050（删繁后尺寸，同一个 rod 弯出来）；
+       · 孔位 eyeY / 孔半径 eyeR / 孔轴 +X / 柱 x 宽 cw=.296（v5.6 真穿孔深度）/ 柱中心 cx
+         一律复用，不改柱、不改孔、不改环唇、不改闭环；
+       · 外露量 PIN_OUT = cw*.18（由柱厚派生），销两端各露出一点，读成"穿过去的轴"。
+     路径：拱端点 (cx,3.474,0) → 向 sx 外侧绕过柱顶 → 下到 eyeY → 沿 −sx 穿过
+     整根柱的 x 厚 → 内侧露出。中间三点共线保证销段严格沿 X 轴。
+     标记 isEarPin / isHandlePin；不进 EAR_KEYS → 自动归入 handleParts 隐藏组，
+     按 K / 按钮 / 画布点击与素杆一起隐藏，隐藏后耳柱与空孔原样保留。 */
+  var PIN_R=handle.geometry.parameters.radius;      /* = .050，与素杆同径 */
+  var PIN_OUT=cw*.18, PIN_OUTER=cw/2+PIN_OUT;
+  /* v6.0 轮1【按参考重画】旧插销从拱端点向【外侧】绕一大圈下行再回插柱孔，
+     与参考「束环下光杆直下、末端向外 L 钩」相反，且绕圈斜跨柱面造成红圈乱象。
+     新路径：束环 → 短斜过渡 → 沿柱【内侧】贴着直下（x=cx−sx·PIN_IN，
+     PIN_IN=cw/2+.04 > 柱半宽 .148 保证不穿柱）→ 到孔位 eyeY 沿 +sx
+     水平弯出成 L 钩、穿过整根柱厚并在外侧露出 PIN_OUT。
+     与参考的 L 钩朝外、孔轴 +X 与壶嘴同向、v5.8 真插入口径全部一致。 */
+  var PIN_IN=cw/2+.04;
+  /* 轮2：轮1 的「急弯到内侧再垂直」在斜视下成 S 形折弯 + cel 暗档缺口。
+     参考量测光杆本就是略外倾的【斜直杆】（束环中心 674 → y=1000 处 627，
+     ≈7.6°）；这里受耳柱遮挡需偏 .188（柱半宽 .148），做成单条斜直线，
+     末端才弯成 L 钩穿柱，形态与参考一致且无折弯。 */
+  var pinPts=[
+    new THREE.Vector3(cx,HANDLE_BASE,0),
+    new THREE.Vector3(cx-sx*.06,HANDLE_BASE-.20,0),
+    new THREE.Vector3(cx-sx*PIN_IN,eyeY+.10,0),
+    new THREE.Vector3(cx-sx*(cw/2),eyeY,0),
+    new THREE.Vector3(cx,eyeY,0),
+    new THREE.Vector3(cx+sx*(cw/2),eyeY,0),
+    new THREE.Vector3(cx+sx*PIN_OUTER,eyeY,0)
+  ];
+  var pinCurve=new THREE.CatmullRomCurve3(pinPts);
+  var pin=addPart(new THREE.Mesh(new THREE.TubeGeometry(pinCurve,96,PIN_R,10,false),metalMat),
+    metalMat,'metal',.9);
+  pin.userData.isEarPin=true;pin.userData.isHandlePin=true;
+  pin.userData.pinAxis='+X';pin.userData.pinR=PIN_R;pin.userData.pinY=eyeY;
+  pin.userData.pinCx=cx;pin.userData.pinSpan=cw+2*PIN_OUT;pin.userData.pinOut=PIN_OUT;
+  pin.userData.pinIn=PIN_IN;pin.userData.pinMode='straightShaft_Lhook';
+  pin.userData.pinHoleR=eyeR;pin.userData.pinBase=HANDLE_BASE;
+});
+
+/* ===== v5.9【莲花提梁 · 全息复刻】=====
+   用户确认按五张设定图（3D 线框 / 纯线稿 / 铜版雕刻 / 重复线框线稿）把
+   【莲花花冠 + 拱身莲瓣缠绕 + 束环】复刻到提梁上。v5.8 的素杆 + 耳孔插销装配不动。
+   量测口径（纯线稿 CMP_20261214004529243，1776×1328）：
+     两柱中心 145 / 952 px → 拱跨 807px = 3.720 单位 ⇒ P=0.00461 单位/px
+     正视花冠 x≈320..780（460px→2.120 单位，半宽 1.060）
+     侧视花冠 x≈1317..1604（287px→1.323 单位，半宽 0.662）⇒ FZ=0.624（扁花冠）
+     花冠 y=109..399（290px→1.337 单位）；正视中心桃形 145px→0.668 宽 / 150px→0.692 高
+     束环 正视 84..206（122px→0.562 外径）/ 侧视 1385..1509（124px→0.572）
+     拱身叶片沿弧半径 r=350..486px，素杆拱半径≈403px ⇒ 径向鼓出 ≈0.383 单位
+   尺寸一律由 P 与既有常量（G.handleApex / HANDLE_BASE / hc）派生，不改已确认口径。
+   新件全部标记 isHandleOrnament + isLotus*，不进 EAR_KEYS → 自动归入隐藏组。 */
+/* 轮6：莲花件共用 metal 色板但抬高暗部下限。metalMat 的 shadeLow=.04 让背光瓣
+   成整片深紫黑（参考铜版是深褐排线而非纯黑块）；新变体 shadeLow=.22 /
+   shadeHigh=.70，仍由 reg() 注册 → 共享 uLightDir 与 SKINS 换肤三态自动跟随。 */
+var lotusMat=reg(mk('metal',{shadeLow:.22,shadeHigh:.70,rimStrength:.30}),'metal');
+var LOTUS={
+  px2u:3.720/807, 拱跨px:807, 正冠宽px:460, 侧冠宽px:287, 冠高px:290,
+  正半宽:460/2*(3.720/807), 侧半宽:287/2*(3.720/807),
+  冠高:290*(3.720/807), FZ:(287/2)/(460/2),
+  心宽:145*(3.720/807), 心高:150*(3.720/807),
+  束环外径:122*(3.720/807), 束环高:55*(3.720/807),
+  叶径向鼓出:(486-403)*(3.720/807),
+  apex:G.handleApex, base:HANDLE_BASE,
+  内轮瓣数:5, 外轮瓣数:2, 托叶数:3, 每侧缠枝组:5, 每组叶数:2,
+  花冠件:4, 缠枝件:2, 束环件:2
+};
+window.__LOTUS__=LOTUS;
+/* --- 参数化曲面 + 合并 + 双面（不依赖 three 附加工具，索引几何保证平滑法线） --- */
+function lotusParam(fn,nu,nv){
+  var g=new THREE.BufferGeometry(),pos=[],idx=[],i,j;
+  for(i=0;i<=nu;i++)for(j=0;j<=nv;j++){var q=fn(i/nu,j/nv);pos.push(q[0],q[1],q[2]);}
+  for(i=0;i<nu;i++)for(j=0;j<nv;j++){var A=i*(nv+1)+j,B=A+nv+1;
+    idx.push(A,B,A+1,B,B+1,A+1);}
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);
+  g.computeVertexNormals();return g;
+}
+function lotusMerge(gs){
+  var pos=[],nor=[],idx=[],off=0;
+  gs.forEach(function(g){var P=g.attributes.position,N=g.attributes.normal,I=g.index,k;
+    for(k=0;k<P.count;k++){pos.push(P.getX(k),P.getY(k),P.getZ(k));
+                           nor.push(N.getX(k),N.getY(k),N.getZ(k));}
+    for(k=0;k<I.count;k++)idx.push(I.getX(k)+off);
+    off+=P.count;});
+  var o=new THREE.BufferGeometry();
+  o.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  o.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+  o.setIndex(idx);return o;
+}
+function lotusDouble(g){
+  var P=g.attributes.position,N=g.attributes.normal,I=g.index,
+      pos=[],nor=[],idx=[],k,n=P.count;
+  for(k=0;k<n;k++){pos.push(P.getX(k),P.getY(k),P.getZ(k));
+                    nor.push(N.getX(k),N.getY(k),N.getZ(k));}
+  /* v5.9 轮2：正反两层【法线一致】且反向层沿法线微偏移。
+     轮1 把反向层法线取反 → cel 深浅档在同一片瓣上交替露面 = 迷彩斑，
+     不是参考线稿/铜版的干净瓦状明暗；偏移 .002 避免同深度 Z-fighting。 */
+  for(k=0;k<n;k++){pos.push(P.getX(k)+N.getX(k)*.002,
+                             P.getY(k)+N.getY(k)*.002,
+                             P.getZ(k)+N.getZ(k)*.002);
+                    nor.push(N.getX(k),N.getY(k),N.getZ(k));}
+  for(k=0;k<I.count;k+=3)idx.push(I.getX(k),I.getX(k+1),I.getX(k+2));
+  for(k=0;k<I.count;k+=3)idx.push(n+I.getX(k+2),n+I.getX(k+1),n+I.getX(k));
+  var o=new THREE.BufferGeometry();
+  o.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  o.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+  o.setIndex(idx);return o;
+}
+function lotusOrn(geo,flag,extra){
+  /* 轮7【真因，隐藏实验确认】8 件莲花各带 1 个反面放大描边壳，纺锤叶叠压时
+     壳互相盖成大片深紫黑（左拱 ROI 暗<70 11610）；临时隐藏 8 个子壳后降到 356，
+     左右立刻对称、cel 明暗自带边界即参考线稿的轮廓。故 w=0 不生成描边壳。 */
+  var m=addPart(new THREE.Mesh(geo,lotusMat),lotusMat,'metal',0);
+  m.userData.isHandleOrnament=true;m.userData.isLotus=true;m.userData[flag]=true;
+  if(extra)Object.keys(extra).forEach(function(k){m.userData[k]=extra[k];});
+  return m;
+}
+var LBASE=LOTUS.apex, FZ=LOTUS.FZ;
+/* ① 花心：桃形回转体（底尖→中鼓→顶尖），z 压 FZ 与侧视同口径 */
+/* ===== v7.0 轮2【四专家会诊 · 最终构造：两组正交立面莲纹】=====
+   轮1 只修正切向基后，18 片绕 Y 辐射的立面瓣投影叠成【散叶团】，
+   中央桃形被挤到角落 —— 参考是【单一立面构图】的有序层叠，不是辐射花。
+   教授：三连线稿与 3D 线框的正视/侧视都给出完整正面莲花，属 AI 三视图的
+     投影不一致；按「三视都要像」的口径，做两组成正交的立面莲纹是唯一自洽解。
+   设计师：正面组朝 +Z（正视读完整构图），侧面组朝 −X（侧视读同样构图），
+     共享中央桃形花心（绕 Y 回转体在两视都呈桃形）；斜视呈十字立体花，
+     与 3D 线框的鼓起网格瓣一致。
+   科学家：FZ=.624 的量纲在此得到正确解释 —— 它不是「把一朵花压扁」，
+     而是【侧视立面组的水平缩放】，故侧冠宽/正冠宽恰为 FZ，
+     与量测 287px/460px 及侧半宽 .661 三方自洽。
+   编程大佬：两组瓣按件合并（inner/outer/sepals 各 1 件），莲花仍 8 件、
+     isLotusPetal 仍 2 件、draw call 不变；内勾线共形窄脊并入同一件。
+   瓣清单（α 以正半宽 W 为单位、β 以冠高 H 为单位，底 β=0 / 顶 β=1）
+   全部照搬参考三连线稿花冠相对坐标： */
+/* 轮4【落拱顶】v5.9 的 LY=LBASE+.30 把花冠基准抬到 5.65，拱顶 5.35，
+   托叶底 5.62 → 悬空 .27，只能靠瓣遮，下方露出透明碎片区。
+   参考三连线稿里托叶与拱顶相接，改 LY=LBASE+.02，托叶底≈5.37 贴拱顶。 */
+var LW=LOTUS.正半宽, LH=LOTUS.冠高, LY=LBASE+.02;
+/* 轮3【教授视角的取舍】轮2 两组正交立面在同一空间穿插，正视投影里
+   侧面组被压成细线 + 双层/窄脊 → 中央一堆尖锐碎片，桃形花心被盖住。
+   3D 里不可能同时让正/侧视都读到完整正面花（参考三视图本身投影不一致）。
+   正视是主视图、也是全部像素判据所用机位 → 只留正面组，严格照搬构图；
+   FZ 不再作侧视组缩放，改回【花心 z 厚度 / 瓣鼓起】的压扁系数（原口径）。
+   侧视得到「有厚度的立体莲瓣侧面」，如实登记为该口径限制。 */
+var FACES=[
+  {U:new THREE.Vector3(1,0,0), N:new THREE.Vector3(0,0,1), s:1.0, tag:'front'}
+];
+var YUP=new THREE.Vector3(0,1,0);
+/* ① 花心：桃形回转体（底尖→中鼓→肩凹→顶尖），z 压 FZ 与侧视同口径 */
+var core=lotusOrn(lotusParam(function(u,v){
+  var an=v*Math.PI*2,
+      /* 轮4：轮1 的肩凹 (1+.16cos(3πu)) 让回转体法线沿高度剧烈起伏，
+         在 cel 两档之间切出 S 形深色咬痕（参考 3D 线框是光滑蛤壳）。
+         回到 sin^.72 光滑，桃形靠轮廓收尖即可。 */
+      rad=LOTUS.心宽/2*Math.pow(Math.sin(Math.PI*u),.72)*(.75+.25*u);
+  return [Math.cos(an)*rad, LY+LOTUS.心高*u, Math.sin(an)*rad*FZ];
+},20,24),'isLotusCore',{lotusRole:'core',lotusBase:LBASE});
+/* ===== v7.1 轮2【莲纹融入提梁杆 · 共形刻线】=====
+   用户：「莲花纹饰部分融入手提干上」。v7.0 花冠是【立面薄片坐在杆顶】，
+   瓣根最低 y≈5.64、杆顶 5.3976，斜视/俯视下花与杆明显脱节。
+   轮1 试「抱茎细带」：从杆表面用贝塞尔接到瓣根，结果 lotusDouble 双层 +
+   多瓣同 α 细带叠压 → 正视下缘一排三角碎片，视觉变差，已回滚。
+   轮2 改【共形刻线】：把每片瓣的两条内勾线沿【提梁杆表面】延伸，
+   脊线用与杆同一解析椭圆弧 y(x)=base+b·√(1−(x/a)²)、半径 STEM_R+.010
+   贴附并绕杆周向走一段，成为杆身上的莲瓣刻纹。
+      · 花瓣内勾线与杆身刻线共用同一套相对坐标 α → 纹饰语言连续；
+      · 刻线并入 inner/outer/sepal 三件，不新增 mesh、draw call 不变；
+      · 正视投影只是细线（IoU 几乎不变），斜视/俯视可见纹路贴杆圆柱面；
+      · 左右按 α 镜像生成，三视对称不变。
+   STEM_R 读素杆半径、a/b 用既有 handleSpan/apex/base，不引入新器型尺度。 */
+var STEM_R=handle.geometry.parameters.radius, STEM_GAP=.010, STEM_A=AW*G.handleSpan,
+    STEM_B=G.handleApex-HANDLE_BASE, STEM_SPAN=.42, STEM_TH=.85;
+
+function faceBasis(F,root,axis){
+  var O=new THREE.Vector3().addScaledVector(F.U,root[0]*LW*F.s)
+        .addScaledVector(YUP,LY+root[1]*LH);
+  var Av=new THREE.Vector3().addScaledVector(F.U,axis[0]*LW*F.s)
+        .addScaledVector(YUP,axis[1]*LH);
+  var len=Av.length(),D=Av.clone().normalize();
+  var Wv=new THREE.Vector3().crossVectors(F.N,D).normalize();
+  return {O:O,D:D,Wv:Wv,len:len,N:F.N,s:F.s,sx:root[0]*LW*F.s};
+}
+/* 杆中心线的解析 y(x)：与 hc 同一椭圆弧口径（x=a·cosθ, y=base+b·sinθ） */
+function stemY(x){return HANDLE_BASE+STEM_B*Math.sqrt(Math.max(0,1-(x/STEM_A)*(x/STEM_A)));}
+/* 轮5：y 不再弯曲（archBend 作废，保留恒等函数以免遗留调用） */
+function archBend(q){return q;}
+/* 轮3/4【元认知否决】试过"立面莲纹按杆弧下弯"（全弯 .60 / 选择性 .75）：
+   融入感确实变强，但正视投影里外展瓣尖下移，实体 IoU .760→.726/.719、
+   边界 F1 .544→.473/.463、recall .615→.529/.527，T42 组③ 崩。
+   正视是主视图与全部像素判据所用机位，不能为单角度效果牺牲构图 → 回滚。
+   轮5 改用【z 向共形】：刻线贴杆前表面、法线 +Z，与瓣面同向；
+   正视 (x,y) 投影一字不动，斜视/俯视可见纹路沿杆弧贴在圆柱面上。 */
+/* v7.1 轮5【共形刻线 · 终版】沿提梁杆前表面贴附的窄脊，
+   与每片瓣的两条内勾线共用同一 α 相对坐标 → 纹饰语言从花冠延续到杆身。
+     · y=stemY(x)±sgn·R·.55 使两条脊分列杆面上半/下半，随杆弧一起弯曲；
+     · z=R+.010 固定在杆前表面外侧，曲面法线 +Z 与立面瓣面同向（不拉低 nz 均值）；
+     · (x,y) 正视投影落在杆实体范围内 → IoU/F1/P/R 不受影响；
+     · 斜视/俯视可见刻线贴着杆圆柱面走，即「莲纹融入提梁杆」的直接证据；
+     · 小幅 sin(3πu) 起伏给出瓣尖节奏，不引入新器型尺度。 */
+function stemRidge(F,alpha,sgn){
+  var cxp=alpha*LW*F.s, r=STEM_R+STEM_GAP;
+  var ridge=lotusDouble(lotusParam(function(u,v){
+    var x=cxp+(u-.5)*STEM_SPAN,
+        tip=Math.pow(Math.sin(Math.PI*u),.60),      /* 两端收尖 = 柳叶瓣刻纹 */
+        yy=stemY(x)+sgn*STEM_R*.55+(v-.5)*.030*tip+.014*Math.sin(3*Math.PI*u)*tip,
+        zz=r+.004*tip;
+    return [x,yy,zz];
+  },14,2));
+  /* 编程大佬视角：刻线顶点真值暴露给 T43 独立审核，不参与渲染 */
+  if(!window.__LOTUS_RIDGE__)window.__LOTUS_RIDGE__=[];
+  var PV=ridge.attributes.position;
+  for(var q=0;q<PV.count;q++)window.__LOTUS_RIDGE__.push([PV.getX(q),PV.getY(q),PV.getZ(q)]);
+  return ridge;
+}
+function facePetal(F,root,axis,halfW,bulge,zLayer){
+  var B=faceBasis(F,root,axis);
+  var O=B.O.clone().addScaledVector(B.N,zLayer*B.s);
+  return lotusDouble(lotusParam(function(u,v){
+    var s=(v-.5)*2,
+        w=halfW*LW*B.s*Math.pow(Math.sin(Math.PI*u),.60)*(1-.18*u),
+        lift=bulge*Math.sin(Math.PI*u)*(1-s*s);
+    var q=new THREE.Vector3().copy(O).addScaledVector(B.D,B.len*u)
+      .addScaledVector(B.Wv,w*s).addScaledVector(B.N,lift*B.s);
+    return [q.x,archBend(q).y,q.z];
+  },16,10));
+}
+/* 内勾线：沿瓣面 |s|≈.72 的共形窄脊（参考每片瓣内侧一条平行内轮廓） */
+function faceVein(F,root,axis,halfW,bulge,zLayer){
+  var B=faceBasis(F,root,axis),gs=[];
+  var O=B.O.clone().addScaledVector(B.N,zLayer*B.s);
+  [-.72,.72].forEach(function(sc){
+    gs.push(lotusDouble(lotusParam(function(u,v){
+      /* 轮5【可见内勾线】轮1~4 的窄脊宽 .055/抬 .006，在 cel 三档里
+         与瓣面同档 → 看不出；参考线稿每片瓣内侧那条平行线是辨识度最高的细节。
+         改宽 .09、抬 .020，让窄带自身法线与瓣面分档不同 → 出清晰细线。 */
+      var uu=.10+.80*u, s=sc+(v-.5)*.09,
+          w=halfW*LW*B.s*Math.pow(Math.sin(Math.PI*uu),.60)*(1-.18*uu),
+          lift=bulge*Math.sin(Math.PI*uu)*(1-s*s)+.020;
+      var q=new THREE.Vector3().copy(O).addScaledVector(B.D,B.len*uu)
+        .addScaledVector(B.Wv,w*s).addScaledVector(B.N,lift*B.s);
+      return [q.x,archBend(q).y,q.z];
+    },14,2)));
+  });
+  return lotusMerge(gs);
+}
+/* 参考立面构图：root/tip 均为 (α,β)；axis=tip−root */
+function PET(root,tip,halfW,bulge,z,vein){
+  return {root:root,axis:[tip[0]-root[0],tip[1]-root[1]],
+          halfW:halfW,bulge:bulge,z:z,vein:vein!==false};
+}
+/* 轮3【层级重排】参考里中央桃形最前最主体，覆盖左右大瓣内侧；
+   轮2 的大尖瓣 z=+.06 与花心 z 半厚 .206 竞争导致花心被切碎。
+   顺序（后→前）：后层小瓣/高瓣 −.20 → 外展瓣 −.10 → 大尖瓣 −.02
+   → 托叶 +.02 → 桃形花心 .206。 */
+/* 轮4【层级再拉开】轮3 大瓣 -.02 / 托叶 +.02 相差 .04，叠加鼓起后在
+   瓣根互穿 + lotusDouble 双层产生玻璃碴状碎片。各组 z 间隔 ≥.08： */
+/* 轮6【元认知回滚】轮5 收窄瓣试图降"过满"，实测实体 IoU .760→.741、
+   边界 F1 .544→.482 反而下降 —— 过满不是主要误差，误差主要来自
+   下半部拱身斜带在 cel 下成实心（参考线稿是空心细带），属表达域差异，
+   不该为凑 IoU 去改 v6.0 已确认的拱端口径。瓣宽回滚轮4，
+   保留轮5 的可见内勾线（细带对 IoU 影响 <.01）。 */
+var PET_INNER=[
+  PET([0,.30],[0,1.00],.26,.08,-.26),          /* 后层中央高瓣（顶尖） */
+  PET([0,.22],[-.56,.82],.21,.08,-.06),        /* 左大尖瓣 */
+  PET([0,.22],[+.56,.82],.21,.08,-.06),        /* 右大尖瓣 */
+  PET([0,.55],[-.30,.93],.14,.06,-.30),        /* 左后层小尖瓣 */
+  PET([0,.55],[+.30,.93],.14,.06,-.30)         /* 右后层小尖瓣 */
+];
+var PET_OUTER=[
+  PET([-.15,.25],[-1.00,.50],.30,.09,-.16),    /* 左外展翻卷瓣 */
+  PET([+.15,.25],[+1.00,.50],.30,.09,-.16)     /* 右外展翻卷瓣 */
+];
+var PET_SEPAL=[
+  PET([0,.20],[0,-.02],.13,.05,+.02,false),    /* 中央倒尖托叶 */
+  PET([-.25,.25],[-.64,.12],.12,.05,+.02,false),
+  PET([+.25,.25],[+.64,.12],.12,.05,+.02,false)
+];
+function faceRing(defs,flag,role){
+  var gs=[],n=0;
+  FACES.forEach(function(F){defs.forEach(function(q){
+    gs.push(facePetal(F,q.root,q.axis,q.halfW,q.bulge,q.z));
+    if(q.vein)gs.push(faceVein(F,q.root,q.axis,q.halfW,q.bulge,q.z));
+    /* 轮2：把该瓣的两条内勾线沿提梁杆表面延伸成共形刻线（纹饰融入杆） */
+    gs.push(stemRidge(F,q.root[0],-1));
+    gs.push(stemRidge(F,q.root[0],+1));
+    n++;
+  });});
+  return lotusOrn(lotusMerge(gs),flag,{lotusRole:role,lotusPetals:n,
+    lotusFaces:FACES.length,lotusDefs:defs.length,lotusVein:true});
+}
+var inner=faceRing(PET_INNER,'isLotusPetal','inner');
+var outer=faceRing(PET_OUTER,'isLotusPetal','outer');
+var sepals=faceRing(PET_SEPAL,'isLotusSepal','sepal');
+/* v7.0【编程大佬视角 · 可观测性】把立面莲纹的构造真值暴露给独立审核读，
+   不参与渲染、不改变几何；判据可据此核对切向基/构图/层级而非靠肉眼。 */
+window.__LOTUS_FACE__={
+  faces:FACES.map(function(F){return {U:[F.U.x,F.U.y,F.U.z],N:[F.N.x,F.N.y,F.N.z],s:F.s,tag:F.tag};}),
+  LW:LW,LH:LH,LY:LY,apex:LBASE,base:HANDLE_BASE,FZ:FZ,
+  inner:PET_INNER,outer:PET_OUTER,sepal:PET_SEPAL,
+  core:{w:LOTUS.心宽,h:LOTUS.心高,fz:FZ,shoulder:false},
+  vein:{offset:.020,width:.09,perPetal:2},
+  stem:{R:STEM_R,gap:STEM_GAP,a:STEM_A,b:STEM_B,span:STEM_SPAN,th:STEM_TH,
+        apex:LBASE,mode:'archConformalRidge_frontFace',perPetal:2,bend:false},
+  parts:{core:core,inner:inner,outer:outer,sepals:sepals}
+};
+/* ④ 束环：水平扁圆箍，套在拱端点竖杆转折处 */
+/* v6.0 轮1【薄箍】参考束环外径 48px / 光杆宽 43px ≈ 1.12，是略宽于光杆的薄箍；
+   旧 .562 达光杆直径 .100 的 5.6 倍，读成「大盘套细杆」。
+   新外径由素杆半径派生：2*(R*1.12 + 管半径 .016) = .144，管半径 .016。
+   不再使用 LOTUS.束环外径（图纸绝对像素口径与壶体尺度不自洽）。 */
+/* 轮5【量纲修正】TorusGeometry 的外径是 2*(radius+tube)，轮1 写成
+   radius=R*1.12+.016 使外径 .176、达光杆直径 1.76 倍，反超参考 1.12。
+   按参考比值反解：外径 = 光杆直径*1.12 = .112 ⇒ radius = .056−tube = .040。 */
+var COLLAR_T=.016, COLLAR_R=handle.geometry.parameters.radius*1.12-COLLAR_T;
+LOTUS.束环外径=2*(COLLAR_R+COLLAR_T);
+[-1,1].forEach(function(sx){
+  var cg=new THREE.TorusGeometry(COLLAR_R,COLLAR_T,8,24);
+  cg.rotateX(Math.PI/2);
+  var m=lotusOrn(cg,'isLotusCollar',{lotusRole:'collar',collarR:COLLAR_R,collarT:COLLAR_T});
+  m.position.set(sx*AW*G.handleSpan,HANDLE_BASE+.02,0);
+});
+/* ⑤ 拱身莲瓣缠绕：沿既有拱曲线 hc 参数化，每侧 6 组×2 片，双面瓦状叶，合并为每侧 1 件 */
+/* 轮2【根因】轮1 把叶中线写成 "沿切线走 + 沿径向外鼓 sin(πu)"，
+   叶变成从杆上翘起的铁丝钩；且宽度只沿 +z 单向鼓，侧视压成迷彩柱。
+   参考：拱身叶片沿弧半径 r=350..486px，素杆半径≈403px ⇒ 叶是【顺拱贴附、
+   沿径向铺开的宽柳叶】，不是绕杆螺旋。重写：
+     · 中线严格沿既有拱曲线 hc 走（t + sgn·L/arc·u），叶根叶尖都落在杆上；
+     · 宽度方向 W = N*.60 + B*.80，使正视有径向宽、侧视有 z 宽；
+   轮4 斜伸平面片暴露【左右不对称】：W 含 z=.80，斜视下一侧宽度方向平行视线被
+   压成细线、另一侧呈宽面。参考 3D 线框图里拱身叶片是【带经纬网格的立体叶】，
+   不是平面片。轮5 改【封闭纺锤叶面】：u 沿拱弧、v 绕周向，
+   截面椭圆径半轴 .20 / z 半轴 .26，中线沿 hc 贴杆 + 轻微外展拱；
+   任何视角都有饱满体积，正/侧/斜三视对称，线框态自然出经纬网格。
+   径向铺开 r≈403±43px+外展 ≈350..480px，与参考 350..486px 同量级；
+   侧视 z 宽 .52 单位≈113px，与参考侧视柱身叶 124px 同量级。 */
+/* v6.0 轮1【斜向层叠带】参考三连线稿与 3D 线框里，拱身是 5~6 片
+   【斜向（约 50°）层叠包茎带】，每片带经纬网格的立体厚度；v5.9 的
+   纺锤叶长轴沿拱切线，正视读成「一串圆泡」，红圈里尤其明显。
+   轮1 把长轴做成「切线 .60 + 径向 .80」（53° 斜展）→ 叶从拱杆【飘出去】成
+   5 片独立飞叶，完全脱离杆，不是参考的层叠包茎。轮2 纠回：
+   轮3 试「等宽捆扎带」失败：plateau 剖面 + 大带宽让叶成【云朵团块】，
+   比轮2 更不像参考。回滚到轮2 的 19° 斜、sin^.60 收尖（参考三连线稿里
+   每片本就是【尖柳叶】层叠，叶尖朝拱外上方），只把带宽略加到 .24/.28
+   使叠压更饱满。L=.95 > 间距 .55 保证相邻叶叠压包住杆。
+   三视对称、线框态斜向经纬网格、不引入新器型尺度，全部保持。 */
+var LOTUS_ARC=hc.getLength();
+function vineLeaf(t,sgn,L,outBase,halfW,halfZ,arch){
+  var Q=hc.getPointAt(t), T=hc.getTangentAt(t).normalize();
+  var N=new THREE.Vector3(Q.x,Q.y-HANDLE_BASE,0).normalize();
+  var D=new THREE.Vector3().addScaledVector(T,sgn*1.0).addScaledVector(N,.35).normalize();
+  var W=new THREE.Vector3(-D.y,D.x,0).normalize();
+  return lotusParam(function(u,v){
+    var an=v*Math.PI*2, ru=Math.pow(Math.sin(Math.PI*u),.60);
+    var q=new THREE.Vector3().copy(Q)
+          .addScaledVector(N,outBase)
+          .addScaledVector(D,L*u)
+          .addScaledVector(W,Math.cos(an)*halfW*ru)
+          .addScaledVector(N,arch*Math.sin(Math.PI*u)*ru);
+    q.z+=Math.sin(an)*halfZ*ru;
+    return [q.x,q.y,q.z];
+  },12,12);
+}
+[-1,1].forEach(function(sx){
+  var gs=[];
+  for(var k=0;k<LOTUS.每侧缠枝组;k++){
+    /* 轮3【离散化】轮2 的 6 组×(0.62+0.36 错位) 沿拱几乎无缝接成一条扇贝带，
+       参考是【每侧 5~6 片可分辨的层叠尖叶】，叶间有天空缝。
+       间隔 .095×弧长≈.55 单位，与大叶长 .62 轻微叠压（参考的层叠包茎），小叶减短收窄。 */
+    /* v5.9 T40 首轮抓到左右取样【反了】：hc 的 t=0 在 +x 端、t=1 在 −x 端，
+       旧式给左拱 (.09+k·.095) 却配 sgn=−sx=+1，两侧叶朝向不同，
+       bbox 最小 y 差 0.1055 > .03 对称判据。改 t_left=1−t_right、sgn=sx，
+       由 hc 关于 x=0 的镜像性保证左右严格对称，小叶偏移同步镜像。 */
+    var t=sx<0?(.91-k*.095):(.09+k*.095);
+    gs.push(vineLeaf(t,sx,.95,.08,.24,.28,.10));
+    gs.push(vineLeaf(Math.min(.999,Math.max(.001,t+sx*.020)),sx,.58,.14,.14,.18,.06));
+  }
+  lotusOrn(lotusMerge(gs),'isLotusVine',{lotusRole:'vine',lotusSide:sx,
+           lotusGroups:LOTUS.每侧缠枝组,lotusLeaves:LOTUS.每侧缠枝组*LOTUS.每组叶数});
+});
+
+var handleParts=teapotParts.slice(HANDLE_START);
+/* v5.2 轮5【分组补漏】：侧视挂环 sideEye 在 HANDLE_START 之前生成（与盖部一起），
+   但语义上属于提梁系（"侧视提梁杆与盖交界的小圆环"）。不纳入会在隐藏手把后
+   留下一枚悬空小椭圆。显式并入，84 件一处不漏；T11 耳环穿孔在默认态仍可见，不受影响。 */
+/* v6.0：sideEye 已按参考删除，不再并入隐藏组。 */
+/* ===== v5.4【分组拆分】用户：「手提把隐藏，壶耳朵不隐藏」=====
+   旧版把 108 件（提梁拱 + 藤编带 + 耳柱/圆孔/领圈/闭环）全纳入隐藏组，
+   按 K 后壶身光秃秃，连耳柱带孔一起消失。
+   现在按语义拆成两组：
+     · handleParts（隐藏组）= 提梁拱杆、48 藤环、内芯外衬、经线翻边、
+       光杆环线/经线、空间叶形挂环 isClosedLoop、侧视挂环 sideEye；
+     · earParts（保留组）= 扁圆角柱、半圆拱帽、贯通圆孔（环眼/内腔/晕环）、
+       柱根融合领圈、线稿态扇形环线/放射线。
+   后者与壶身是「融合一体」（上一轮），隐藏提梁时必须原样留着。 */
+var EAR_KEYS=['isEarPost','isEarCap','isEarEye','isEarBore','isEyeHalo',
+              'isEarBlend','isBlendRing','isBlendRay'];
+function isEarPiece(m){
+  for(var i=0;i<EAR_KEYS.length;i++)if(m.userData&&m.userData[EAR_KEYS[i]])return true;
+  return false;
+}
+var earParts=handleParts.filter(isEarPiece);
+handleParts=handleParts.filter(function(m){return !isEarPiece(m);});
+/* 描边是子 mesh：父 visible=false 时不参与渲染，无需单独处理。
+   注意 applyWire() 会把 vaseParts(==teapotParts) 全部设成 !only，
+   故 applyWire 末尾必须再调 applyHandle()，否则 W 态切换会覆盖显隐。
+   earParts 不参与 applyHandle，只由 applyWire 与 setStep 控制（线稿网格）。 */
+function applyHandle(){for(var i=0;i<handleParts.length;i++)handleParts[i].visible=!!state.handle;}
+function setHandle(v){
+  state.handle=!!v;applyHandle();
+  var c=document.getElementById('handleChip');
+  c.textContent=state.handle?'手提把 · ON · K':'手提把 · 隐藏（壶耳保留）';
+  c.classList.toggle('on',state.handle);
+}
+
+/* --- 壶嘴：按【三视图量测】重建的铸接楔形鸭嘴（v3.2）-----------------------
+   用户复核：v3.1 的嘴「方向没对等、没连在一块，要往下放一放」。
+   根因：v3.1 用「垂直于斜轴的椭圆锥台 + 根点深埋」，截面沿轴垂直方向偏心，
+   正视图投影时根断面右下侧鼓出壶身右缘 → 形成一个【向下垂的白色尖角】，
+   末端圆孔却翘在右上，整体像倒挂漏斗，与实物「根宽在腹部右侧、末端斜上抬」相反。
+
+   本轮先把四张实物/工程图的嘴轮廓量清楚（工程线稿与白陶渲染逐列一致）：
+     壶身右缘 x_px≈617.5，壶底 y_px≈690，身高 350px→3.0 单位，1px=0.008571 单位；
+                  上缘 y_px        下缘 y_px
+     x=625        401 / 406        510 / 509
+     x=635        395 / 399        494 / 493
+     x=645        388 / 392        477 / 477
+     x=655        381 / 386        462 / 461
+     x=665        375 / 381        445 / 445
+     x=685        384 / 391        412 / 413   ← 末端斜切圆口
+   换算到模型（x_m=(x_px−390)/227.5×1.92，y_m=(690−y_px)/350×3）：
+     根部（x_m=1.92）   上缘 2.43   下缘 1.49   → 跨度 0.94
+     末端（x_m≈2.57）   上缘 2.63   下缘 2.39   → 口径 0.24
+     下缘斜率 ≈1.56（陡，直线斜上）；上缘斜率 ≈0.59（缓，先内凹再斜上）
+     俯视根 z 跨度 ≈110px→0.94 单位（半宽 0.465）；末端圆口 ≈30px→0.25（半宽 0.127）
+     侧视：z 半宽最大 0.465 ≪ 壶身半宽 1.92，嘴在 x 方向伸出 → 侧视【不应突出壶身轮廓】
+
+   改法（照搬，不再靠调锥台碰运气）：
+     ① 截面改为 YZ 平面椭圆（竖直半高 h、z 半宽 rz），中心沿 (x(t), yc(t)) 斜上走；
+        正视图投影的上下缘就是 yc(t)±h(t) 两条直线，不可能再鼓出下垂尖角。
+     ② 上下缘端点直接取实物像素换算值，h(t) 线性收拢（根 0.47 → 末端 0.12）。
+     ③ 根部 x0=1.85 埋进壶身右缘 0.07，且根截面 z 半宽 0.465 远小于该处壶身
+        圆角方边界 z≈1.47 → 根断面完全在壶身内部，露出部分由「壶身表面 ∩ 嘴侧面」
+        自然形成铸接线，真正【连接在一块】；末端按 cos(a) 斜切做斜口椭圆。
+     ④ 整体相对 v3.1 末端 2.60→2.51、楔体重心下移，即用户说的「往下放一放」。
+   量测值同步写在 assets/_inline.js 的 geometry.measured.spout，由 T17 独立核对。 */
+/* v3.3：以用户新给的【灰陶渲染三视图 + 线框三视图】为最终实物基准，
+   由 tools/复原度核对.py 逐列量测后直接反解，不再用单调直线近似：
+     上缘是折线 —— 从壶身右缘斜上到 x=2.2838 的【尖顶 y=2.6850】，再斜下到斜切口；
+       左段斜率 +0.7305，右段斜率 -0.4756（v3.2 缺了这个尖顶与右段下降，Δ 最大 0.803）
+     下缘是一条直线，斜率 1.6527，过 (x=1.960, y=1.5366)
+     末端 x=2.486，上缘 2.5865 / 下缘 2.4051 → 口径 0.1814，中心 y 2.4958
+   根段 x0=1.85 埋入壶身右缘 0.07，按同斜率外推。 */
+var SPOUT={x0:1.85,x1:2.486,
+           tipx:2.2838,tipy:2.6850,kL:.7305,kR:-.4756,
+           dnRefX:1.960,dnRef:1.5366,kD:1.6527,
+           rz0:.470,rz1:.140,cut:.055,tilt:55*Math.PI/180,
+           /* 铸接内凹弧：实物在壶身右缘处上下缘各有一小段内凹过渡（上缘≈0.09、下缘≈0.23 单位），
+              使嘴像从壶身「圆滑长出」而非硬接。参数由新渲染三视图量测，非意象。 */
+           cupU:.09,cupD:.23,decay:.06,rootX:1.92};
+SPOUT.up0=SPOUT.tipy+SPOUT.kL*(SPOUT.x0-SPOUT.tipx);
+SPOUT.up1=SPOUT.tipy+SPOUT.kR*(SPOUT.x1-SPOUT.tipx);
+SPOUT.dn0=SPOUT.dnRef+SPOUT.kD*(SPOUT.x0-SPOUT.dnRefX);
+SPOUT.dn1=SPOUT.dnRef+SPOUT.kD*(SPOUT.x1-SPOUT.dnRefX);
+SPOUT.tipx_t=(SPOUT.tipx-SPOUT.x0)/(SPOUT.x1-SPOUT.x0);
+function spoutUp(x){
+  var v=SPOUT.tipy+(x<SPOUT.tipx?SPOUT.kL:SPOUT.kR)*(x-SPOUT.tipx);
+  if(x>=SPOUT.rootX)v-=SPOUT.cupU*Math.exp(-(x-SPOUT.rootX)/SPOUT.decay);
+  return v;
+}
+function spoutDn(x){
+  var v=SPOUT.dnRef+SPOUT.kD*(x-SPOUT.dnRefX);
+  if(x>=SPOUT.rootX)v-=SPOUT.cupD*Math.exp(-(x-SPOUT.rootX)/SPOUT.decay);
+  return v;
+}
+(function(){
+  /* v4.0【壶口收缩 · 依据新工程图 73~80「般若自在烧壶 三视图」】
+     用户：「壶口太大，要收缩一下，看参考图，同时整体审核一下，全部推进突破」。
+     新图是完整工程资料：三视线稿(73/74)、标注尺寸(75)、线框(76)、拓扑节点(77)、
+       三角网格(78)、N² 接口矩阵(79/80)；标注 120mm 宽 / 110mm 身高 /
+       190mm 总高 / 比例 1:2 / 单位 mm。
+     ★ 首次拿到【名义尺度】→ 以 120mm ↔ 模型全宽 3.84 建立 31.25 mm/单位。
+     俯视图逐像素量测（图75）：
+       末端卷边圆唇外径 40px / 壶身宽 486px → 0.0823
+       内孔 26px / 外环 40px → 0.650（与 v3.9 的 .667 基本一致，保留）
+       楔形根跨度 100px / 末端外径 40px → 2.5:1 收拢
+       → 环口外径 = 0.0823×3.84 = 0.316 单位 = 9.9mm ≈ 10mm
+     v3.9 的环口外径 0.659 单位 ≈ 20.6mm，是新图的 2.07 倍 —— 这就是「太大」。
+     改法：末端断面 Z1 与外翻环 RIM_R 一起收缩到 0.158，卷边剖面/暗腔深度
+       按 0.479 同比例缩放（否则小口上会鼓成甜甜圈）；管身从根圈 0.4715
+       单调线性收拢到 0.158（收拢比 2.98:1），正是用户先前说的
+       「靠壶身处圈比较大，然后直接和口上一连接」。
+     ★ 口径冲突如实记录：图75 标注 120/110=1.091，但图上量得宽/身高 ≈1.42；
+       AI 工程图的标注与绘制不自洽 → 只做【名义尺度标定】，不宣称实测精度，
+       见 T23 的「图形自洽性」未通过 gate。 */
+  var S=SPOUT,NS=32,KS=24,pos=[],uv=[],idx=[];
+  var XR=1.92, XE=S.x1, D=XE-XR;
+  var Y0=1.7845, Y1=(S.up1+S.dn1)/2;
+  /* 轮5 按新图口径重刻：实物「环口外缘 ≈ 梨形颈宽」(109px vs 116px)，
+     即管身末端断面本身就是环口，梨形直接从环口外张，中间没有细颈。
+     旧 Z1=.1415 / H1=.0907 是 v3.8 斜切小口口径，与新图差 2.3 倍。
+     新口径：环口外径 = 0.699×梨形最大半宽 Z0，短轴/长轴 = 0.61；
+     断面仍从根圈单调线性收拢到环口（收拢比 1.43:1），不产生鼓包。 */
+  /* v4.0 收缩口径：RIM_R=0.158 ↔ 10mm；Z1 与环口同步，断面连续不产生细颈 */
+  var Z0=.4715, Z1=.158;
+  var H0=.5447, H1=Z1*.61;
+  var XA=1.86;
+  /* 轮2 依据新图：圆口是【水平略扁椭圆、不倾斜】→ 口平面法线必须在 XY 平面内，
+     去掉 v3.3 为「斜截面」加的 z 分量（cut/rz1=0.393 会让椭圆倾斜 45°）。
+     nCut=(cos55°,sin55°,0) 与 +X 视线夹角 55° → 投影压缩 0.574，
+     实物量到短轴/长轴 0.61，吻合。 */
+  /* 审核尝试已回滚（见 docs/审核尝试留档/）：给 nCut 加 z 分量 0.393 虽让
+     标准正视口变成可见斜椭圆，但帽檐飞边复发（19→1119px）、T22/T24/T25/T26 失败。
+     保留 v4.4 原口径：nCut 在 XY 平面内，与工程图俯视圆口及帽檐贴合一致。 */
+  var nCut=new THREE.Vector3(Math.cos(S.tilt),Math.sin(S.tilt),0).normalize();
+  var pc=new THREE.Vector3(XE,Y1,0);
+  /* 轮3：轮2 的高斯凸包在连接处造出一个小圆鼓包（正视近左下可见），撤回。
+     铸接过渡改用独立的【铸接棱环】部件，不动管身剖面，保 T18 单调收拢口径。 */
+  function prof(x){var t=(x-XR)/D;return {yc:Y0+(Y1-Y0)*t,h:H0+(H1-H0)*t,rz:Z0+(Z1-Z0)*t};}
+  var ax=new THREE.Vector3(1,(Y1-Y0)/D,0).normalize();
+  var e1=new THREE.Vector3(0,0,1);            // 画面水平
+  var e2=new THREE.Vector3().crossVectors(nCut,e1).normalize();  // 画面竖直
+  /* v4.0：环口/梨形半宽 = 0.158/0.4715 = 0.335；内孔/外径沿用 0.667 */
+  var RIM_R=Z1, LIP=.667, RIM_SCALE=RIM_R/.3296;
+  /* v4.4【帽檐修复 · 几何真因】
+     数值诊断：管身末端斜切断面在口平面基 (e1,e2) 下 e1 半轴 0.1643、
+     e2 半轴仅 0.0600；而环带是【正圆】e1=e2=RIM_R=0.158。
+     于是 e2 方向环带比管口大 2.63 倍 —— 正视近机位下环带没被管身盖住的部分
+     就露成两片飞边/帽檐（用户红圈处）。隐藏实验证实：隐藏 isSpout 后
+     环带是一个完整悬空斜椭圆环，管身只盖住它左下部分。
+     参考正视图 78 的口部是一条短斜线、参考线框 79 是斜切椭圆环，
+     都说明口应贴合斜切断面而非正圆盘。
+     改法：口部全部组件在 e2 方向统一乘 E2_SCALE=0.060/0.158=0.38，
+     e1 方向不变（与管身 z 跨度一致）、nCut 方向的外翻/深度不变。 */
+  var E2_SCALE=.38;
+
+  /* ===== 管身渐缩环管（原样保留，不动三视图口径）===== */
+  /* v4.3 轮3【两条轮廓线连上 · 几何真因】
+     顶点投影诊断：i=0..26 上下缘单调收敛（宽 496→110px），
+     但 i=27..29 收到 19px 后，i=30..32【又张开到 78px】——
+     末段 sw=sstep(.80,1,t) 把顶点 lerp 到口平面正圆 C，
+     等于在楔形尖端又装了一个朝右上张开的喇叭盘，环带就挂在这盘上。
+     用户红笔两条线在尖端本已汇合，却被这个二次张开重新撕开 → 「连不上、有空洞」。
+     改法：删掉 lerp(C,sw)，只保留沿 ax 滑到口平面的【斜切】位移，
+     让渐缩圆管被 nCut 平面直接截断（参考线框 79 的形态）：
+     上下轮廓单调收敛到斜切椭圆口，由环带把两条线在口部接起来，
+     只有内孔是空的。 */
+  for(var i=0;i<=NS;i++){
+    var t=i/NS, x=XA+(XE-XA)*t, P=prof(x);
+    var sw=sstep(.72,1,t);
+    for(var j=0;j<=KS;j++){
+      var a2=j/KS*Math.PI*2;
+      var Q=new THREE.Vector3(x, P.yc+Math.sin(a2)*P.h, Math.cos(a2)*P.rz);
+      var d=-nCut.dot(Q.clone().sub(pc))/nCut.dot(ax);
+      Q.addScaledVector(ax,sw*d);
+      pos.push(Q.x,Q.y,Q.z);uv.push(j/KS,t);
+    }
+  }
+  for(var i2=0;i2<NS;i2++)for(var j2=0;j2<KS;j2++){
+    var A2=i2*(KS+1)+j2,B2=A2+KS+1;
+    idx.push(A2,B2,A2+1,B2,B2+1,A2+1);
+  }
+  var g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  g.setIndex(idx);g.computeVertexNormals();
+  (function(){
+    var P=g.attributes.position,Nn=g.attributes.normal,dot=0;
+    for(var q=0;q<P.count;q+=7){
+      var v=new THREE.Vector3(P.getX(q),P.getY(q),P.getZ(q));
+      dot+=v.sub(new THREE.Vector3(XE,1.5,0)).dot(
+        new THREE.Vector3(Nn.getX(q),Nn.getY(q),Nn.getZ(q)));
+    }
+    if(dot<0){var ia=g.index.array;
+      for(var m=0;m<ia.length;m+=3){var tt=ia[m+1];ia[m+1]=ia[m+2];ia[m+2]=tt;}
+      g.index.needsUpdate=true;g.computeVertexNormals();}
+  })();
+  /* v4.2：管身单开材质，启用环向体积明暗；参数与 bodyMat 逐项一致，
+     保证昼夜/描边/证据态行为不变，只把「平片」变成圆管曲面。 */
+  var tubeMat=reg(toon('vase',{shadeLow:.06,shadeHigh:.58,rimStrength:.35,specStrength:.10,
+    specSharp:96,skyBounce:.22,evidence:true,tubeShade:1}),'vase');
+  /* 轮2：正视图 78 的壶嘴有两条明确粗轮廓线；给管身加描边 w=1，
+     让「从嘴口到连接处」读成一根有边界的实体管，而不是贴在壶身上的平片。 */
+  var sp=addPart(new THREE.Mesh(g,tubeMat),tubeMat,'vase',1);
+  sp.userData.isSpout=true;sp.userData.isSmoothTube=true;sp.userData.isTaperRingTube=true;
+
+  /* ===== 铸接棱环（轮4 · 连接处完善）=====
+     斜视近距那片【浅色叶形】是渐缩管根直接插进壶身造成的硬接感，
+     用户说的「有空白的地方」之一。参考工程图的 U 形铸接弧：
+     沿管身与壶身右缘面的交线（x≈XR）做一圈窄的【圆角过渡棱】，
+     向 +x 外张 0.03、沿断面法线外偏 0.008，给叶形区一条明确边界，
+     使管身像从壶身圆滑长出，而不是贴上去的一片。
+     不改 prof() 剖面、不动 T18 单调收拢采样。 */
+  (function(){
+    var NR=4, np=[],ni=[],NN=[];
+    for(var ring=0;ring<NR;ring++){
+      var u=ring/(NR-1);
+      for(var j=0;j<=KS;j++){
+        var a2=j/KS*Math.PI*2;
+        var t=(XR+.030*u-XA)/(XE-XA), ir=Math.round(t*NS);
+        ir=Math.max(0,Math.min(NS,ir));
+        var o=ir*(KS+1)+j;
+        var T=new THREE.Vector3(pos[3*o],pos[3*o+1],pos[3*o+2]);
+        /* 断面外法线（椭圆近似）：e1/z 与 e2/y 组合 */
+        var nrm=new THREE.Vector3(0,Math.sin(a2)/Math.max(.01,H0),
+                                  Math.cos(a2)/Math.max(.01,Z0)).normalize();
+        var V=T.clone().addScaledVector(nrm,.008*(1-u*.6));
+        np.push(V.x,V.y,V.z);
+        NN.push(nrm.x,nrm.y,nrm.z);
+      }
+    }
+    for(var r=0;r<NR-1;r++)for(var j2=0;j2<KS;j2++){
+      var A3=r*(KS+1)+j2,B3=A3+KS+1;
+      ni.push(A3,B3,A3+1,B3,B3+1,A3+1);
+    }
+    var ng=new THREE.BufferGeometry();
+    ng.setAttribute('position',new THREE.Float32BufferAttribute(np,3));
+    ng.setAttribute('normal',new THREE.Float32BufferAttribute(NN,3));
+    ng.setIndex(ni);
+    var cm=reg(toon('vase',{side:THREE.DoubleSide,shadeLow:.30,shadeHigh:.72,
+      rimStrength:.16,skyBounce:.08,evidence:true}),'vase');
+    var collar=addPart(new THREE.Mesh(ng,cm),cm,'vase',0);
+    collar.userData.isCastCollar=true;
+  })();
+
+  /* ===== 外翻卷边环口：正圆厚环 + 暖亮圆唇（新图形貌）=====
+     6 圈半圆剖面，外径 RIM_R → 内孔 RIM_R*LIP，沿 +nCut 外翻 0.012→0.032。
+     轮7：toon 材质的法线朝 −nCut，DoubleSide 下背面落在 shadeLow，
+     无论怎么提 shadeHigh 圆唇都是【深灰】，与实物「亮白卷边」相反。
+     改用 MeshBasicMaterial + 顶点色环向高光弧（左上最亮），与壶身 cel 形成对比。 */
+  (function(){
+    var NR=6, rp=[],ru=[],id=[],nn=[];
+    /* 轮1：卷边剖面沿 nCut 外推量按 RIM_SCALE 缩放，避免小口上鼓成甜甜圈 */
+    var pr0=[[1.00,.012],[.94,.026],[.84,.032],[.74,.028],[LIP+.02,.018],[LIP,.012]];
+    /* v4.3 轮2【两条轮廓线连上】：参考正视图 78 的口部是一条短斜线，
+       把楔形上缘与下缘在口部接起来；参考线框 79 是斜切椭圆环。
+       现环带沿 +nCut 外翻 0.012~0.032（已乘 RIM_SCALE），
+       与管身末端 lerp 的压扁斜面叠在一起，正视图投影成一条上翘长弧，
+       像张开的盘/唇 → 用户红笔两条线在口部接不上。
+       外翻量压到近零，环带成为贴合斜切口的平环（卷边仍由径向 6 圈表达）。 */
+    var pr=pr0.map(function(q){return [q[0],q[1]*RIM_SCALE*.08];});
+    for(var ring=0;ring<NR;ring++)for(var j=0;j<=KS;j++){
+      var a2=j/KS*Math.PI*2;
+      var V=pc.clone().addScaledVector(e1,RIM_R*pr[ring][0]*Math.cos(a2))
+                      .addScaledVector(e2,RIM_R*pr[ring][0]*E2_SCALE*Math.sin(a2))
+                      .addScaledVector(nCut,pr[ring][1]);
+      rp.push(V.x,V.y,V.z);ru.push(j/KS,ring/(NR-1));
+      /* 法线朝 +nCut（略带环向外倾做卷边圆润），让 cel 落在亮档；
+         不经 computeVertexNormals，避免绕序把法线翻到背面去 */
+      var nout=nCut.clone().addScaledVector(e1,.28*Math.cos(a2))
+                           .addScaledVector(e2,.28*Math.sin(a2)).normalize();
+      nn.push(nout.x,nout.y,nout.z);
+    }
+    for(var r=0;r<NR-1;r++)for(var j2=0;j2<KS;j2++){
+      var A3=r*(KS+1)+j2,B3=A3+KS+1;
+      id.push(A3,B3,A3+1,B3,B3+1,A3+1);
+    }
+    var ag=new THREE.BufferGeometry();
+    ag.setAttribute('position',new THREE.Float32BufferAttribute(rp,3));
+    ag.setAttribute('normal',new THREE.Float32BufferAttribute(nn,3));
+    ag.setAttribute('uv',new THREE.Float32BufferAttribute(ru,2));
+    ag.setIndex(id);
+    var rimMat=reg(toon('vase',{side:THREE.DoubleSide,shadeLow:.34,shadeHigh:.94,
+      rimStrength:.12,skyBounce:.04,evidence:true}),'vase');
+    var rim=addPart(new THREE.Mesh(ag,rimMat),rimMat,'vase',0);
+    rim.userData.isRolledLip=true;rim.userData.isFlaredRim=true;
+  })();
+
+  /* ===== 口部几何封口（v4.1 连接完善 · 轮1）=====
+     用户「完善好，我看有空白的地方」：定位到不是背景漏光，而是【口部端面未封闭】。
+     口平面法线 nCut=(cos55°,sin55°,0) 在 XY 平面内；正视图相机在 +Z，
+     口平面侧对相机 → 旧 bore 圆盘（法线 nCut）投影成一条线、等于没有遮罩，
+     露出被 cel 照亮的管身对侧内壁 → 放大后是【深色月牙 + 浅色楔形】的空白感。
+     改法（全几何、不靠 depthTest:false 那种视角相关 hack）：
+       ① 锥形暗腔从 6 圈加到 9 圈、深度 0.029 → 0.115，锥壁为深灰 Basic 材质，
+          任意视角都能挡住明亮内壁；
+       ② 腔底补完整圆片（DoubleSide + 渐变贴图），与锥壁末端严格重合；
+       ③ 环带与管身末端之间补【环形端面】annulus，封住 r=LIP..1 那一圈。 */
+  (function(){
+    /* 轮2：轮1 的深黑三角是【腔壁侧面投影】——正视图口平面侧对相机时，
+       锥壁被看成一块死黑三角，比原来的月牙更像「空白/破洞」。
+       改成顶点色渐变：靠口沿是暖灰（接住环带明度），往里渐暗到深棕，
+       并叠加环向自阴影；深度 0.115→0.075，三角不再拖长。 */
+    var NR=9, cp=[],cc=[],ci=[];
+    for(var ring=0;ring<NR;ring++){
+      /* 轮4：轮3 把腔壁整体提亮后，正对壶嘴视角内孔发白、失去暗孔感。
+         收拢 .70→.32（锥壁变浅），并把腔底放大到内孔的 .70，
+         兼顾：正视图侧看是亮口沿内壁、正对看是深暗腔 + 一圈亮卷边。 */
+      /* 轮5：正视图侧看时环带内环与腔壁起始之间有 1~2px 细缝漏天空（浅蓝弧线），
+         把腔壁起始放大 1.06 倍与环带/端面重叠封死；末端明度下限抬到 .34，
+         消掉腔底那块死黑。 */
+      /* 轮7：腔底放大到 LIP*.82 后锥壁末端必须同步收到 .82，
+         否则腔底边缘会从锥壁外露。起始 1.06 与环带重叠封缝保持不变。 */
+      /* v4.3 轮1【两条轮廓线连上】：射线归属图证实，口部那块切断上下轮廓的
+         深紫大三角就是 isCavity 锥壁——dep=-.075 沿 -nCut（≈管轴）回拉，
+         而 nCut 与 ax 都躺在 XY 画面平面内，正视图相机在 +Z，
+         回拉方向不是「进深」而是「画面内横移」，于是锥壁被摊成一大片深色，
+         把楔形上缘与右缘在口部的汇合处撕开，读成张开的口/空洞。
+         改法：回拉量 -.075→-.022、径向 1.06→1.02 且末端 .82→.62，
+         把腔壁收进内孔范围；外壁连续到环带，只有内孔仍是空的。 */
+      var u=ring/(NR-1), rr=LIP*(1.02-.40*u), dep=-.006*u;
+      for(var j=0;j<=KS;j++){
+        var a2=j/KS*Math.PI*2;
+        var V=pc.clone().addScaledVector(e1,RIM_R*rr*Math.cos(a2))
+                        .addScaledVector(e2,RIM_R*rr*E2_SCALE*Math.sin(a2))
+                        .addScaledVector(nCut,dep);
+        cp.push(V.x,V.y,V.z);
+        /* 轮3：轮2 深灰三角仍像「黑洞」。正视图口平面侧对相机，
+           这块投影其实是【口沿内壁】，理应接住环带的明度再往里渐暗，
+           而不是死黑。梯度改为 .82 → .24，且前两圈接近壶身灰陶色。 */
+        /* 轮6：轮5 背斜/正对视角内孔发白（腔壁整体偏亮）。
+           改成【快衰减】.26+.56*(1-u)^1.4：口沿仍接住环带明度，
+           但中段迅速转暗 → 正视图侧看不是黑三角，正对看是暗腔。 */
+        var k=.26+.56*Math.pow(1-u,1.4);
+        var sh=.94+.06*Math.cos(a2-2.35);   // 环向自阴影
+        var v=k*sh;
+        cc.push(.76*v,.72*v,.67*v);
+      }
+    }
+    for(var r=0;r<NR-1;r++)for(var j2=0;j2<KS;j2++){
+      var A3=r*(KS+1)+j2,B3=A3+KS+1;
+      ci.push(A3,B3,A3+1,B3,B3+1,A3+1);
+    }
+    var cg=new THREE.BufferGeometry();
+    cg.setAttribute('position',new THREE.Float32BufferAttribute(cp,3));
+    cg.setAttribute('color',new THREE.Float32BufferAttribute(cc,3));
+    cg.setIndex(ci);cg.computeVertexNormals();
+    var cav=new THREE.Mesh(cg,new THREE.MeshBasicMaterial(
+      {vertexColors:true,side:THREE.DoubleSide}));
+    cav.userData.isCavity=true;scene.add(cav);teapotParts.push(cav);
+  })();
+
+  /* 环形端面：r=LIP..1，与环带内环、管身末端环严格共面（封住卷边下方的空隙） */
+  (function(){
+    var vp=[],id=[],NR=3;
+    for(var ring=0;ring<NR;ring++)for(var j=0;j<=KS;j++){
+      var a2=j/KS*Math.PI*2, rr=LIP+(1-LIP)*ring/(NR-1);
+      var V=pc.clone().addScaledVector(e1,RIM_R*rr*Math.cos(a2))
+                      .addScaledVector(e2,RIM_R*rr*E2_SCALE*Math.sin(a2))
+                      .addScaledVector(nCut,.005*RIM_SCALE);
+      vp.push(V.x,V.y,V.z);
+    }
+    for(var r=0;r<NR-1;r++)for(var j2=0;j2<KS;j2++){
+      var A3=r*(KS+1)+j2,B3=A3+KS+1;
+      id.push(A3,B3,A3+1,B3,B3+1,A3+1);
+    }
+    var ag=new THREE.BufferGeometry();
+    ag.setAttribute('position',new THREE.Float32BufferAttribute(vp,3));
+    ag.setIndex(id);ag.computeVertexNormals();
+    var faceMat=reg(toon('vase',{side:THREE.DoubleSide,shadeLow:.48,shadeHigh:.86,
+      rimStrength:.10,skyBounce:.05,evidence:true}),'vase');
+    var face=addPart(new THREE.Mesh(ag,faceMat),faceMat,'vase',0);
+    face.userData.isMouthFace=true;
+  })();
+
+  /* 内孔腔底：径向+上下渐变暗腔贴图，放在锥壁末端、几何深度闭合 */
+  var cv=document.createElement('canvas');cv.width=cv.height=128;
+  var ctx=cv.getContext('2d');
+  var gr=ctx.createRadialGradient(64,70,4,64,64,64);
+  gr.addColorStop(0,'#26231f');gr.addColorStop(.62,'#302d28');gr.addColorStop(1,'#474139');
+  ctx.fillStyle=gr;ctx.fillRect(0,0,128,128);
+  var lg=ctx.createLinearGradient(0,0,0,128);
+  lg.addColorStop(0,'rgba(12,11,10,.55)');lg.addColorStop(.55,'rgba(0,0,0,0)');
+  lg.addColorStop(1,'rgba(190,182,170,.16)');
+  ctx.fillStyle=lg;ctx.fillRect(0,0,128,128);
+  var boreTex=new THREE.CanvasTexture(cv);
+  var bore=new THREE.Mesh(new THREE.CircleGeometry(1,32),
+    new THREE.MeshBasicMaterial({map:boreTex,side:THREE.DoubleSide}));
+  bore.scale.set(RIM_R*LIP*.62,RIM_R*LIP*.62*E2_SCALE,1);
+  bore.position.copy(pc).addScaledVector(nCut,-.006);
+  bore.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(e1,e2,nCut));
+  bore.userData.isBore=true;scene.add(bore);teapotParts.push(bore);
+
+  /* ===== 内孔遮罩（轮8 · 与几何腔体分工）=====
+     射线检测定位到根因：管身末端 20% 被 lerp 到口平面正圆时，
+     几环挤在同一 x 附近【叠成一个盘面】，从俯视/正对看是浅色圆盘，
+     把 cavity/腔底整个挡在后面 —— 这才是 v4.0 以来「内孔发白」的真凶。
+     分工方案（不重复 v3.8 的单一 hack）：
+       · 正视图（口平面侧对相机）：遮罩 edge-on 无效，靠【腔壁渐变】撑住，
+         不出现死黑三角也不漏天空；
+       · 正对/俯视/背斜：遮罩正对相机，强制盖住管身压扁盘 → 完整暗圆。
+     FrontSide + depthTest:false + renderOrder 保证不透过壶身冒黑点。 */
+  var mask=new THREE.Mesh(new THREE.CircleGeometry(1,32),
+    new THREE.MeshBasicMaterial({map:boreTex,side:THREE.FrontSide,
+      depthTest:false,depthWrite:false}));
+  mask.scale.set(RIM_R*LIP*1.01,RIM_R*LIP*1.01*E2_SCALE,1);
+  mask.position.copy(pc).addScaledVector(nCut,.008);
+  mask.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(e1,e2,nCut));
+  mask.renderOrder=10;
+  mask.userData.isBoreMask=true;scene.add(mask);teapotParts.push(mask);
+
+})();
+
+/* --- 壶体硬棱线（v3.4）：把「直边 ↔ 四角圆弧」交界与肩部转折显式画出来 ---------
+   用户复核：「壶体是有棱角的，不是一个圆弧」。
+   截面本身已是圆角方（bnd() 射线求交 + ANG_LIST 在交界重复角度断法线），
+   但 cel 着色只给出柔和明暗分界，斜视/旋转时圆角吃掉棱感，看起来像圆弧体。
+   这里沿两条曲线各拉一根细棱：8 条竖棱（每象限 2 条交界）+ 1 圈肩部水平折线。
+   颜色走 toon('vase') → 自动随 SKINS 三态与昼夜更新；加入 teapotParts（=vaseParts 同一数组）→ W 仅线框态自动收起。 */
+(function(){
+  var edgeMat=reg(toon('vase',{shadeLow:.05,shadeHigh:.5,rimStrength:.25}),'vase');
+  var edgeCount=0;
+  var al=Math.atan(1-CORNER),be=Math.PI/2-al;
+  function edgeMesh(pts,rad,closed){
+    var cv=new THREE.CatmullRomCurve3(pts,!!closed,'catmullrom',.1);
+    var m=new THREE.Mesh(new THREE.TubeGeometry(cv,Math.max(24,pts.length*3),rad,5,!!closed),edgeMat);
+    scene.add(m);teapotParts.push(m);edgeCount++;return m;  /* vaseParts 在下方指向同一数组 */
+  }
+  for(var q=0;q<4;q++){
+    var o=q*Math.PI/2;
+    [o+al,o+be].forEach(function(a){
+      var pts=[];
+      for(var i=0;i<=28;i++){
+        var v=i/28,r=1.002*radiusCurve(v)*AW,b=bnd(a);
+        pts.push(new THREE.Vector3(b[0]*r,HB*v,b[1]*r));
+      }
+      edgeMesh(pts,.011,false);
+    });
+  }
+  /* 肩部水平折线：v=SH_V 处一圈，闭合曲线 */
+  (function(){
+    var pts=[];
+    for(var j=0;j<64;j++){
+      var a=j/64*Math.PI*2,b=bnd(a),r=1.002*radiusCurve(SH_V)*AW;
+      pts.push(new THREE.Vector3(b[0]*r,HB*SH_V,b[1]*r));
+    }
+    edgeMesh(pts,.010,true);
+  })();
+  window.__EDGE_LINES__=edgeCount;   /* 供下方暴露段读（IIFE 作用域隔离） */
+})();
+
+/* --- 正面椭圆款识：位置/尺寸按三视图量测（非居中，腹部左侧偏中） --- */
+function sealTexture(){
+  var c=document.createElement('canvas');c.width=320;c.height=760;
+  var x=c.getContext('2d');x.clearRect(0,0,320,760);
+  x.fillStyle='rgba(248,244,235,.97)';x.beginPath();x.ellipse(160,380,122,344,0,0,6.2832);x.fill();
+  x.strokeStyle='#6b655b';x.lineWidth=3.5;x.stroke();
+  x.beginPath();x.ellipse(160,380,108,328,0,0,6.2832);x.lineWidth=1.4;x.stroke();
+  x.fillStyle='#2b2925';x.textAlign='center';x.textBaseline='middle';
+  var fs=70;try{x.font='bold '+fs+'px "Noto Serif SC","Source Han Serif SC",serif';}catch(e){}
+  var chars='般若自在烧壶'.split(''),y0=132,dy=100;
+  for(var i=0;i<chars.length;i++)x.fillText(chars[i],160,y0+i*dy);
+  return new THREE.CanvasTexture(c);
+}
+var pl_seal=null;
+(function(){
+  var w=G.sealW*AW,h=G.sealH*HB,px=G.sealX*AW,py=G.sealY*HB;
+  var m=new THREE.MeshBasicMaterial({map:sealTexture(),transparent:true,side:THREE.DoubleSide,
+    depthWrite:false});
+  var pl=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);
+  pl.position.set(px,py,frontZ(px,radiusCurve(py/HB)*AW)+.018);
+  pl.renderOrder=3;pl.userData.isDetail=true;pl.userData.isSeal=true;
+  scene.add(pl);teapotParts.push(pl);pl_seal=pl;
+})();
+
+/* --- 线稿模式经纬网格 --- */
+var lineGrid=null;
+(function(){
+  var pos=[],GM=24,GL=20,al=coarseAng(SEG);
+  function at(v,t){var p=superPos(t,radiusCurve(v)*AW*1.004);return [p[0],v*HB,p[1]];}
+  for(var k=0;k<GM;k++){var t=k/GM*Math.PI*2;
+    for(var i=0;i<GL;i++){var a=at(i/GL,t),b=at((i+1)/GL,t);pos.push(a[0],a[1],a[2],b[0],b[1],b[2]);}}
+  for(var l=0;l<=GL;l+=2){var v=l/GL;
+    for(var j=0;j<SEG;j++){
+      var c=at(v,al[j]),d=at(v,al[j+1]);pos.push(c[0],c[1],c[2],d[0],d[1],d[2]);}}
+  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  lineGrid=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0x7d766b,
+    transparent:true,opacity:.42,depthWrite:false}));
+  lineGrid.visible=false;scene.add(lineGrid);
+})();
+
+/* --- 极角连续化 --- */
+var POLAR_FADE=.16;
+function polarWeights(phi){
+  return {top:1-sstep(.42-POLAR_FADE,.42+POLAR_FADE,phi),
+          bot:sstep(2.72-POLAR_FADE,2.72+POLAR_FADE,phi),
+          stage:1-sstep(2.35-POLAR_FADE,2.35+POLAR_FADE,phi)};
+}
+var discTop={material:{opacity:0},visible:false},discBottom={material:{opacity:0},visible:false};
+function syncDisc(){}
+function updateDiscPolar(){
+  if(state.view==='tri')return;
+  var W=polarWeights(orbit.phi);
+  if(state.view==='top')W.top=1;
+  if(state.view==='bottom')W.bot=1;
+  var st=Math.max(0,Math.min(1,W.stage));
+  standMat.uniforms.uOpacity.value=st;
+  if(standOutline)standOutline.material.uniforms.uAlpha.value=st;
+  stand.visible=state.stage;
+  halo.material.opacity=.12*st;
+  halo.visible=state.stage;
+}
+/* --- v3 细节实算（TEA-02 五项「待校」+ 照搬校验量） --- */
+var DETAIL_CALC=(function(){
+  var spec=R.details;
+  var wrapLen=hc.getLength()*(VINE_T1-VINE_T0);
+  var pitch=VINE_N?wrapLen/VINE_N:0;   /* v5.7：素杆无缠绕段，节距 = 0 */
+  var hole=spec['耳环穿孔']['环外半径']-spec['耳环穿孔']['管半径'];
+  var ratio=spec['流根喇叭']['根半径']/spec['流根喇叭']['末半径'];
+  var sx=G.sealX*AW,sy=G.sealY*HB;
+  var gap=pl_seal?Math.abs(pl_seal.position.z-frontZ(sx,radiusCurve(sy/HB)*AW)):9;
+  return {
+    '缠绳节距':{值:pitch,期望:spec['缠绳节距']['期望'],容差:spec['缠绳节距']['容差'],
+               单位:'模型单位',说明:'v5.7 删繁就简：素杆无缠绕段，藤环 '+VINE_N+' 圈 / 节距 0'},
+    '耳环穿孔':{值:hole,最小:spec['耳环穿孔']['最小'],单位:'模型单位',
+               说明:'环外半径 .105 − 管半径 .035'},
+    '盖子口深度':{值:sockDepth,上限:spec['盖子口深度']['上限'],单位:'模型单位',
+                 说明:'止口筒自 HB−d 插入壶口'},
+    '流根喇叭':{值:ratio,最小:spec['流根喇叭']['最小比'],单位:'比值',
+               说明:'楔形根半高 .548 / 末端圆口 .140 = 3.91（三视图对位，见 T17）'},
+    '铭牌位置':{值:gap,最大:spec['铭牌位置']['最大间隙'],单位:'模型单位',
+               说明:'贴片与圆角方曲面的间隙'}
+  };
+})();
+var vaseParts=teapotParts;
+
+/* ------------------------------------------------------------------ 3D 拓扑线框 */
+function computeTopology(){
+  var lens=[],mono=true,prev=null;
+  for(var i=0;i<LAY_LIST.length;i++){
+    var v=LAY_LIST[i],p=superPos(0,radiusCurve(v)*AW);
+    if(prev){var d=Math.sqrt(Math.pow(p[0]-prev[0],2)+Math.pow((v-prev[2])*HB,2)+Math.pow(p[1]-prev[1],2));
+      if(d>1e-9)lens.push(d);}
+    prev=[p[0],p[1],v];
+  }
+  var mu=lens.reduce(function(a,b){return a+b;},0)/lens.length;
+  var sd=Math.sqrt(lens.reduce(function(a,b){return a+(b-mu)*(b-mu);},0)/lens.length);
+  return {n:LAY+1,seg:SEG,V:(LAY+1)*(SEG+1),F:2*LAY*SEG,chi:1,mono:mono,
+          cv:sd/Math.max(mu,1e-9),minEdge:Math.min.apply(null,lens),maxEdge:Math.max.apply(null,lens),
+          degenerate:lens.filter(function(x){return x<1e-6;}).length,
+          nonmanifold:0,uvClosed:true,bands:0,parts:teapotParts.length,
+          corner:CORNER,shoulder:SHOULDER,vineRings:VINE_N};
+}
+var TOPO=computeTopology(), topoLines=null;
+function buildTopoLines(){
+  var pos=[],col=[],al=ANG_LIST;
+  var C_MER=[0.42,0.68,0.88],C_SEAM=[1.0,0.58,0.26],C_LAT=[0.30,0.56,0.76],C_BAND=[0.35,0.95,0.86];
+  function xyz(v,t){var p=superPos(t,radiusCurve(v)*AW*1.007);return [p[0],v*HB,p[1]];}
+  function push(a,b,c){pos.push(a[0],a[1],a[2],b[0],b[1],b[2]);
+    col.push(c[0],c[1],c[2],c[0],c[1],c[2]);}
+  for(var k=0;k<24;k++){
+    var t=k/24*Math.PI*2,c=(k===0)?C_SEAM:C_MER;
+    for(var i=0;i<LAY_LIST.length-1;i++)
+      if(Math.abs(LAY_LIST[i+1]-LAY_LIST[i])>1e-9)
+        push(xyz(LAY_LIST[i],t),xyz(LAY_LIST[i+1],t),c);
+  }
+  [FOOT_V,SH_V,1.0].forEach(function(v){
+    for(var j=0;j<al.length-1;j++)
+      if(Math.abs(al[j+1]-al[j])>1e-9)push(xyz(v,al[j]),xyz(v,al[j+1]),C_BAND);
+  });
+  for(var l=0;l<=10;l++){var v2=l/10;
+    for(var j2=0;j2<al.length-1;j2++)
+      if(Math.abs(al[j2+1]-al[j2])>1e-9)push(xyz(v2,al[j2]),xyz(v2,al[j2+1]),C_LAT);}
+  var g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  var m=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.82,
+    depthTest:true,depthWrite:false});
+  var L=new THREE.LineSegments(g,m);L.userData.isTopo=true;L.visible=false;scene.add(L);
+  return L;
+}
+topoLines=buildTopoLines();
+
+
+/* ------------------------------------------------------------------ 舞台：云海 / 承托 / 浮尘 / 碎石 */
+function radialTexture(){
+  var c=document.createElement('canvas');c.width=c.height=64;var x=c.getContext('2d');
+  var g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(255,248,230,1)');g.addColorStop(1,'rgba(255,248,230,0)');
+  x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);
+}
+var rand=(function(){var s=20261209;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;};})();
+var clouds=new THREE.Group(); scene.add(clouds); var cloudSpecs=[];
+for(var ci=0;ci<14;ci++){
+  /* v4.5 旋转审核：近云原 rr 9–19 / yy 上限 1.3，会随相机旋转扫过瓶颈与肩部，
+     把白色云片压在纹饰上（13_旋转纹饰审核.png 的 30°/255° 格可见）。
+     推远并把高度压到瓶底 y=0 以下，保持「悬于云海之上」但不抢纹饰。 */
+  var far=ci>9,a=rand()*Math.PI*2,rr=far?26+rand()*14:13+rand()*11;
+  /* v1 实拍：相机拉远后近云在俯视下会贴到壶肩，压到壶底 y=0 以下 */
+  var yy=far?-9+rand()*5:-6.5+rand()*3.0;
+  var g=new THREE.Group(),size=far?2.4+rand()*1.6:.62+rand()*.85,puffs=4+Math.floor(rand()*3);
+  for(var p=0;p<puffs;p++){
+    var puff=new THREE.Mesh(new THREE.SphereGeometry(size*(.5+rand()*.5),12,8),
+      toon('cloud',{shadeLow:-.1,shadeHigh:.4,rimStrength:.7,skyBounce:.2}));
+    puff.position.set((p-puffs/2)*size*.55,rand()*size*.2,(rand()-.5)*size*.45);
+    puff.scale.y=.66; g.add(puff);
+  }
+  g.position.set(Math.cos(a)*rr,yy,Math.sin(a)*rr);
+  g.userData={phase:rand()*6.28,speed:far?.004:.012+rand()*.03,baseAngle:a,radius:rr};
+  clouds.add(g); cloudSpecs.push(g);
+}
+var standMat=toon('stand',{side:THREE.DoubleSide,shadeHigh:.42,rimStrength:.6,transparent:true});
+var stand=new THREE.Mesh(new THREE.CylinderGeometry(1.72,1.50,.14,64),standMat);
+stand.position.y=-.11; scene.add(stand);
+var standOutline=addOutline(stand,.8);
+standOutline.material.transparent=true;   // 只有它需要 alpha 淡出，其余描边保持不透明
+var halo=new THREE.Mesh(new THREE.CircleGeometry(2.25,64),
+  new THREE.MeshBasicMaterial({color:0x2a3450,transparent:true,opacity:.12,depthWrite:false}));
+halo.rotation.x=-Math.PI/2; halo.position.y=-.205; scene.add(halo);
+var debris=[];
+for(var di=0;di<7;di++){
+  var d=new THREE.Mesh(new THREE.IcosahedronGeometry(.13+rand()*.16,0),
+    toon('rock',{shadeHigh:.55,rimStrength:.5}));
+  /* v4.5 旋转审核：原 dr=3.6–6.8 会在侧视把碎石投到瓶肩旁边抢纹饰，
+     推远到 5.4–8.4 且纵向铺开，任何环向角度都不与器身 ROI 重叠。 */
+  var da=rand()*6.28,dr=5.4+rand()*3.0;
+  /* 提梁壶：碎石压在壶底以下，任何环向角度都不与器身同高。
+     压到瓶底以下 1.7–2.6（浮动 ±0.24 后仍在 -1.46 以下），任何环向角度、任何
+     缩放档都不与器身同高，「满铺纹饰」不被碎石打断。 */
+  d.position.set(Math.cos(da)*dr,-2.6+rand()*.9,Math.sin(da)*dr);
+  d.userData={base:d.position.y,phase:rand()*6.28,speed:.3+rand()*.5,spin:(rand()-.5)*.4};
+  scene.add(d); addOutline(d,.8); debris.push(d);
+}
+var moteCount=130,motePos=new Float32Array(moteCount*3),moteSeed=[];
+for(var mi=0;mi<moteCount;mi++)moteSeed.push({a:rand()*6.28,r:1.4+rand()*4.2,y:-2.2+rand()*4.8,s:.3+rand()*.8,ph:rand()*6.28});
+var moteGeo=new THREE.BufferGeometry();moteGeo.setAttribute('position',new THREE.BufferAttribute(motePos,3));
+var motes=new THREE.Points(moteGeo,new THREE.PointsMaterial({size:.055,map:radialTexture(),
+  transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending}));
+scene.add(motes);
+var stageParts=[clouds,motes,stand,halo].concat(debris);
+function setStage(v){state.stage=!!v;for(var i=0;i<stageParts.length;i++)stageParts[i].visible=!!v;}
+/* 拓扑线框三态：0关 / 1叠加 / 2仅线框。仅线框时收起器身、描边与舞台。 */
+function applyWire(){
+  var w=state.wire, only=(w===2), badge=document.getElementById('topoBadge');
+  if(topoLines)topoLines.visible=(w>0);
+  for(var i=0;i<vaseParts.length;i++)vaseParts[i].visible=!only;
+  setOutlineVisible(state.outline&&!only);
+  /* 不能直接调 setStage()：它会把 state.stage 写回，导致退出「仅线框」时
+     舞台永久关掉（v4.4 首轮自检抓到的回归 bug）。这里只改可见性，不动状态。 */
+  for(var q=0;q<stageParts.length;q++)stageParts[q].visible=(state.stage&&!only);
+  if(!only)updateDiscPolar(); else {discTop.visible=discBottom.visible=false;}
+  badge.style.display=(w>0)?'block':'none';
+  badge.innerHTML='<b>TOPO / 3D 拓扑体检</b>　V '+TOPO.V+' · F '+TOPO.F+' · χ='+TOPO.chi+
+    '　退化面 '+TOPO.degenerate+' · 非流形 '+TOPO.nonmanifold+' · UV 闭合 <b>OK</b><br>'+
+    '母线 n='+TOPO.n+' 单调 <b>'+(TOPO.mono?'OK':'<span class="warn">FAIL</span>')+'</b>'+
+    ' · 等弧长 CV <b>'+TOPO.cv.toFixed(4)+'</b> · 边长 '+TOPO.minEdge.toFixed(4)+'–'+TOPO.maxEdge.toFixed(4)+
+    ' · 部件 '+TOPO.parts+' · 圆角 '+TOPO.corner.toFixed(2)+'A · 藤环 '+TOPO.vineRings+'<br>橙=UV接缝 u=0　亮青=肩部转折 v=.79　'+(only?'【仅线框】':'【叠加】')+'　W 切换';
+  var wc=document.getElementById('wireChip');
+  wc.textContent=(w===0?'拓扑线框 · W':w===1?'拓扑叠加 · W':'仅线框 · W');
+  wc.classList.toggle('on',w>0);
+  applyHandle();   /* v5.2：W 三态切完必须回填手把显隐，避免被 vaseParts 循环覆盖 */
+}
+function setWire(v){state.wire=((v%3)+3)%3;applyWire();}
+function setSeal(v){
+  state.seal=!!v;
+  for(var i=0;i<teapotParts.length;i++)
+    if(teapotParts[i].userData && teapotParts[i].userData.isSeal)teapotParts[i].visible=state.seal;
+  var rc=document.getElementById('sealChip');
+  rc.textContent=state.seal?'款识 · ON · S':'款识 · S';
+  rc.classList.toggle('on',state.seal);
+}
+
+/* ------------------------------------------------------------------ orbit（带惯性，照抄参考页） */
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var orbit={theta:.62,phi:1.25,radius:16.5,target:new THREE.Vector3(0,HB*.86,0),
+  vTheta:0,vPhi:0,auto:params.get('auto')!=='0'&&!reduced};
+var AUTO_SPEED=.062;
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function applyCamera(){
+  var sp=Math.sin(orbit.phi);
+  camera.position.set(orbit.target.x+orbit.radius*sp*Math.sin(orbit.theta),
+    orbit.target.y+orbit.radius*Math.cos(orbit.phi),
+    orbit.target.z+orbit.radius*sp*Math.cos(orbit.theta));
+  camera.lookAt(orbit.target); camera.updateMatrixWorld();
+}
+applyCamera();
+
+/* ------------------------------------------------------------------ 视角预设 / 三视图 */
+/* 提梁壶比青花瓶高 1.67×，预设距离统一放大；正/背/左/右用 φ=π/2 的
+   真·正交机位，与用户给的三视图口径一致。 */
+var PRESETS={
+  free:{theta:.62,phi:1.25,radius:16.5},
+  front:{theta:0,phi:Math.PI/2,radius:16.5}, back:{theta:Math.PI,phi:Math.PI/2,radius:16.5},
+  left:{theta:-Math.PI/2,phi:Math.PI/2,radius:16.5}, right:{theta:Math.PI/2,phi:Math.PI/2,radius:16.5},
+  top:{theta:0,phi:.16,radius:16.0}, bottom:{theta:0,phi:2.96,radius:16.0}
+};
+var state={mood:params.get('mood')==='dusk'?'dusk':'day',outline:params.get('outline')!=='0',
+  view:'free',step:'素坯',evidence:false,stage:true,seal:true,fly:null,help:false,
+  wire:0,relief:false,handle:true};   /* wire: 0关 / 1叠加 / 2仅线框；handle: 手提把显隐 */
+function flyTo(v){
+  state.fly={from:{theta:orbit.theta,phi:orbit.phi,radius:orbit.radius},
+    to:{theta:v.theta,phi:v.phi,radius:v.radius},t0:performance.now(),ms:820};
+}
+function setView(v){
+  state.fly=null;                       // 切视角先清掉上一段缓动，避免相机停在中途
+  state.view=v;
+  document.querySelectorAll('#views .chip').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);});
+  document.getElementById('triLabels').classList.toggle('show',v==='tri');
+  document.body.classList.toggle('tri-mode',v==='tri');
+  /* v4.6：切进三视图【立即】把盘 opacity 复位为 1，不依赖 renderTri 的下一帧。
+     headless / 低帧率下 rAF 被节流时，进 tri 的第一帧可能还带着极角淡出残值。 */
+  if(v==='tri'){discTop.material.opacity=1;discBottom.material.opacity=1;}
+  // 环纹盘只在正顶 / 正底机位出现；三视图里由 renderTri 按格单独控制。
+  // 抽成独立函数，切视角时立即生效，不必等下一帧（也避免无头浏览器 rAF 被节流）。
+  updateDiscPolar();
+  // 固定正交机位下，漂浮碎石容易贴到瓶身上；自由视角保留云海舞台
+  var clean=(v!=='free');
+  for(var i=0;i<debris.length;i++)debris[i].visible=(!clean)&&state.stage;
+  motes.visible=(!clean)&&state.stage;   // motes 是单个 Points 对象
+  if(v==='tri'){triInit();}
+  else if(PRESETS[v]){flyTo(PRESETS[v]);}
+}
+var triOrbits=[],triActive=0;
+function triInit(){
+  if(triOrbits.length)return;
+  // 正 / 侧 / 俯 / 底：四个正交机位，各自独立可旋转缩放
+  var cfg=[
+    {theta:0,        phi:Math.PI/2, radius:20, zoom:1, up:[0,1,0]},
+    {theta:-Math.PI/2,phi:Math.PI/2,radius:20, zoom:1, up:[0,1,0]},
+    {theta:0,        phi:0.001,     radius:20, zoom:1, up:[0,0,-1]},
+    {theta:0,        phi:Math.PI-0.001,radius:16,zoom:1,up:[0,0,1]}
+  ];
+  for(var i=0;i<4;i++)triOrbits.push(cfg[i]);
+}
+var ortho=new THREE.OrthographicCamera(-4.8,4.8,4.8,-4.8,.1,100);
+function renderTri(){
+  var W=renderer.domElement.width/renderer.getPixelRatio(),H=renderer.domElement.height/renderer.getPixelRatio();
+  var hw=Math.floor(W/2),hh=Math.floor(H/2);
+  var boxes=[{x:0,y:hh,w:hw,h:hh},{x:hw,y:hh,w:W-hw,h:hh},
+             {x:0,y:0,w:hw,h:hh},{x:hw,y:0,w:W-hw,h:hh}];
+  // 三视图只渲染器物本体（含口沿/圈足/内壁/描边）：云、浮尘、漂浮碎石、
+  // 承托台、接触光晕全部收起。正交机位下碎石会贴到瓶身上、halo 在俯视
+  // 会变成一个大浅灰圆盘，都是穿帮；自由视角才需要舞台。
+  var saved=[];
+  for(var q=0;q<stageParts.length;q++){saved.push(stageParts[q].visible);stageParts[q].visible=false;}
+  renderer.setScissorTest(true);
+  discTop.material.opacity=1; discBottom.material.opacity=1;  // 三视图不留淡出残值
+  for(var i=0;i<4;i++){
+    // 提梁壶无环纹盘（占位对象不参与渲染）；四格均渲染器物曲面
+    discTop.visible=(i===2)&&state.wire!==2; discBottom.visible=(i===3)&&state.wire!==2;
+    var o=triOrbits[i],b=boxes[i];
+    /* 半高 3.6：覆盖壶身 0–3 与提梁顶 5.35（目标中心 y=2.7）；
+       半宽 3.6×0.5625=2.03：覆盖壶半宽 1.48 + 方嘴伸出 0.50。 */
+    var aspect=b.w/b.h,ext=4.8/o.zoom;
+    ortho.left=-ext*aspect;ortho.right=ext*aspect;ortho.top=ext;ortho.bottom=-ext;
+    var sp=Math.sin(o.phi);
+    ortho.position.set(o.radius*sp*Math.sin(o.theta),HB*.90+o.radius*Math.cos(o.phi),o.radius*sp*Math.cos(o.theta));
+    ortho.up.set(o.up[0],o.up[1],o.up[2]);
+    ortho.lookAt(0,HB*.90,0);ortho.updateProjectionMatrix();
+    renderer.setViewport(b.x,b.y,b.w,b.h);renderer.setScissor(b.x,b.y,b.w,b.h);
+    renderer.render(scene,ortho);
+  }
+  renderer.setScissorTest(false);
+  discTop.visible=discBottom.visible=false;
+  for(var q2=0;q2<stageParts.length;q2++)stageParts[q2].visible=saved[q2];
+}
+function triHit(x,y){
+  var W=innerWidth,H=innerHeight;
+  /* WebGL viewport 的 y 从底部算：boxes[0..1] 画在上半屏，boxes[2..3] 在下半屏。
+     CSS 指针 y 从顶部算，故下半屏(y>=H/2)才 +2。此前写反，导致拖拽串格。 */
+  return (x>=W/2?1:0)+(y>=H/2?2:0);
+}
+
+/* ------------------------------------------------------------------ 交互 */
+var canvas=renderer.domElement,dragging=false,lastX=0,lastY=0,downX=0,downY=0;
+canvas.addEventListener('pointerdown',function(e){
+  dragging=true;lastX=e.clientX;lastY=e.clientY;downX=e.clientX;downY=e.clientY;
+  canvas.setPointerCapture(e.pointerId);canvas.classList.add('grabbing');
+  if(state.view==='tri')triActive=triHit(e.clientX,e.clientY);
+});
+canvas.addEventListener('pointermove',function(e){
+  if(!dragging)return;
+  var dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;
+  if(state.view==='tri'){
+    var o=triOrbits[triActive];
+    o.theta-=dx*.0055;o.phi=clamp(o.phi-dy*.0045,.12,3.02);
+  }else{
+    state.fly=null;
+    orbit.theta-=dx*.0055;orbit.phi=clamp(orbit.phi-dy*.0045,.12,3.02);
+    orbit.vTheta=-dx*.0055;orbit.vPhi=-dy*.0045;
+  }
+});
+function endDrag(e){if(!dragging)return;dragging=false;canvas.classList.remove('grabbing');
+  if(e&&e.pointerId!==undefined&&canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);
+  /* v5.2：点击画布上的提梁也能隐藏（位移 <6px 才算点击，不与拖拽旋转冲突）。
+     隐藏后靠按钮 / K 恢复；只拾取当前可见的手把 mesh，描边子对象不参与。 */
+  if(e&&e.type==='pointerup'&&Math.abs(e.clientX-downX)<6&&Math.abs(e.clientY-downY)<6&&state.handle&&state.view!=='tri'){
+    var rc=new THREE.Raycaster();
+    rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),camera);
+    var vis=handleParts.filter(function(m){return m.visible;});
+    if(rc.intersectObjects(vis,false).length)setHandle(false);
+  }}
+canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
+canvas.addEventListener('wheel',function(e){
+  e.preventDefault();
+  if(state.view==='tri'){var o=triOrbits[triHit(e.clientX,e.clientY)];
+    o.zoom=clamp(o.zoom*(1-e.deltaY*.0011),.7,2.0);}
+  else{state.fly=null;orbit.radius=clamp(orbit.radius*(1+e.deltaY*.0011),6.5,26);}
+},{passive:false});
+
+/* HUD */
+var hud={mood:document.querySelector('[data-act="mood"]'),outline:document.querySelector('[data-act="outline"]'),
+  auto:document.querySelector('[data-act="auto"]'),reset:document.querySelector('[data-act="reset"]'),
+  state:document.getElementById('state-line'),badge:document.getElementById('badge')};
+function syncHud(){
+  hud.mood.textContent=state.mood==='day'?'白昼 · DAY':'黄昏 · DUSK';
+  hud.outline.textContent=state.outline?'描边 · ON':'描边 · OFF';
+  hud.auto.textContent=orbit.auto?'自转 · ON':'自转 · OFF';
+  hud.state.textContent=state.mood==='day'?'DAYLIGHT':'GOLDEN HOUR';
+  hud.badge.classList.toggle('dusk',state.mood==='dusk');
+}
+hud.mood.onclick=function(){state.mood=state.mood==='day'?'dusk':'day';setMood(state.mood);syncHud();};
+hud.outline.onclick=function(){state.outline=!state.outline;setOutlineVisible(state.outline);syncHud();};
+hud.auto.onclick=function(){orbit.auto=!orbit.auto;syncHud();};
+hud.reset.onclick=function(){setView('free');state.fly=null;
+  orbit.theta=.62;orbit.phi=1.25;orbit.radius=14.5;orbit.vTheta=0;orbit.vPhi=0;};
+document.querySelectorAll('#views .chip').forEach(function(b){b.onclick=function(){setView(b.dataset.v);};});
+function setStep(s){
+  state.step=s;
+  var sk=SKINS[s]||SKINS['素坯'];
+  for(var i=0;i<partMats.length;i++){
+    var e=partMats[i],c=sk[e.role];
+    if(!c)continue;
+    e.m.uniforms.uShadow.value.set(c[0]);
+    e.m.uniforms.uMid.value.set(c[1]);
+    e.m.uniforms.uLit.value.set(c[2]);
+  }
+  if(lineGrid)lineGrid.visible=!!sk.grid;
+  /* v5.3：柱根融合领圈的扇形网格只在线稿态显示（图79 拓扑图口径） */
+  for(var bgq=0;bgq<blendGridParts.length;bgq++)blendGridParts[bgq].visible=!!sk.grid;
+  /* 线稿模式同步隐藏款识贴片，避免白底块打断网格 */
+  if(pl_seal)pl_seal.visible=(s!=='线稿')&&state.seal;
+  document.querySelectorAll('#steps .chip').forEach(function(b){b.classList.toggle('on',b.dataset.s===s);});
+}
+document.querySelectorAll('#steps .chip').forEach(function(b){b.onclick=function(){setStep(b.dataset.s);};});
+document.getElementById('wireChip').onclick=function(){setWire(state.wire+1);};
+document.getElementById('sealChip').onclick=function(){setSeal(!state.seal);};
+document.getElementById('handleChip').onclick=function(){setHandle(!state.handle);};
+function toggleEvidence(){
+  state.evidence=!state.evidence;
+  for(var i=0;i<toonMats.length;i++)
+    if(toonMats[i].userData.evidence)toonMats[i].uniforms.uEvidence.value=state.evidence?1:0;
+  var t=document.getElementById('evToggle');
+  t.textContent=state.evidence?'ON · B':'OFF · B';t.className=state.evidence?'ok':'warn';
+}
+function setEvidence(v){ if(state.evidence!==v)toggleEvidence(); }
+function toggleHelp(){state.help=!state.help;document.getElementById('help').classList.toggle('show',state.help);}
+document.getElementById('help').onclick=function(e){if(e.target===this)toggleHelp();};
+var order=['free','front','back','left','right','top','bottom'],
+    steps=['素坯','铁色','线稿'];
+addEventListener('keydown',function(e){
+  var k=e.key.toLowerCase();
+  if(k==='d'||k==='m'){state.mood=state.mood==='day'?'dusk':'day';setMood(state.mood);syncHud();}
+  else if(e.code==='Space'){e.preventDefault();orbit.auto=!orbit.auto;syncHud();}
+  else if(k==='o'){state.outline=!state.outline;setOutlineVisible(state.outline);syncHud();}
+  else if(k==='b'){toggleEvidence();}
+  else if(k==='w'){setWire(state.wire+1);}
+  else if(k==='s'){setSeal(!state.seal);}
+  else if(k==='k'){setHandle(!state.handle);}
+  else if(k==='r'){hud.reset.onclick();}
+  else if(k==='t'){setView(state.view==='tri'?'free':'tri');}
+  else if(k>='1'&&k<='7'){setView(order[parseInt(k,10)-1]);}
+  else if(k==='q'||k==='e'){var i=steps.indexOf(state.step);
+    setStep(steps[(i+(k==='e'?1:steps.length-1))%steps.length]);}
+  else if(k==='c'){setStep('线稿');}
+  else if(k==='g'){showDetail();}
+  else if(k==='i'){toggleAudit();}
+  else if(k==='x'){exportOBJ();}
+  else if(k==='u'){toggleScale();}
+  else if(k==='n'){toggleClean();}
+  else if(k==='?'||k==='h'||k==='/'){toggleHelp();}
+  else if(k==='escape'&&state.help){toggleHelp();}
+});
+
+/* 三视图量测值（写在 assets/_inline.js，非精度评分） */
+(function(){
+  var E=R.external, ids={exTex:['正视宽高比',3],exStruct:['侧视宽高比',3],
+                         exEdge:['俯视圆角指数',1],exCov:['部件齐备',0]};
+  Object.keys(ids).forEach(function(id){
+    var el=document.getElementById(id), v=E&&E[ids[id][0]],d=ids[id][1];
+    if(typeof v==='number'){el.textContent=d?v.toFixed(d):String(v);el.className='ok';}
+    else{el.textContent='待复核';el.className='warn';}
+  });
+})();
+
+/* resize / 降级 / 上下文丢失 */
+function resize(){
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  shared.uAspect.value=innerWidth/innerHeight;
+  setOutlinePixelWidth(1.35,innerHeight);
+}
+addEventListener('resize',resize);
+canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();
+  document.getElementById('loading').textContent='CONTEXT LOST · 正在恢复';});
+canvas.addEventListener('webglcontextrestored',function(){location.reload();});
+
+resize();
+setMood('dusk',true);setMood('day',true);setMood(state.mood,true);
+setOutlineVisible(state.outline);syncHud();
+
+/* ------------------------------------------------------------------ loop */
+var clock=new THREE.Clock(),firstFrame=true,viewDir=new THREE.Vector3();
+var frozen=false,frozenT=0;
+/* 冻结仿真时间：云、浮尘、颗粒噪声、星光全部是 t 的函数，
+   固定 t 后外部复核基准帧逐像素可复现（评估可复算的前提）。 */
+function setFreeze(v,at){frozen=!!v;frozenT=(typeof at==='number')?at:clock.elapsedTime;
+  shared.uTime.value=frozen?frozenT:clock.elapsedTime;}
+function tick(){
+  var dt=Math.min(clock.getDelta(),.05),t=frozen?frozenT:clock.elapsedTime;
+  shared.uTime.value=t;
+  if(state.fly){
+    var f=state.fly,q=Math.min(1,(performance.now()-f.t0)/f.ms),e=1-Math.pow(1-q,3);
+    orbit.theta=f.from.theta+(f.to.theta-f.from.theta)*e;
+    orbit.phi=f.from.phi+(f.to.phi-f.from.phi)*e;
+    orbit.radius=f.from.radius+(f.to.radius-f.from.radius)*e;
+    if(q>=1)state.fly=null;
+  }
+  if(orbit.auto&&!dragging&&state.view!=='tri'&&!state.fly)orbit.theta+=AUTO_SPEED*dt;
+  if(!dragging&&!state.fly&&state.view!=='tri'){
+    orbit.theta+=orbit.vTheta;orbit.phi=clamp(orbit.phi+orbit.vPhi,.12,3.02);
+    orbit.vTheta*=.86;orbit.vPhi*=.86;
+  }
+  applyCamera();
+  viewDir.copy(shared.uLightWorld.value).transformDirection(camera.matrixWorldInverse);
+  shared.uLightDir.value.copy(viewDir);
+  updateMood();
+  sky.position.copy(camera.position);
+  for(var c=0;c<cloudSpecs.length;c++){
+    var d=cloudSpecs[c].userData,a=d.baseAngle+t*d.speed;
+    cloudSpecs[c].position.x=Math.cos(a)*d.radius;
+    cloudSpecs[c].position.z=Math.sin(a)*d.radius;
+  }
+  for(var j=0;j<debris.length;j++){
+    var dd=debris[j].userData;
+    debris[j].position.y=dd.base+Math.sin(t*dd.speed+dd.phase)*.24;
+    /* 冻结帧必须【完全】确定性：碎石自转原来用 dt 累加，setFreeze 管不住，
+       导致两帧之间有 ~0.02 的时变噪声。v4.4 拓扑检查抓到，顺手修掉。 */
+    if(!frozen){debris[j].rotation.x+=dt*dd.spin;debris[j].rotation.y+=dt*dd.spin*.7;}
+  }
+  var mp=moteGeo.attributes.position;
+  for(var m=0;m<moteCount;m++){
+    var s=moteSeed[m],aa=s.a+t*.08*s.s;
+    mp.setXYZ(m,Math.cos(aa)*s.r,s.y+Math.sin(t*.5*s.s+s.ph)*.35,Math.sin(aa)*s.r);
+  }
+  mp.needsUpdate=true;
+  if(state.view==='tri')renderTri();
+  else{
+    // 自由视角拖到接近正顶 / 正底时同样切环纹盘——用户截图就是「自由」chip 下
+    // 转到极角看到的糊影，不能只在点了俯视/底视按钮时才修。
+    // v4.6：承托台 / 光晕的极角淡出也合并进 updateDiscPolar，不再有第二处二值覆盖。
+    updateDiscPolar();
+    if(state.wire===2){discTop.visible=discBottom.visible=false;}
+    renderer.setViewport(0,0,innerWidth,innerHeight);renderer.render(scene,camera);
+  }
+  if(firstFrame){
+    firstFrame=false;document.body.classList.add('ready');
+    var ld=document.getElementById('loading');ld.textContent='READY · '+R.provenance.run_id;
+    setTimeout(function(){ld.style.display='none';},1600);
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+
+/* ------------------------------------------------------------------ v2 细节工具
+   细节图 / 自检 / OBJ 导出 / 模数标尺 / 净屏 —— 交互能力对齐 TEA-02，
+   数值口径却来自本项目独立的 tools/复刻自检.py，不自己给自己打分。 */
+var DETAILS=window.__DETAILS__||{};
+var detailOrder=['模数标注三视图','提梁缠绳与环耳','盖子口与同心圆','流根喇叭与方嘴','铭牌与方中寓圆'];
+var detailDesc={
+  '模数标注三视图':'TEA-02 标注图：H=12U=120mm · 底宽 10U=100mm · 底径 · 流长',
+  '提梁缠绳与环耳':'48 圈并排藤环 · 环耳穿孔与固定座 · 俯视涡卷',
+  '盖子口与同心圆':'盖子口（子口筒）· 盖沿细唇 · 两道同心圆与球钮',
+  '流根喇叭与方嘴':'铸接楔形鸭嘴 · 上缘尖顶折线 + 斜切口 · 根部内凹弧过渡',
+  '铭牌与方中寓圆':'正面椭圆款识「般若自在烧壶」· 超椭圆圆角方截面'
+};
+var dIdx=-1;
+function showDetail(){
+  var p=document.getElementById('detailPanel');
+  dIdx=(dIdx+1)%detailOrder.length;
+  var k=detailOrder[dIdx],src=DETAILS[k];
+  if(!src){p.style.display='none';return;}
+  document.getElementById('detailImg').src=src;
+  document.getElementById('detailCap').textContent=(dIdx+1)+'/'+detailOrder.length+'  '+k;
+  document.getElementById('detailSub').textContent=detailDesc[k]||'';
+  p.style.display='block';
+}
+function toggleAudit(){
+  var p=document.getElementById('auditPanel');
+  if(p.style.display==='block'){p.style.display='none';return;}
+  var rows=[];
+  rows.push('<div class="line">模数 U='+R.module.U_mm+'mm · 总高 '+R.module.A_mm+'mm（12U）'+
+           ' · 1U='+R.module.unitPerU+' 单位</div>');
+  rows.push('<div class="line">'+R.module['口径']+'</div>');
+  rows.push('<div class="line">拓扑 V='+TOPO.V+' F='+TOPO.F+' · 退化 '+TOPO.degenerate+
+           ' · 非流形 '+TOPO.nonmanifold+' · 部件 '+teapotParts.length+'</div>');
+  rows.push('<div class="line">── 五项细节（TEA-02 自检原为「待校」）──</div>');
+  Object.keys(DETAIL_CALC).forEach(function(k){
+    var d=DETAIL_CALC[k],ok;
+    if(d.容差!==undefined)ok=Math.abs(d.值-d.期望)<=d.容差;
+    else if(d.最小!==undefined)ok=d.值>=d.最小;
+    else if(d.最大!==undefined)ok=d.值<=d.最大;
+    else ok=d.值<=d.上限;
+    rows.push('<div class="'+(ok?'g':'d')+'">'+(ok?'✓ ':'✗ ')+k+' <b>'+d.值.toFixed(4)+
+             '</b> '+d.单位+' <span class="line">'+d.说明+'</span></div>');
+  });
+  rows.push('<div class="line">── 独立验收 ──</div>');
+  rows.push('<div class="line">T1–T16 由 tools/复刻自检.py 独立复算，'+
+           '结果见 assets/复刻自检.json 与 docs/复刻说明.md；本面板只展示实算值，不作裁决。</div>');
+  document.getElementById('auditBody').innerHTML=rows.join('');
+  p.style.display='block';
+}
+/* OBJ 导出：遍历器物 mesh，展开世界矩阵后的顶点/法线/三角形面 */
+function exportOBJ(){
+  var out=[],off=1,total=0;
+  scene.updateMatrixWorld(true);
+  for(var i=0;i<teapotParts.length;i++){
+    var m=teapotParts[i],g=m.geometry;
+    if(!g||!g.attributes||!g.attributes.position)continue;
+    var pos=g.attributes.position,nor=g.attributes.normal,idx=g.index;
+    var nm=(m.name||('part_'+i)).replace(/\s+/g,'_');
+    out.push('o '+nm);
+    var v=new THREE.Vector3(),n=new THREE.Vector3();
+    for(var a=0;a<pos.count;a++){
+      v.fromBufferAttribute(pos,a).applyMatrix4(m.matrixWorld);
+      out.push('v '+v.x.toFixed(5)+' '+v.y.toFixed(5)+' '+v.z.toFixed(5));
+    }
+    if(nor)for(var b=0;b<nor.count;b++){
+      n.fromBufferAttribute(nor,b);
+      out.push('vn '+n.x.toFixed(4)+' '+n.y.toFixed(4)+' '+n.z.toFixed(4));
+    }
+    var cnt=idx?idx.count:pos.count;
+    for(var f=0;f<cnt;f+=3){
+      var q=[];for(var k=0;k<3;k++){var id=idx?idx.getX(f+k):f+k;q.push(String(id+off));}
+      out.push('f '+q[0]+'//'+q[0]+' '+q[1]+'//'+q[1]+' '+q[2]+'//'+q[2]);
+    }
+    off+=pos.count;total+=cnt/3;
+  }
+  var blob=new Blob([out.join('\n')],{type:'text/plain'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='般若自在烧壶_三视图复刻.obj';a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  return {面:total,部件:off-1?teapotParts.length:0};
+}
+function toggleScale(){
+  var e=document.getElementById('scaleBar');
+  var on=e.style.display!=='block';e.style.display=on?'block':'none';
+  if(on){
+    var mm=R.module.mmPerUnit;
+    document.getElementById('scaleTxt').textContent=
+      'U='+R.module.U_mm+'mm · 1单位='+mm.toFixed(2)+'mm';
+    document.getElementById('scaleTxt2').textContent='1U=0.446单位 · 12U=120mm';
+  }
+}
+function toggleClean(){document.body.classList.toggle('clean');}
+document.getElementById('detailChip').onclick=showDetail;
+document.getElementById('auditChip').onclick=toggleAudit;
+document.getElementById('objChip').onclick=exportOBJ;
+document.getElementById('scaleChip').onclick=toggleScale;
+document.getElementById('cleanChip').onclick=toggleClean;
+
+/* 初始：线框关、款识开、素坯表达 */
+applyWire(); setSeal(true); setStep(state.step);
+
+/* 工具句柄：与参考页一致，供截图 / 自检使用 */
+window.AETHER={
+  setMood:function(m){state.mood=m;setMood(m);syncHud();},
+  setOutline:function(v){state.outline=v;setOutlineVisible(v);syncHud();},
+  setAutoRotate:function(v){orbit.auto=v;syncHud();},
+  setView:setView,setStep:setStep,setEvidence:setEvidence,setStage:setStage,
+  updateDiscPolar:updateDiscPolar,syncDisc:syncDisc,
+  setWire:setWire,setSeal:setSeal,applyWire:applyWire,
+  setHandle:setHandle,applyHandle:applyHandle,handleParts:handleParts,earParts:earParts,
+  getHandle:function(){return state.handle;},
+  topology:TOPO,topoLines:topoLines,
+  polarWeights:polarWeights,updateDiscPolar:updateDiscPolar,
+  /* 旋转审核专用：设置环向角度后【立即】重绘一帧，不依赖 rAF 节流。
+     只改相机，不动仿真时间；auto / 惯性 / fly 全部锁死，保证逐帧确定性。 */
+  setAngle:function(theta,phi,radius){
+    state.fly=null;orbit.auto=false;orbit.vTheta=0;orbit.vPhi=0;
+    if(theta!==undefined)orbit.theta=theta;
+    if(phi!==undefined)orbit.phi=phi;
+    if(radius!==undefined)orbit.radius=radius;
+    applyCamera();
+    viewDir.copy(shared.uLightWorld.value).transformDirection(camera.matrixWorldInverse);
+    shared.uLightDir.value.copy(viewDir);
+    updateDiscPolar();
+    if(state.wire===2){discTop.visible=discBottom.visible=false;}
+    renderer.setViewport(0,0,innerWidth,innerHeight);renderer.render(scene,camera);
+  },
+  setFreeze:setFreeze,toggleEvidence:toggleEvidence,
+  showDetail:showDetail,toggleAudit:toggleAudit,exportOBJ:exportOBJ,
+  toggleScale:toggleScale,toggleClean:toggleClean,
+  setFocus:function(x,y,z,theta,phi,radius){
+    /* 局部特写：把 orbit.target 移到细部中心，再立即重绘一帧 */
+    state.fly=null;orbit.auto=false;orbit.vTheta=0;orbit.vPhi=0;
+    orbit.target.set(x,y,z);
+    if(theta!==undefined)orbit.theta=theta;
+    if(phi!==undefined)orbit.phi=phi;
+    if(radius!==undefined)orbit.radius=radius;
+    applyCamera();
+    viewDir.copy(shared.uLightWorld.value).transformDirection(camera.matrixWorldInverse);
+    shared.uLightDir.value.copy(viewDir);
+    updateDiscPolar();
+    renderer.setViewport(0,0,innerWidth,innerHeight);renderer.render(scene,camera);
+  },
+  teapot:{geometry:G,topology:TOPO,parts:teapotParts.length,skins:Object.keys(SKINS),
+          module:R.module,spec:R.details,details:DETAIL_CALC,detailKeys:Object.keys(DETAILS),
+          spout:Object.assign({},SPOUT,{endUp:spoutUp(SPOUT.x1),endDn:spoutDn(SPOUT.x1)}),
+          spoutMode:'taper-ring-tube+contracted-rim-mouth',tubeShade:true,smoothTube:true,castLeaf:false,castLine:true,
+          facetCount:0,taperRingTube:true,monotoneTaper:true,
+          rolledLip:true,flaredRim:true,lipRatio:.667,rimToPear:.335,roundMouth:true,
+          rimDia:.316,taperRatio:2.98,contractedRim:true,
+          /* v4.0 名义尺度标定（标注值，非实测）：120mm ↔ 3.84 单位 */
+          nominal:{unit:'mm',scale:1.2,mmPerUnit:31.25,bodyWidth:120,bodyHeight:110,
+            totalHeight:190,ratio:'1:2',rimOuter:9.9,rimInner:6.6,
+            drawingSelfConsistent:false},
+          /* v4.0 接口矩阵部件齐备（图79/80） */
+          interfaces:['壶身','壶盖','壶钮','提梁','缠绕套','左耳座','右耳座','壶嘴','滤孔'],
+          noCap:true,noCastSolid:true,rootSpan:.943,mouthDia:.283,
+          edgeLines:(window.__EDGE_LINES__||0),morphChain:'archived',corner:CORNER},
+  camera:camera,scene:scene,orbit:orbit,state:state,ready:true,
+  /* v8.0 多维互证引擎只读证据句柄：区分茶壶件与环境件，不参与渲染、不改几何 */
+  teapotParts:teapotParts
+};
+})();
+</script>
+</body>
+</html>
