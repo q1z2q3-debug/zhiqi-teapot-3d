@@ -2,7 +2,7 @@
 
 > 制器尚象｜把一张线描三视图，按逐行实测反推成一份封闭网格，再用同一网格正交派生三视与单文件 3D。
 
-**GitHub: q1z2q3-debug/zhiqi-teapot-3d · 6 引擎 + 1 仲裁 · 球面认知投影 · 跨仓帧回读 / 十道闸 · 全量方法资产入仓 · 单文件 · 零外链 · 断网可开 · 自检 48/48（构建）· 52/52（页面运行时）· 骨架审核 PASS 9/9 · 999 冻结协议 PARTIAL 6/9（99.9% 未达）· 9999 协议 PARTIAL 33/44（75.0%）· 球面 PARTIAL 6/7 · 帧回读 PASS 10/10 · 闸门 PASS 10/10 · 形制判据 16/29 PASS · 纹饰 v2.1 占手把 1/2 对称居中 · ⑨ 手提把三款（自创款可隐藏）· 不得标复刻完成**
+**GitHub: q1z2q3-debug/zhiqi-teapot-3d · 6 引擎 + 1 仲裁 · 球面认知投影 · 跨仓帧回读 / 十道闸 · 全量方法资产入仓 · 单文件 · 零外链 · 断网可开 · 自检 48/48（构建）· 52/52（页面运行时）· 骨架审核 PASS 9/9 · 999 冻结协议 PARTIAL 6/9（99.9% 未达）· 9999 协议 PARTIAL 33/44（75.0%）· 球面 PARTIAL 6/7 · 帧回读 PASS 10/10 · 闸门 PASS 10/10 · 形制判据 16/29 PASS · 纹饰 v2.1 占手把 1/2 对称居中 · ⑨ 手提把三款（自创款可隐藏）· ⑩ 全器拓扑与版本比对 · 不得标复刻完成**
 
 ---
 
@@ -63,6 +63,7 @@
 │   ├── 20-跨仓优势互补与帧回读突破.md v2.0 互补矩阵 / 尺子体检 / 十道闸
 │   ├── 21-莲花纹饰缩比与对称居中.md v2.1 1/2 跨度 / 镜像对称 / 被否稿留痕
 │   ├── 22-自创第三款手提把与三款并置.md v2.2 尚象棱提梁 / 隐藏与叠加
+│   ├── 23-全器拓扑结构与版本比对.md v2.3 三层拓扑 / 图论不变量 / A-B 比对
 │   └── screenshots/           七态验收截图
 ├── scripts/                   完整构建与验收链
 │   ├── _paths.py              项目根解析（clone 后即可跑）
@@ -89,9 +90,11 @@
 │   ├── gate_local.py          发布前十道闸（借 scripts/gate.py）
 │   ├── ornament_v21.py        莲花纹饰缩比 / 对称居中观测（对比上一版）
 │   ├── design_handle.py       自创第三款「尚象棱提梁」独立候选网格
+│   ├── topology_graph.py      全器拓扑结构抽取 + A/B 版本比对
+│   ├── make_topology_image.py 全器拓扑结构图（含用户给的图片）
 │   ├── optimize_handle.py     坐标下降迭代（几何贴合度）+ scan_handle.py / scan2 结构扫描
 │   ├── build_html.py          几何 + 底图 + 审计数据 + 逐笔描线 → 单文件 3D HTML
-│   ├── make_compare.py        对照板 / 壶嘴详图 / 九态预览
+│   ├── make_compare.py        对照板 / 壶嘴详图 / 十态预览
 │   └── verify.js / verify2.js 无头浏览器验收
 ├── reference/                 来源留痕：参考图 / 上游片段 / 专家指导研究 / 上游方法摘要
 ├── archive/                   早期 AI 重绘工程图（已撤出正式文档，留痕不销毁）
@@ -128,13 +131,15 @@ python scripts/build_registry.py  # 18. 构建链登记册
 python scripts/core_checks.py    # 19. 内核契约（顶点重算）
 python scripts/ornament_v21.py   # 20. 纹饰缩比 / 对称居中观测
 python scripts/design_handle.py  # 21. 自创第三款手提把 → design_handle.json
-python scripts/build_html.py      # 22. 几何 + 底图 + 审计 + 协议摘要 → 单文件 3D HTML
-node scripts/verify.js            # 23. 运行时自检 + 八态截图
-node scripts/verify2.js           # 24. OBJ / 六相 / 移动端
-python scripts/make_compare.py    # 25. 对照板 / 详图 / 九态预览
+python scripts/topology_graph.py # 22. 全器拓扑结构 + A/B 版本比对
+python scripts/make_topology_image.py  # 23. 全器拓扑结构图（含用户给的图片）
+python scripts/build_html.py      # 24. 几何 + 底图 + 审计 + 协议摘要 → 单文件 3D HTML
+node scripts/verify.js            # 25. 运行时自检 + 十态截图
+node scripts/verify2.js           # 26. OBJ / 六相 / 移动端
+python scripts/make_compare.py    # 27. 对照板 / 详图 / 十态预览
 # 收敛复跑：build_registry.py / core_checks.py（产物定稿后再登记）
-python scripts/make_manifest.py   # 26. 全量同步清单
-python scripts/gate_local.py     # 27. 发布前十道闸（含洁净沙箱 md5 复现）
+python scripts/make_manifest.py   # 28. 全量同步清单
+python scripts/gate_local.py     # 29. 发布前十道闸（含洁净沙箱 md5 复现）
 ```
 
 验收脚本默认用 `/usr/bin/google-chrome`，可用 `CHROME_PATH` 覆盖。PNG 出图需要中文字体（文泉驿或 Noto CJK）；HTML 产物不依赖本机字体。
@@ -149,8 +154,10 @@ python scripts/gate_local.py     # 27. 发布前十道闸（含洁净沙箱 md5 
 纹饰 v2.1       PASS 7/7 · 占手把 0.5000 · 镜像 1e-09 · 缩比 0.5
 ⑨ 手提把三款    甲原稿 / 乙莲花 / 丙尚象棱（自创 D 级）
   自创款自检      PASS 11/11 · 88 v / 82 f · B 隐藏 · V 叠加预览
+⑩ 全器拓扑       用户给的图41/图40 + 三层拓扑 + A/B 比对
+  拓扑比对        PARTIAL 13/14 · 图编辑距离 7 · cycle rank 0→1
 帧回读          PASS 10/10 · 尺子体检 / 观测盲区 / 3 帧复渲
-内核契约        PASS 10/10 · 顶点重算 · 登记册 26 步
+内核契约        PASS 10/10 · 顶点重算 · 登记册 28 步
 发布闸门        PASS 10/10 · 洁净沙箱 md5 逐字节相同
 9999 融合互证   PARTIAL 33/44 · 75.0% · 距 99.99% 差 24.99 pt（E6 判据改为与当前输入同源）
 360 认知投影    36 帧 · IoU p05 0.9633 · 留一 p95 6.17% · 最坏 90°
@@ -191,6 +198,8 @@ OBJ 越界引用    0
 **优势**：三视由同一网格正交派生；判据全部可复核而非肉眼；形制以复刻为准（宽高比、正圆盖口、8 主棱、严格圆锥台）；单变量六相、渲染证「象」线框证「形没漂」；单文件离线可开；交界用曲面求交生成腋线弧而非贴假线；**v1.1 把「构建自洽」与「形制正确」分账**，三格标定显式优化、参数卡 M/I/A 带区间、规格层与面轮廓度框架、硬边界 H1–H9 外显，偏差与被否稿都留痕。
 
 **不足**：软光栅近似不是物理渲染；**9999 融合互证协议仅 75.0%（PARTIAL 33/44）**、精确自交 3360 对分区归因未修、90° 最坏视角留一预测 6.16% > 2%、球面三环留一 p95 3.2% > 2%；**999 冻结协议 PARTIAL 6/9（99.9% 未达）、形制判据 16/29 PASS、几何网格贴合度 22.878%**（v2.1 用户要求纹饰收拢至 1/2 后，与参考图铺满描线的贴合自然下降，属指令取舍而非建模误差）（标定残差、accuracy95、rim 偏差 FAIL，前两项归因原稿三格非等比，后两项是真实贴合差）；端口正圆与正视斜线严格正交下互斥，属几何取舍；**只有符号没有数值，不能当开模图**；轻量网格非 CAD 级曲面、z-buffer 未做；单案例复刻不是通用引擎。逐项状态见 [`docs/07-升级落地状态.md`](docs/07-升级落地状态.md)。
+
+**⑩ 全器拓扑结构**：一张总图含用户给的图41/图40、8 分件拓扑线框三视、装配抽象图与 A/B 比对；T1 网格 / T2 装配 / T3 转录三层分账，拓扑判据 **PARTIAL 13/14**，唯一 FAIL 是 B 版三角环使 cycle rank 0→1（真差异，如实留）；详见 [`docs/23`](docs/23-全器拓扑结构与版本比对.md)。
 
 **⑨ 手提把三款**：甲原稿藤编挂环（线描复原）、乙莲花拱提梁（现行）、丙**尚象棱提梁**（自创 D 级：正 8 边截面呼应壶身 8 主棱、8 段折拱、平握段 0.5105）。原两款与主网格一字不动；新创款独立成栏，按 B 隐藏、① 态按 V 叠加预览；详见 [`docs/22`](docs/22-自创第三款手提把与三款并置.md)。
 

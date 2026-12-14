@@ -33,6 +33,7 @@ CORE = json.load(open(str(ASSETS / "core_checks.json")))
 REG = json.load(open(str(ASSETS / "chain_registry.json")))
 ORN = json.load(open(str(ASSETS / "ornament_v21.json")))
 DH = json.load(open(str(ASSETS / "design_handle.json")))
+TOP = json.load(open(str(ASSETS / "topology_graph.json")))
 C = CALIB["calibration"]
 geo["audit"] = AUDIT
 geo["calib"] = dict(
@@ -145,6 +146,7 @@ geo["frame"] = FRB
 geo["core"] = CORE
 geo["ornament"] = ORN
 geo["design_handle"] = DH
+geo["topology"] = TOP
 geo["registry"] = dict(schema=REG["schema"], note=REG["note"], upstream=REG["upstream"],
                        steps=len(REG["steps"]), protocols=[p["name"] for p in REG["protocols"]],
                        badges=REG["badges"], gate=REG["gate"])
@@ -212,6 +214,7 @@ IMG = {
     "front": crop_b64((100, 20, 720, 730), (520, 530)),
     "side":  crop_b64((820, 20, 1360, 730), (520, 530)),
     "top":   crop_b64((450, 850, 1080, 1400), (520, 520)),
+    "topo":  "data:image/png;base64," + base64.b64encode(open(str(ASSETS / "般若自在烧壶_全器拓扑结构图.png"), "rb").read()).decode(),
 }
 
 TPL = r'''<!DOCTYPE html>
@@ -302,6 +305,7 @@ body.dark footer{background:rgba(17,26,33,.94)}
   <button data-m="handle" aria-pressed="false">⑦ 莲花提梁</button>
   <button data-m="fusion" aria-pressed="false">⑧ 融合互证</button>
   <button data-m="handles" aria-pressed="false">⑨ 手提把三款</button>
+  <button data-m="topology" aria-pressed="false">⑩ 全器拓扑</button>
 </div>
 <div id="tools">
   <button id="bG">六相 G</button>
@@ -344,7 +348,7 @@ var MAT = [
 var cvs = document.getElementById('c'), ctx = cvs.getContext('2d');
 var W=0,H=0,DPR=1, S=1, OX=0, OY=0, baseSc=1, topPad=70, botPad=46, DW=1440, DH=1486;
 var mode='solid', mi=0, yaw=0.40, pitch=0.16, zoom=1, spin=true, showPanel=false, showImg=false;
-var showDesign=true, overlayDesign=false;
+var showDesign=true, overlayDesign=false, topoFocus=2, topoZoom=1;
 var IMGEL={};
 for (var k in IMG){ var im=new Image(); im.src=IMG[k]; IMGEL[k]=im; }
 
@@ -1087,6 +1091,8 @@ function updateHud(){
   else if(mode==='audit')h.textContent='复刻审计 · '+GEO.form_summary+'\n999 协议 '+GEO.eval_v1.status+' '+GEO.eval_v1.pass_n+'/'+GEO.eval_v1.check_n+' · 骨架审核 '+GEO.skeleton.verdict+' '+GEO.skeleton.pass_n+'/'+GEO.skeleton.check_n+' · 不得标复刻完成';
   else if(mode==='fusion')h.textContent='⑧ 融合互证 · '+GEO.fusion.verdict+' '+GEO.fusion.pass_n+'/'+GEO.fusion.check_n
     +'\n9999 协议 '+GEO.fusion.rate_pct+'% / '+GEO.fusion.target_pct+'% · 6 引擎 + 1 仲裁 · 球面 '+GEO.sphere.sphere.frames+' 帧投影';
+  else if(mode==='topology')h.textContent='⑩ 全器拓扑 · 三层拓扑 + A/B 版本比对'
+    +'\nN 切焦点 · 滚轮缩放 · '+GEO.topology.verdict+' '+GEO.topology.pass_n+'/'+GEO.topology.check_n;
   else if(mode==='handles')h.textContent='⑨ 手提把三款 · 原两款保留 + 自创款'
     +'\n新创款 '+(showDesign?'已开栏':'已隐藏')+'（B 切换）· ① 态 V 叠加预览 · 主网格不变';
   else if(mode==='handle')h.textContent='⑦ 莲花提梁 · 全局 '+GEO.handle_score.score_pct+'% / 冻结协议 '+GEO.eval_v1.status+' '+GEO.eval_v1.pass_n+'/'+GEO.eval_v1.check_n+'\n'+GEO.handle_strokes.count+' 笔 S/V/G/C 分类 · 几何贴合 '+GEO.handle_score.grid_score_pct+'% · 99.9% 未达不宣称';
@@ -1094,7 +1100,7 @@ function updateHud(){
 }
 function updateFoot(){
   document.getElementById('f1').textContent='自检 '+SC.ok+'/'+SC.total+' ｜ '+SC.V+' v / '+SC.F+' f / '+SC.E+' e ｜ 边界边 '+SC.BND+' ｜ 四边面 '+(SC.QUAD/SC.F*100).toFixed(1)+'%';
-  document.getElementById('f2').textContent='六相 '+MAT[mi].n+' ｜ 零外链 '+SC.ext+' ｜ '+GEO.form_summary+' ｜ 999 协议 '+GEO.eval_v1.status+' ｜ 骨架 '+GEO.skeleton.verdict+' ｜ 9999 '+GEO.fusion.verdict+' ｜ 球面 '+GEO.sphere.ext_verdict+' ｜ 帧回读 '+GEO.frame.verdict+' ｜ ⑨ 三款 '+(showDesign?'显示':'隐藏')
+  document.getElementById('f2').textContent='六相 '+MAT[mi].n+' ｜ 零外链 '+SC.ext+' ｜ '+GEO.form_summary+' ｜ 999 协议 '+GEO.eval_v1.status+' ｜ 骨架 '+GEO.skeleton.verdict+' ｜ 9999 '+GEO.fusion.verdict+' ｜ 球面 '+GEO.sphere.ext_verdict+' ｜ 帧回读 '+GEO.frame.verdict+' ｜ ⑩ 拓扑 '+GEO.topology.verdict+' ｜ ⑨ 三款 '+(showDesign?'显示':'隐藏')
     +(overlayDesign?' · 叠加预览':'')+' ｜ 不得标复刻完成';
 }
 
@@ -1575,6 +1581,35 @@ function drawDesignOverlay(){
   ctx.restore();
 }
 
+/* ---------- ⑩ 全器拓扑结构图（含用户给的图片 + 版本比对） ---------- */
+function drawTopology(){
+  var T=GEO.topology, C=GEO.topology.compare, GA=T.versionA.graph, GB=T.versionB.graph;
+  var pad=innerWidth<820?92:74, bot=46;
+  var im=IMGEL.topo;
+  var bw=W-24, bh=H-pad-bot-52;
+  if(im.complete && im.naturalWidth){
+    var sc=Math.min(bw/im.naturalWidth, bh/im.naturalHeight)*topoZoom;
+    var w=im.naturalWidth*sc, h=im.naturalHeight*sc;
+    ctx.drawImage(im, (W-w)/2, pad+44+(bh-h)/2, w, h);
+  }
+  var INK='#33322f', INK2='#78746b', ACC='#a8482f', GRN='#2f6f5e', BLUE='#3a607a';
+  ctx.fillStyle=INK;ctx.font='19px "WenQuanYi Micro Hei",serif';ctx.textAlign='left';
+  ctx.fillText('⑩ 全器拓扑结构 · 用户给的图片 + 三层拓扑 + A/B 版本比对',16,pad);
+  ctx.font='12px "WenQuanYi Micro Hei",serif';
+  var focus=['A 现行装配（乙 莲花拱提梁）','B 候选装配（丙 尚象棱提梁单独替换 ① ②）','A ↔ B 拓扑比对'][topoFocus];
+  ctx.fillStyle=[GRN,BLUE,ACC][topoFocus];
+  ctx.fillText('焦点 '+focus+' ｜ 拓扑 '+T.verdict+' '+T.pass_n+'/'+T.check_n
+    +' ｜ 图编辑距离 '+C.edit_distance+' ｜ cycle rank '+GA.cycle_rank+'→'+GB.cycle_rank
+    +' ｜ Δχ '+C.delta.chi+' ｜ N 切焦点 · 滚轮缩放',16,pad+22);
+  ctx.fillStyle=INK2;
+  ctx.fillText('T1 网格 '+T.versionA.V+'/'+T.versionB.V+' v ｜ T2 接口 '+GA.edges.length+'/'+GB.edges.length
+    +' ｜ T3 转录 '+T.T3.n_strokes+' 笔（叠加层不进网格）｜ 1-WL 同构 '+C.wl_isomorphic,16,pad+38);
+  ctx.fillStyle=ACC;ctx.font='12px "WenQuanYi Micro Hei",serif';ctx.textAlign='right';
+  ctx.fillText('B 版三角环 → cycle rank 0→1 · 如实留 FAIL',W-16,H-bot-12);
+  ctx.textAlign='left';ctx.fillStyle=INK2;
+  ctx.fillText('拓扑比对只证结构关系，不证形制正确、不替代像素级贴合 ｜ H1–H9 未解锁 · 不得标复刻完成',16,H-bot-12);
+}
+
 /* ---------- 交互 ---------- */
 function setMode(m){
   mode=m;
@@ -1582,8 +1617,8 @@ function setMode(m){
   document.body.classList.toggle('dark',m==='wire');
   showImg=(m==='back');
   document.getElementById('bP').classList.toggle('on',showImg);
-  document.getElementById('insc').style.display=(m==='views'||m==='back'||m==='spout'||m==='audit'||m==='handle'||m==='fusion'||m==='handles')?'none':'block';
-  document.getElementById('hud').style.display=(m==='spout'||m==='audit'||m==='handle'||m==='fusion'||m==='handles')?'none':'block';
+  document.getElementById('insc').style.display=(m==='views'||m==='back'||m==='spout'||m==='audit'||m==='handle'||m==='fusion'||m==='handles'||m==='topology')?'none':'block';
+  document.getElementById('hud').style.display=(m==='spout'||m==='audit'||m==='handle'||m==='fusion'||m==='handles'||m==='topology')?'none':'block';
   var ap=document.getElementById('audit');
   ap.classList.toggle('off',m!=='audit');
   if(m==='audit')ap.innerHTML=auditHTML();
@@ -1611,7 +1646,9 @@ addEventListener('pointermove',function(e){
   yaw-=(e.clientX-px)*0.006;pitch=Math.max(-0.5,Math.min(0.72,pitch+(e.clientY-py)*0.004));
   px=e.clientX;py=e.clientY;
 });
-cvs.addEventListener('wheel',function(e){e.preventDefault();zoom=Math.max(.6,Math.min(2.6,zoom*(e.deltaY>0?1.07:.93)));},{passive:false});
+cvs.addEventListener('wheel',function(e){e.preventDefault();
+  if(mode==='topology')topoZoom=Math.max(.7,Math.min(3.2,topoZoom*(e.deltaY>0?.93:1.07)));
+  else zoom=Math.max(.6,Math.min(2.6,zoom*(e.deltaY>0?1.07:.93)));},{passive:false});
 cvs.addEventListener('touchstart',function(e){if(e.touches.length===2){pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);drag=false;}},{passive:true});
 cvs.addEventListener('touchmove',function(e){if(e.touches.length===2&&pinch){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoom=Math.max(.6,Math.min(2.6,zoom*(pinch/d)));pinch=d;e.preventDefault();}},{passive:false});
 cvs.addEventListener('touchend',function(){pinch=0;},{passive:true});
@@ -1638,7 +1675,7 @@ layout();SC=selfcheck();updatePanel();updateHud();updateFoot();setMode('solid');
   if((mode==='solid'||mode==='wire'||mode==='spout')&&spin)yaw+=0.0032;
   if(mode==='solid'){drawSolid();if(overlayDesign)drawDesignOverlay();}else if(mode==='wire')drawWire();else if(mode==='spout')drawSpout();
   else if(mode==='handle')drawHandle();else if(mode==='fusion')drawFusion();
-  else if(mode==='handles')drawHandles();
+  else if(mode==='handles')drawHandles();else if(mode==='topology')drawTopology();
   else if(mode==='audit')drawViews(false);else drawViews(mode==='back');
 })();
 </script>

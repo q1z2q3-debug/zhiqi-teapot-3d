@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""四张参考图 ↔ 本轮新版：形制差别对照板 + 壶嘴详图 + 九态预览。"""
+"""四张参考图 ↔ 本轮新版：形制差别对照板 + 壶嘴详图 + 十态预览。"""
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -16,7 +16,7 @@ NEW_PNG   = str(ASSETS / "般若自在烧壶_拓扑线框三视图.png")
 SHOT_DIR  = str(SHOTS)
 OUT_CMP   = str(ASSETS / "般若自在烧壶_形制差别对照板.png")
 OUT_SPOUT = str(ASSETS / "般若自在烧壶_壶嘴交界详图.png")
-OUT_FIVE  = str(ASSETS / "般若自在烧壶_九态预览.png")
+OUT_FIVE  = str(ASSETS / "般若自在烧壶_十态预览.png")
 
 BG = (248, 245, 236); INK = (51, 50, 47); INK2 = (120, 118, 112)
 LINE = (214, 208, 194); ACC = (168, 72, 48); GREEN = (58, 110, 92)
@@ -102,11 +102,11 @@ sp = load(SHOT_DIR + "/shot_spout.png").crop((0, 58, 1440, 862))
 sp.save(OUT_SPOUT, "PNG")
 print("SPOUT", OUT_SPOUT, sp.size)
 
-# ===================== 3) 九态预览 =====================
+# ===================== 3) 十态预览 =====================
 items = [("solid", "① 三维实体"), ("wire", "② 拓扑线框"), ("views", "③ 正交三视"),
          ("back", "④ 反投影校验"), ("spout", "⑤ 壶嘴交界"), ("audit", "⑥ 复刻审计"),
          ("handle", "⑦ 莲花提梁"), ("fusion", "⑧ 融合互证"),
-         ("handles", "⑨ 手提把三款")]
+         ("handles", "⑨ 手提把三款"), ("topology", "⑩ 全器拓扑")]
 CW, CH = 720, 430
 out = Image.new("RGB", (CW*2, CH*6), BG)
 d2 = ImageDraw.Draw(out)
@@ -122,6 +122,8 @@ x, y = 0, 5*CH
 d2.rectangle([x, y, x+CW*2, y+CH], fill=BG)
 d2.text((x+30, y+36), "v1.1 · 四图形制校准 + 专家方案升级", font=f(22), fill=INK, anchor="lm")
 lines = [
+    "⑩ 全器拓扑：用户给的图41/图40 + 三层拓扑 + A/B 比对",
+    "  拓扑 PARTIAL 13/14 · 图编辑距离 7 · cycle rank 0→1",
     "⑨ 手提把三款：原两款保留 + 自创款可隐藏",
     "  自创「尚象棱提梁」正 8 边截面 / 8 段折拱 / 平握段",
     "宽高比 1.000 → 1.296（原稿 1.297）",

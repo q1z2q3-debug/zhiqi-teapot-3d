@@ -2,7 +2,7 @@
 """借上游 `cases/registry.json` 的「唯一数据源」口径，为本仓建构建链登记册。
 
 新增一步 = 加一条记录 + 落文件，不改页面生成器；闸门据本册立判据。
-输出 assets/chain_registry.json，含 24 步链、协议、产物 SHA-256、账本、判据徽标。
+输出 assets/chain_registry.json，含 28 步链、协议、产物 SHA-256、账本、判据徽标。
 """
 import json, os, sys, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -34,10 +34,12 @@ STEPS = [
     ("core_checks.py", "内核契约（顶点重算）", "几何账", "core_checks.json"),
     ("ornament_v21.py", "纹饰缩比 / 对称居中观测（对比上一版）", "观测 extension", "ornament_v21.json"),
     ("design_handle.py", "自创第三款手提把（尚象棱提梁）", "设计层 D", "design_handle.json"),
-    ("build_html.py", "单文件 3D HTML（九态）", "交付层", "般若自在烧壶_拓扑线框三视图与3D.html"),
-    ("verify.js", "运行时自检 + 九态截图", "交付层", None),
+    ("topology_graph.py", "全器拓扑结构抽取 + A/B 版本比对", "拓扑层", "topology_graph.json"),
+    ("make_topology_image.py", "全器拓扑结构图（含用户给的图片）", "交付层", "般若自在烧壶_全器拓扑结构图.png"),
+    ("build_html.py", "单文件 3D HTML（十态）", "交付层", "般若自在烧壶_拓扑线框三视图与3D.html"),
+    ("verify.js", "运行时自检 + 十态截图", "交付层", None),
     ("verify2.js", "OBJ / 六相 / 移动端", "交付层", None),
-    ("make_compare.py", "对照板 / 详图 / 九态预览", "交付层", "般若自在烧壶_九态预览.png"),
+    ("make_compare.py", "对照板 / 详图 / 十态预览", "交付层", "般若自在烧壶_十态预览.png"),
     ("gate_local.py", "发布前总闸门", "协议层", "gate_v20.json"),
 ]
 
