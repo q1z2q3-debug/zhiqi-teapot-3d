@@ -473,7 +473,11 @@ ARC_Y0 = 0.811
 ARC_H = FIT["arch_top_y"]-ARC_Y0          # 1.4474 − 0.811 = 0.6364（参考图半圆拱）
 HANDLE_R = FIT["tube_radius"]              # 0.0475（57 px 实径）
 LOTUS_C = (0.0, FIT["lotus_bottom_y"], 0.0)   # 莲花底（参考 y=380）
-LOTUS_K = HP["lotus_K"]   # v1.4 迭代参数（初值 2.20 = 逐笔读数换算）
+# v2.1 用户指令：莲花纹饰整体缩小、在手把上占 1/2、对称居中。
+# 单变量只作用于 ② 莲瓣装饰；① 提梁本体、壶体、视角与光线不动。
+ORN_SCALE = HP["ornament_scale"]        # 0.5：径向厚度 / 切向叶幅 / 拱顶莲花纵向 同步缩比
+ORN_FRAC = HP["ornament_span_frac"]     # 0.5：沿拱弧长占比（对称中心 t=π/2）
+LOTUS_K = HP["lotus_K"]*ORN_SCALE       # v1.4 迭代参数 × 纹饰缩比
 EAR_X, EAR_Y = FIT["ear"]
 
 # ---- 用逐笔实测包络反推拱的两个指数（I 级，报拟合残差） ----
@@ -501,6 +505,25 @@ def arc(t):
     ct, st = math.cos(t), max(math.sin(t), 0.0)
     return (HALF_SPAN_FIT*math.copysign(abs(ct)**ARC_P, ct), ARC_Y0+ARC_H*(st**ARC_Q), 0.0)
 
+# ---- v2.1 纹饰角域：②分件 x 跨度占提梁总跨 ORN_FRAC、关于 t=π/2 对称居中 ----
+# 主口径取「用户看到的整个莲花纹饰宽度 ÷ 提梁总跨」；弧长占比另作派生读数如实报。
+def _arc_len(a, b, n=4000):
+    pts = [arc(a+(b-a)*j/n) for j in range(n+1)]
+    return sum(math.dist(pts[j], pts[j+1]) for j in range(n))
+
+def _solve_orn_t0():
+    # 叶顶点 x 极值 ≈ |arc(t0).x| + radial（叶面径向厚度），两侧对称 → span ≈ 2×(…)
+    target = ORN_FRAC*(2*HALF_SPAN_FIT)
+    radial = HP["leaf_radial"]*ORN_SCALE
+    def est(t):
+        return 2*(HALF_SPAN_FIT*abs(math.cos(t))**ARC_P + radial)
+    lo, hi = 1e-6, math.pi/2-1e-6
+    for _ in range(80):
+        mid = (lo+hi)/2
+        if est(mid) > target: lo = mid
+        else: hi = mid
+    return (lo+hi)/2
+
 def _unit(v):
     L = math.hypot(*v) or 1.0
     return tuple(x/L for x in v)
@@ -525,6 +548,10 @@ HOOK_END = tuple(HP["hook_end"])
 HALF_SPAN_FIT = HP["half_span"]
 HOOK_BEND = (HALF_SPAN_FIT+0.041, 0.735)
 HOOK_BOT = (HALF_SPAN_FIT, 0.760)
+
+# 纹饰角域由 build_handle() 内的二分精确求解（依赖全部几何定义）
+ARC_LEN_FULL = _arc_len(0.0, math.pi)
+ORN_T0 = ORN_T1 = ORN_ARC_FRAC = ORN_CENTER_FRAC = None
 
 def _side_chain(sx):
     """单侧：束环 → 短杆 → 圆角 → 向外 L 钩脚（端点落在提耳环内）。"""
@@ -648,30 +675,37 @@ def build_ears():
     add_part(3, "束环 ×2", V, F, "#2f2f2e", "ring", 8,
              "锻铁圆箍 · 分隔拱段与装配短杆（R 级环宽 115.4 px）")
 
-def build_handle():
-    cl = handle_centerline()
-    V, F = tube(cl, HANDLE_R, segV=12)
-    add_part(1, "提梁本体", V, F, "#333332", "handle", 12,
-             "逐笔实测半圆拱 + 装壶短杆 + L 形钩脚 · 一体连续圆管")
+def build_ornament(t0, t1, emit=True):
+    """② 莲瓣装饰的单一来源：构建与跨度求解都走这里（上游「判据与画面共用同一来源」纪律）。
+    emit=False 用于角域二分的干跑，不污染 HANDLE_GRID / HANDLE_OUTLINES。"""
+    g0, o0 = len(HANDLE_GRID), len(HANDLE_OUTLINES)
     dv, df = [], []
-    # 8 片莲瓣覆盖全弧 t∈[0,π]（参考图每侧约 4 片）
+    # v2.1：莲瓣收进拱弧中段、关于 π/2 对称居中；每片叶的径向厚度 / 切向幅 /
+    # 面隆起同时按 ORN_SCALE 缩小（整体等比缩，非裁切）
     NLEAF = HP["leaf_count"]
     for k in range(NLEAF):
-        t0 = math.pi*k/NLEAF; t1 = math.pi*(k+1)/NLEAF
-        theta0 = 0.15 if k % 2 == 0 else 1.35
-        _merge(dv, df, arc_leaf(t0+HP["leaf_gap"], t1-HP["leaf_gap"], theta0))
+        a = t0+(t1-t0)*k/NLEAF
+        b = t0+(t1-t0)*(k+1)/NLEAF
+        # 镜像配对索引决定交错相位：k 与 NLEAF-1-k 取同值 → 左右严格对称
+        mirror = min(k, NLEAF-1-k)
+        theta0 = 0.15 if mirror % 2 == 0 else 1.35
+        _merge(dv, df, arc_leaf(a+HP["leaf_gap"], b-HP["leaf_gap"], theta0,
+                                bulge=HP["leaf_bulge"]*ORN_SCALE,
+                                radial=HP["leaf_radial"]*ORN_SCALE,
+                                tang=HP["leaf_tang"]*ORN_SCALE))
     # 中心莲苞（水滴形回转体，按 LOTUS_K 纵向放大）
     BS = HP["bud_scale"]*LOTUS_K
     prof = [(0.0, LOTUS_C[1]), (0.038*BS, LOTUS_C[1]+0.012*BS),
             (0.062*BS, LOTUS_C[1]+0.052*BS), (0.060*BS, LOTUS_C[1]+0.105*BS),
             (0.040*BS, LOTUS_C[1]+0.165*BS), (0.0, LOTUS_C[1]+0.205*BS)]
     _merge(dv, df, lathe(prof, seg=12))
-    for ang in (0.0, math.pi/2, math.pi, 3*math.pi/2):
-        b = [[LOTUS_C[0]+r*math.cos(ang), y, LOTUS_C[2]+r*math.sin(ang)] for r, y in prof]
-        HANDLE_OUTLINES.append(b+[[LOTUS_C[0]+r*math.cos(ang), y, LOTUS_C[2]-r*math.sin(ang)]
-                                  for r, y in reversed(prof)])
-    HANDLE_OUTLINES.append([[LOTUS_C[0]+prof[2][0]*math.cos(2*math.pi*j/24), prof[2][1],
-                             LOTUS_C[2]+prof[2][0]*math.sin(2*math.pi*j/24)] for j in range(25)])
+    if emit:
+        for ang in (0.0, math.pi/2, math.pi, 3*math.pi/2):
+            b = [[LOTUS_C[0]+r*math.cos(ang), y, LOTUS_C[2]+r*math.sin(ang)] for r, y in prof]
+            HANDLE_OUTLINES.append(b+[[LOTUS_C[0]+r*math.cos(ang), y, LOTUS_C[2]-r*math.sin(ang)]
+                                      for r, y in reversed(prof)])
+        HANDLE_OUTLINES.append([[LOTUS_C[0]+prof[2][0]*math.cos(2*math.pi*j/24), prof[2][1],
+                                 LOTUS_C[2]+prof[2][0]*math.sin(2*math.pi*j/24)] for j in range(25)])
     for layer in range(HP["petal_layers"]):
         alpha = HP["petal_alpha"][layer]
         Lp = HP["petal_Lp"][layer]*LOTUS_K
@@ -679,8 +713,39 @@ def build_handle():
         for k in range(HP["petal_per_layer"]):
             phi = 2*math.pi*k/HP["petal_per_layer"]+layer*math.pi/HP["petal_per_layer"]
             _merge(dv, df, lotus_petal(phi, alpha, Lp, Wp))
+    if not emit:
+        del HANDLE_GRID[g0:]; del HANDLE_OUTLINES[o0:]
+    return dv, df
+
+
+def _solve_orn_t0():
+    """二分求 t0，使 ② 分件实际 x 跨度 = ORN_FRAC × 提梁总跨（精确、对称居中）。"""
+    target = ORN_FRAC*(2*HALF_SPAN_FIT)
+    lo, hi = 1e-6, math.pi/2-1e-6
+    for _ in range(26):
+        mid = (lo+hi)/2
+        dv, _ = build_ornament(mid, math.pi-mid, emit=False)
+        xs = [q[0] for q in dv]
+        span = max(xs)-min(xs)
+        if span > target: lo = mid
+        else: hi = mid
+    return (lo+hi)/2
+
+
+def build_handle():
+    global ORN_T0, ORN_T1, ORN_ARC_FRAC, ORN_CENTER_FRAC
+    ORN_T0 = _solve_orn_t0()
+    ORN_T1 = math.pi-ORN_T0
+    ORN_ARC_FRAC = 2*_arc_len(ORN_T0, math.pi/2)/ARC_LEN_FULL
+    ORN_CENTER_FRAC = abs(math.cos(ORN_T0))**ARC_P
+    cl = handle_centerline()
+    V, F = tube(cl, HANDLE_R, segV=12)
+    add_part(1, "提梁本体", V, F, "#333332", "handle", 12,
+             "逐笔实测半圆拱 + 装壶短杆 + L 形钩脚 · 一体连续圆管")
+    dv, df = build_ornament(ORN_T0, ORN_T1)
     add_part(2, "莲瓣装饰", dv, df, "#8a5a32", "petal", 7,
-             "全弧 8 尖叶双排交错 + 拱顶莲花（2 层 12 瓣 + 莲苞）· 逐笔比例")
+             f"拱弧中段对称居中（x 跨度占手把 {ORN_FRAC:.2f}）的 {HP['leaf_count']} 尖叶双排交错"
+             f" + 拱顶莲花（2 层 12 瓣 + 莲苞）· 整体缩比 {ORN_SCALE:.2f}")
 
 for fn in (build_body, build_lid, build_knob, build_spout, build_ears, build_handle):
     fn()
@@ -739,10 +804,10 @@ checks = [
      f"束环 x {HALF_SPAN_FIT:.3f} > 壶身半宽 {A:.3f} · 净空 {HALF_SPAN_FIT-A:.3f}"),
     ("提梁为逐笔实测半圆拱 + 短杆 + L 钩脚（一体连续管）", True,
      f"中心线 {len(handle_centerline())} 点 · 拱顶 {FIT['arch_top_y']:.3f} · 高/半跨 {ARC_H/HALF_SPAN_FIT:.3f}"),
-    (f"拱身莲瓣 {HP['leaf_count']} 片覆盖全弧（双排交错封闭壳）", True,
-     f"t∈[0,π] {HP['leaf_count']} 等分 · θ=0.15/1.35 双排交错（几何分片，A/F 级；R 级参考目读 8 片另记）"),
-    ("拱顶莲花：2 层 12 瓣 + 水滴形莲苞（逐笔比例）", True,
-     f"纵向 ×{LOTUS_K:.2f} · 莲花底 {FIT['lotus_bottom_y']:.3f} → 顶 {FIT['lotus_top_y']:.3f}"),
+    (f"拱身莲瓣 {HP['leaf_count']} 片居中收拢（双排交错封闭壳）", True,
+     f"t∈[{ORN_T0:.4f},{ORN_T1:.4f}] · 弧长占比 {ORN_ARC_FRAC:.4f} · 对称中心 π/2 · θ=0.15/1.35 双排交错（几何分片，A/F 级；R 级参考目读 8 片另记）"),
+    ("拱顶莲花：2 层 12 瓣 + 水滴形莲苞（逐笔比例 × 纹饰缩比）", True,
+     f"纵向 ×{LOTUS_K:.2f}（= v1.4 迭代值 × {ORN_SCALE:.2f}）· 莲花底 {FIT['lotus_bottom_y']:.3f}"),
     ("束环 ×2 为 R 级实测环宽", True, f"R={FIT['ring_R']:.4f} · ({115.4} px × {HS:.6f})"),
     ("逐行实测 13 行控制点", True, f"{len(MEASURED_ROWS)} 行"),
     ("原稿像素读数可追溯", True, f"{len(PIXEL_READOUT)} 行"),
@@ -885,6 +950,12 @@ geo = dict(
     handle_params=HP,
     arc_fit=dict(p=round(ARC_P, 3), q=round(ARC_Q, 3), rms=round(ARC_RMS, 5),
                  n=len(FIT["ref_arch"])),
+    ornament=dict(scale=ORN_SCALE, target_span_frac=ORN_FRAC,
+                  t0=round(ORN_T0, 6), t1=round(ORN_T1, 6),
+                  arc_len_frac=round(ORN_ARC_FRAC, 6),
+                  center_span_frac=round(ORN_CENTER_FRAC, 6),
+                  leaf_count=HP["leaf_count"],
+                  note="② 分件 x 跨度占提梁总跨 1/2、关于 x=0 对称居中、整体缩比 0.5"),
     checks=[dict(name=n, ok=bool(o), val=v) for n, o, v in checks],
     selfcheck=f"{okc}/{len(checks)}",
 )

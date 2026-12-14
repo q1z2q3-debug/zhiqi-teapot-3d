@@ -2,21 +2,21 @@
  "protocol": "evaluation-spec-v2",
  "status": "FROZEN",
  "parent": "evaluation-spec-v1",
- "parent_sha256": "f0902d416b5f56526ccbf6b49dc4e85f0ffacacdb7951060a9e6ea130f83da6d",
+ "parent_sha256": "5dd88e58e89c5a440293052f6a5018dfb9369c3635902d3dfa748acfd0a80fb6",
  "note": "9999 = 四个九 99.99% 融合互证协议通过率（每万受检原子特征 ≤1 违例）；不是几何复刻度，不得与 99/999 分数合并或继承",
  "inputs": {
   "sha256": {
-   "geom": "c898cd35f38fedb18b202b3be243c8f8e78ba1b8aee983ebd570e646c9ca6691",
+   "geom": "053ebcf7ce437b9516fcc07d4c99b01ce62f4f0e36928a13a563de882c6caaa7",
    "handle_strokes": "108404cfe012ea2ca2ae36f97a0c7bea62e46302d86ad3cff0bfc87945b21683",
-   "handle_params": "713134d3fb243932d372b2f1039706b71a7b800bb05b194a63d9fe142cddc60c",
+   "handle_params": "ed4affcd118c2b12326313cf9bf9bd1ce09fc3ec250a0f7aa8fb5d2b7f1bb3f5",
    "handle_measure": "35f18cff754ee0c483f4aa2c852de37ce7724b10b61c06da9ce372d218278e24",
    "calibration": "827d0484cc5ea01d5b057c0ac7bc17b017da32195f0f4263c0ae9a401aed658d",
-   "audit": "be683c659cf09b92950cd1e701a2a81eb4d9b5b50c394f8657d6eff03cdf1e7e",
+   "audit": "c5de7b28d8353fefcc072132a294fefec7877ee4f558ed65a30dfbe34fb37db3",
    "eval_v1": "be9022770ec14e981a191280e2d5003ee1aae2d798c79dc5b018dc1a44b5fd52",
-   "geom_decomp": "f1a034caf307d93961f915289b33ee33e3e26e7d36f1b2e7d1e8e5806258d42e",
-   "skeleton_audit": "e66a1318a9aee7aa8c7454d7241d1763ee4d299f1b183d8517205ae2aced442e",
+   "geom_decomp": "d0fbed504c6cf82236e88c003934c7b88a4d54e72257d61f01a4f02bf49c39e0",
+   "skeleton_audit": "5d7406de431e3b87e43532da66e4b48c087f0000c3071f1c95abc513baba86cd",
    "stroke_ledger": "efeaab8facce8287a9db1d087628b6b5ff5499f57ee7203716d7ae82de327d57",
-   "spec_v1": "f0902d416b5f56526ccbf6b49dc4e85f0ffacacdb7951060a9e6ea130f83da6d"
+   "spec_v1": "5dd88e58e89c5a440293052f6a5018dfb9369c3635902d3dfa748acfd0a80fb6"
   }
  },
  "engines": {

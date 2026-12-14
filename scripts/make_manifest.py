@@ -47,7 +47,7 @@ def main():
     for r in rows:
         k = r["kind"]; by_kind[k] = by_kind.get(k, [0, 0]); by_kind[k][0] += 1; by_kind[k][1] += r["bytes"]
     man = dict(
-        project="zhiqi-teapot-3d", version="v2.0",
+        project="zhiqi-teapot-3d", version="v2.1",
         note="全量同步清单；文件级 SHA-256，任何改动都会改变对应哈希。"
              "自指文件（清单 / sync_manifest.json / gate_v20.json）除外，避免发布前闸门循环",
         generated_by="scripts/make_manifest.py",
@@ -63,7 +63,7 @@ def main():
     )
     json.dump(man, open(OUT_JSON, "w"), ensure_ascii=False, separators=(",", ":"))
 
-    L = ["# 全量同步清单（v2.0）", "",
+    L = ["# 全量同步清单（v2.1）", "",
          "> 由 `scripts/make_manifest.py` 生成；文件级 SHA-256 供第三方核对完整性。",
          f"> 共 **{len(rows)}** 个文件、**{total/1024/1024:.2f} MB**。", "",
          "## 分类汇总", "", "| 类别 | 文件数 | 字节 |", "| --- | --- | --- |"]
@@ -76,7 +76,7 @@ def main():
     for r in rows:
         L.append(f"| `{r['path']}` | {r['bytes']} | `{r['sha256'][:16]}…` | {r['kind']} |")
     L += ["", "## 复现", "",
-          "```bash", "python scripts/make_manifest.py   # 24. 重算全量清单", "git status --short               # 应为空（清单自洽）", "```", "",
+          "```bash", "python scripts/make_manifest.py   # 25. 重算全量清单", "git status --short               # 应为空（清单自洽）", "```", "",
           "完整哈希见 `assets/sync_manifest.json`。", ""]
     open(OUT_MD, "w", encoding="utf-8").write("\n".join(L))
     print("MANIFEST", OUT_MD, os.path.getsize(OUT_MD), "bytes ·", len(rows), "files ·",

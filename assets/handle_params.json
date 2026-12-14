@@ -1,6 +1,6 @@
 {
- "version": "v1.4-iter",
- "note": "莲花/莲瓣逐笔复刻迭代参数；由 optimize_handle.py 坐标下降搜索，初值来自 v1.3",
+ "version": "v2.1-ornament",
+ "note": "莲花/莲瓣逐笔复刻迭代参数；由 optimize_handle.py 坐标下降搜索，初值来自 v1.3；v2.1 追加纹饰缩比/跨度参数，单变量只改②莲瓣装饰，①提梁本体与壶体不动",
  "leaf_radial": 0.12793,
  "leaf_bulge": 0.00657,
  "leaf_tang": 2.8,
@@ -30,5 +30,9 @@
   0.69,
   0.787
  ],
- "half_span": 0.667
+ "half_span": 0.667,
+ "ornament_scale": 0.5,
+ "ornament_span_frac": 0.5,
+ "ornament_center_t": "pi/2",
+ "ornament_note": "用户指令：整个莲花纹饰缩小、在手把上占 1/2、对称居中。"
 }

@@ -32,6 +32,7 @@ STEPS = [
     ("frame_readback.js", "渲染帧回读 + 判据体检", "观测通道", "frame_readback.json"),
     ("build_registry.py", "构建链登记册", "协议层", "chain_registry.json"),
     ("core_checks.py", "内核契约（顶点重算）", "几何账", "core_checks.json"),
+    ("ornament_v21.py", "纹饰缩比 / 对称居中观测（对比上一版）", "观测 extension", "ornament_v21.json"),
     ("build_html.py", "单文件 3D HTML（八态）", "交付层", "般若自在烧壶_拓扑线框三视图与3D.html"),
     ("verify.js", "运行时自检 + 八态截图", "交付层", None),
     ("verify2.js", "OBJ / 六相 / 移动端", "交付层", None),

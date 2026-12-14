@@ -31,6 +31,7 @@ SPH = json.load(open(str(ASSETS / "sphere_v19.json")))
 FRB = json.load(open(str(ASSETS / "frame_readback.json")))
 CORE = json.load(open(str(ASSETS / "core_checks.json")))
 REG = json.load(open(str(ASSETS / "chain_registry.json")))
+ORN = json.load(open(str(ASSETS / "ornament_v21.json")))
 C = CALIB["calibration"]
 geo["audit"] = AUDIT
 geo["calib"] = dict(
@@ -141,6 +142,7 @@ geo["fusion"] = FUS
 geo["sphere"] = SPH
 geo["frame"] = FRB
 geo["core"] = CORE
+geo["ornament"] = ORN
 geo["registry"] = dict(schema=REG["schema"], note=REG["note"], upstream=REG["upstream"],
                        steps=len(REG["steps"]), protocols=[p["name"] for p in REG["protocols"]],
                        badges=REG["badges"], gate=REG["gate"])
@@ -981,6 +983,30 @@ function auditHTML(){
   s+='</table><div class="note"><b>构建链登记册</b>：'+RG.steps+' 步 · 协议 '
     +RG.protocols.join(' / ')+' · 徽标 '+Object.keys(RG.badges).length+' 项 ｜ '+RG.gate
     +'。<br>'+CO.note+'。<br>'+FB.honest.note+'</div>';
+  var OR=GEO.ornament;
+  s+='<h3>五之戊、莲花纹饰缩比与对称居中（v2.1 · 用户指令）</h3>';
+  s+='<div class="note"><b>'+OR.verdict+' '+OR.pass_n+'/'+OR.check_n+'</b> ｜ '+OR.user_request
+    +'。<br>'+OR.discipline+'。</div>';
+  s+='<table><tr><th>口径</th><th>上一版（占满）</th><th>本版</th></tr>';
+  s+='<tr><td>② 纹饰 x 跨度</td><td>'+OR.before.x_span+'</td><td>'+OR.after.x_span+'</td></tr>';
+  s+='<tr><td>占提梁总跨 '+OR.calib.handle_total_span+'</td><td>'
+    +(OR.before.x_span/OR.calib.handle_total_span).toFixed(4)+'</td><td>'
+    +(OR.after.x_span/OR.calib.handle_total_span).toFixed(4)+'</td></tr>';
+  s+='<tr><td>y 跨度</td><td>'+OR.before.y_span+'</td><td>'+OR.after.y_span+'</td></tr>';
+  s+='<tr><td>包围盒体积</td><td>'+OR.before.bbox_volume+'</td><td>'+OR.after.bbox_volume+'</td></tr>';
+  s+='<tr><td>左右镜像 Hausdorff</td><td>'+OR.before.mirror_hausdorff+'</td><td>'
+    +OR.after.mirror_hausdorff+'</td></tr>';
+  s+='</table><div class="note">变化：x 跨度 '+OR.delta.x_span_pct+'% · y 跨度 '
+    +OR.delta.y_span_pct+'% · 包围盒体积 '+OR.delta.bbox_volume_pct+'%。'
+    +'弧长占比 '+OR.calib.arc_len_frac+' · 叶中心跨度占比 '+OR.calib.center_span_frac
+    +'（'+OR.calib.note+'）。</div>';
+  s+='<table><tr><th>观测判据</th><th>实测</th><th>结论</th></tr>';
+  for(var z6=0;z6<OR.checks.length;z6++){
+    var W6=OR.checks[z6];
+    s+='<tr><td>'+W6.name+'</td><td>'+String(W6.measured).replace(/</g,'‹')+'</td><td>'
+      +gt(W6.pass_?'PASS':'FAIL')+'</td></tr>';
+  }
+  s+='</table><div class="note">'+OR.honest.note+'。上一版网格另存 archive（不销毁、不判成已完成）。</div>';
   s+='<h3>六、硬边界 H1–H9（不可突破，原样外显）</h3><div class="hb">';
   for(var b=0;b<HB.length;b++){var h=HB[b];s+='<div><b>'+h.id+' '+h.name+'</b> — '+h.desc+'</div>';}
   s+='</div><div class="note">本页数据由 scripts/calibrate.py 与 scripts/audit.py 离线真算后内联，页面只读展示，不进渲染循环。'
@@ -1225,7 +1251,7 @@ function drawHandle(){
       ['  双向 Chamfer @3px（'+SC4.tau_px+' px 线宽）', SC4.ref_to_stroke_pct+'% / '+SC4.stroke_to_ref_pct+'%', '#78746b'],
       ['  逐笔矢量：'+SC4.stroke_count+' 笔 / '+SC4.stroke_total_len_px+' px', 'p95 '+SC4.p95_ref_to_stroke_px+' / '+SC4.p95_stroke_to_ref_px+' px', '#78746b'],
       ['几何网格贴合度（形制层 · 另记）', SC4.grid_score_pct+'%', '#a8482f'],
-      ['  迭代轮数 / 最优', IT.rounds+' / '+IT.best+'%', '#78746b'],
+      ['  v1.4 迭代轮数 / 当时最优', IT.rounds+' / '+IT.best+'%', '#78746b'],
       ['装壶适配达标率（F 级 · S='+FT.scale_unit_per_px.toFixed(8)+'）', AD.rate_pct+'%', '#2f6f5b'],
       ['冻结协议 evaluation-spec-v1', GEO.eval_v1.status+' '+GEO.eval_v1.pass_n+'/'+GEO.eval_v1.check_n, '#a8482f'],
       ['  分集 dev / blind（旧 100% 为聚合口径）', GEO.eval_v1.dev.P+'% / '+GEO.eval_v1.blind.P+'%', '#a8482f'],
@@ -1371,6 +1397,9 @@ function drawFusion(){
   ctx.fillStyle=INK;
   ctx.fillText('跨仓互补：帧回读 '+GEO.frame.verdict+' '+GEO.frame.pass_n+'/'+GEO.frame.check_n
     +' · 内核契约 '+GEO.core.verdict+' · 登记册 '+GEO.registry.steps+' 步',x0,y4+78);
+  ctx.fillStyle=INK;
+  ctx.fillText('纹饰 v2.1：② 跨度 '+GEO.ornament.after.x_span+' / 手把 '
+    +(2*GEO.handle_params.half_span).toFixed(3)+' = 0.500 · 对称居中 · 缩比 0.5',x0,y4+98);
   ctx.fillStyle=GRN;
   ctx.fillText('球面升维 '+GEO.sphere.sphere.frames+' 帧 · '+GEO.sphere.ext_verdict+' '
     +GEO.sphere.ext_pass+'/'+GEO.sphere.ext_total+' ｜ 扰动候选 3/3 否决（单调假设被反例证伪）',x0,y4+58);

@@ -152,7 +152,8 @@ const OUT = path.join(ROOT, 'assets', 'frame_readback.json');
     verdict: pass === checks.length ? 'PASS' : 'PARTIAL',
     errors: errs,
     honest: { label: '不得标复刻完成',
-              note: '观测通道健康 ≠ 形制正确。9999 仍 PARTIAL 33/44、球面 extension PARTIAL 5/7、' +
+              note: '观测通道健康 ≠ 形制正确。9999 协议与球面 extension 均尚未达标' +
+                    '（当前读数以 fusion_v2.json / sphere_v19.json 为准，不写死历史分数）；' +
                     '几何 99.9% 仍不可达，H1–H9 未解锁；本版不改写任何既有分数。' }
   };
   fs.writeFileSync(OUT, JSON.stringify(out));
