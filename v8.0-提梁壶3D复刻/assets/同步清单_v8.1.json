@@ -1,8 +1,8 @@
 {
   "project": "提梁壶3D复刻 v8.1",
   "generated_by": "tools/engines/_borrowed/manifest.py",
-  "file_count": 420,
-  "total_bytes": 163100717,
+  "file_count": 426,
+  "total_bytes": 165037697,
   "files": [
     {
       "path": "README.md",
@@ -156,6 +156,11 @@
     },
     {
       "path": "archive/提梁壶3D复刻_v8.0_技能借鉴前.html",
+      "bytes": 1098005,
+      "sha256": "f01dc7ce26a32bdd80d4e375e7ac6ee0538c8ae727647e5df844b53200b721c9"
+    },
+    {
+      "path": "archive/提梁壶3D复刻_v8.1_拓扑线描前.html",
       "bytes": 1098005,
       "sha256": "f01dc7ce26a32bdd80d4e375e7ac6ee0538c8ae727647e5df844b53200b721c9"
     },
@@ -521,8 +526,8 @@
     },
     {
       "path": "assets/多维互证引擎.json",
-      "bytes": 154140,
-      "sha256": "21aa2e7dc9c8477e1a3b91f012fdd7cb5b1c41ac20c4849691e5ed6a134c8d23"
+      "bytes": 154163,
+      "sha256": "95709c81f96faf5d08fa676dfd0d52d368e913f2a4f9cfbfce28b38c339ec54b"
     },
     {
       "path": "assets/帽檐飞边审核.json",
@@ -551,8 +556,13 @@
     },
     {
       "path": "assets/技能借鉴升级审核.json",
-      "bytes": 5195,
-      "sha256": "033d72e50fc8d0a200c1922cbb97c8f67a632c4e7bceeedc1d7016aa4b818e06"
+      "bytes": 5222,
+      "sha256": "8078d6d73796f6257dab9c39cbcc84ed609c6ad75f4abbc40cb5984f58d254a0"
+    },
+    {
+      "path": "assets/拓扑线描三维展示审核.json",
+      "bytes": 5063,
+      "sha256": "bf09bb06a320636e33bb1b1025d584fafcea438a5d6506676b2bcfaada1a649f"
     },
     {
       "path": "assets/拱端参考重建审核.json",
@@ -631,8 +641,8 @@
     },
     {
       "path": "assets/立体模型_视觉外壳.obj",
-      "bytes": 168989,
-      "sha256": "eb757bb52800f6d3f5b5ea72d5f1b06824ba5df771659d4cd4de17e945d41f63"
+      "bytes": 168626,
+      "sha256": "235ed4d762fafa1b433d73588c60a903275f253b82f9b62830ef0098a21efdb2"
     },
     {
       "path": "assets/立体模型_认知补全.obj",
@@ -666,8 +676,8 @@
     },
     {
       "path": "assets/评测规格_v8.1.json",
-      "bytes": 6791,
-      "sha256": "39132007db0ff0889ac0fdb4719ae1dffa10cd1483369ebfd40019e3044113db"
+      "bytes": 6904,
+      "sha256": "f72faa13e0fe22c9bf79e6888cb54afc67a8550fd64b4c9f9067d70140c39ea6"
     },
     {
       "path": "assets/轮廓闭合审核.json",
@@ -757,7 +767,7 @@
     {
       "path": "docs/复刻说明.md",
       "bytes": 29067,
-      "sha256": "91794fdad792d6ac33982c8a8297df64b95c95dc2731dc63b7e733d397d8401c"
+      "sha256": "56073990f87800b832858a641734331e4d505351f85cd14fef96f9bc458260ac"
     },
     {
       "path": "docs/多维融合互证引擎与9999.md",
@@ -873,6 +883,11 @@
       "path": "docs/技能借鉴升级与120项.md",
       "bytes": 6584,
       "sha256": "d245e87dc233d970bec4d3a79ce17329d647ee18e69521fefddfba45d0f0a89b"
+    },
+    {
+      "path": "docs/拓扑线描三维展示.md",
+      "bytes": 4152,
+      "sha256": "19a658b443b6ebd0cb4581f236f192e4172e8531a777221516231086d4ffe52d"
     },
     {
       "path": "docs/拱端按参考图彻底重建.md",
@@ -1126,18 +1141,18 @@
     },
     {
       "path": "shots/111_六引擎互证总览.png",
-      "bytes": 115578,
-      "sha256": "f44ddb1e4f95e64a6887a396aa03a6d1036bef000e6fb85af2283081e5680426"
+      "bytes": 115350,
+      "sha256": "e00a05e05c5587dd6afa9595c5d8c1dcf41b2a3992eb273a561a36a0ffd4a6f5"
     },
     {
       "path": "shots/112_360认知投影环.png",
-      "bytes": 177363,
-      "sha256": "4cce4b688bf8e566e1735fafdf514b750aa8ddb787bbeb18d6c3ce4d162615e4"
+      "bytes": 177297,
+      "sha256": "86110338b5788136a67c049246d9cd5a6ae55e55f6b9113ca0607703d70dd820"
     },
     {
       "path": "shots/113_立体模型构建.png",
-      "bytes": 244250,
-      "sha256": "b63804f35e092c6f13081ea284164e9d1677a446dc191f0b7bc993a1adae87c8"
+      "bytes": 244089,
+      "sha256": "68901c0f3630c6d102dd4a81ac0210408a4ce411221f0f81504d27daa12f778c"
     },
     {
       "path": "shots/114_v80标准侧.png",
@@ -1156,8 +1171,18 @@
     },
     {
       "path": "shots/115_技能借鉴升级审核.png",
-      "bytes": 163171,
-      "sha256": "f846a71c32e20ce68fa353f886784b45f59c604b916ec7718177fd4b5649b6fa"
+      "bytes": 163194,
+      "sha256": "76e51698ba82ab126c58683dd247b1203c909ef207709364cc63573f0143a2b3"
+    },
+    {
+      "path": "shots/116_拓扑线描三维展示.png",
+      "bytes": 562269,
+      "sha256": "294bb77dfd0e7630d31b88efe21bc5966634e0eec3f8cfea777d429623b02f52"
+    },
+    {
+      "path": "shots/117_拓扑线描审核.png",
+      "bytes": 247720,
+      "sha256": "e28f7eca3da25bf467f21050beda37f66b257d29575121d201ef517cfd6105e3"
     },
     {
       "path": "shots/11_3D形态审核.png",
@@ -1851,8 +1876,8 @@
     },
     {
       "path": "tools/engines/_borrowed/freeze.py",
-      "bytes": 1855,
-      "sha256": "574c1dac34f63369db66e711e057ed70533ebe074fbb8ab9358f1cfbcb7c0002"
+      "bytes": 1968,
+      "sha256": "32e0fd301cde426293f2b33f6d6336d2cbea00d61e2cbd1f9a8aeff2eba30f59"
     },
     {
       "path": "tools/engines/_borrowed/manifest.py",
@@ -1971,8 +1996,8 @@
     },
     {
       "path": "tools/复刻自检.py",
-      "bytes": 83159,
-      "sha256": "31d54c35dde0912db8e69a7920f9893faa3d3428611428971f86d3464c7cd90d"
+      "bytes": 85107,
+      "sha256": "d9230f2c2f4391851f51125912ba03e7e90d9de7b2bb76ad116415f61857e164"
     },
     {
       "path": "tools/复原度核对.py",
@@ -1982,7 +2007,7 @@
     {
       "path": "tools/多维互证引擎.py",
       "bytes": 18178,
-      "sha256": "1d0d1fb0b8c492f14f2431fb60eb54c1afde203121801e5b9868c55296f03dce"
+      "sha256": "2a47681c84607ce6422bddaf062642008e9f5a38fe17b7c636404dd8632bed9e"
     },
     {
       "path": "tools/帽檐飞边审核.py",
@@ -2013,6 +2038,11 @@
       "path": "tools/技能借鉴升级审核.py",
       "bytes": 10109,
       "sha256": "7ba50f9706eb6b7597ffee8e844e3e46b0439a383ce4e7b535ecacbe52d1183b"
+    },
+    {
+      "path": "tools/拓扑线描三维展示审核.py",
+      "bytes": 14226,
+      "sha256": "2a7c72b7dba27cb8040bb52074aa1d35cbd859eb733c3e0597634475cd94972c"
     },
     {
       "path": "tools/拱端参考重建审核.py",
@@ -2096,8 +2126,8 @@
     },
     {
       "path": "提梁壶3D复刻.html",
-      "bytes": 1098005,
-      "sha256": "f01dc7ce26a32bdd80d4e375e7ac6ee0538c8ae727647e5df844b53200b721c9"
+      "bytes": 1102121,
+      "sha256": "f723d5295b8923078c0a0fc19344709d56fdeed9534257154d5849a8349f3c6a"
     },
     {
       "path": "预览.png",

@@ -54,7 +54,7 @@ def main():
             '纪律卡':ROOT/'docs'/'设计纪律卡_借自仓库七技能.md'}
     crit={'names':ALL_NAMES,'thresh':THRESH}
     spec_path=ASSET/'评测规格_v8.1.json'
-    freeze.freeze(spec_path,inputs,crit,target=9999,full=10000,parent='verified-teapot-v8.0')
+    freeze.freeze(spec_path,inputs,crit,target=9999,full=10000,parent='verified-teapot-v8.1')
     ctx['inputs']=inputs;ctx['criteria']=crit;ctx['spec_path']=spec_path
     print(f"  规格已冻结：{len(ALL_NAMES)} 判据名 / {len(inputs)} 输入文件 SHA-256")
     E={}

@@ -1,14 +1,14 @@
 {
   "protocol": "evaluation-spec-v8.1",
   "status": "FROZEN",
-  "note": "v8.0 60 项口径一字不动；新增 60 项为技能借鉴扩展包。少一项最少扣 70 分 → 最高 9930 < 9999，9999 档仍为全绿硬门槛。",
+  "note": "v8.0 60 项口径一字不动；新增 60 项为技能借鉴扩展包；v8.2 因 HTML 增加拓扑线描显示层而重冻结输入，判据名与阈值哈希未变、口径不漂移。少一项最少扣 70 分 → 最高 9930 < 9999，9999 档仍为全绿硬门槛。",
   "inputs_sha256": {
-    "HTML": "f01dc7ce26a32bdd80d4e375e7ac6ee0538c8ae727647e5df844b53200b721c9",
+    "HTML": "f723d5295b8923078c0a0fc19344709d56fdeed9534257154d5849a8349f3c6a",
     "源": "782b104d0f7fec45831192e82ee0db303128083fb88ec02fc212b7bcc3a9a5a2",
     "参考线稿": "f09bbdf9157da07a33bad349a187a4ff4228ee5bda2f5da153a3842c3d3ac755",
     "判据名表": "ba0c8d100f6edecb661da306254ba7cf7b254da1b3b7b2c2b5ca7ce2e5d582ee",
     "扩展引擎": "8d403d3e8b503a161fbaf6bdb77556f370585a5fcfe9f092dc7924205a84d9ae",
-    "总控": "1d0d1fb0b8c492f14f2431fb60eb54c1afde203121801e5b9868c55296f03dce",
+    "总控": "2a47681c84607ce6422bddaf062642008e9f5a38fe17b7c636404dd8632bed9e",
     "纪律卡": "ee1cf06014e8a261c02c6fe3e897b0dcf490a17696bd47f8010a5b1da6685278"
   },
   "criteria_count": 120,
@@ -160,6 +160,6 @@
   },
   "target": 9999,
   "full": 10000,
-  "parent": "verified-teapot-v8.0",
+  "parent": "verified-teapot-v8.1",
   "borrowed_from": "q1z2q3-debug/zhiqi-teapot-3d @ 1fcbafe"
 }

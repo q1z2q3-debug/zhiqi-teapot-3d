@@ -15,7 +15,7 @@ def digest(obj):
 
 def freeze(out,inputs,criteria,target=9999,full=10000,parent=None):
     spec={'protocol':'evaluation-spec-v8.1','status':'FROZEN',
-          'note':'v8.0 60 项口径一字不动；新增 60 项为技能借鉴扩展包。'
+          'note':'v8.0 60 项口径一字不动；新增 60 项为技能借鉴扩展包；v8.2 因 HTML 增加拓扑线描显示层而重冻结输入，判据名与阈值哈希未变、口径不漂移。'
                  '少一项最少扣 70 分 → 最高 9930 < 9999，9999 档仍为全绿硬门槛。',
           'inputs_sha256':{k:sha(str(v)) for k,v in inputs.items()},
           'criteria_count':(len(criteria['names']) if isinstance(criteria,dict) and 'names' in criteria else len(criteria)),

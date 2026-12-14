@@ -228,6 +228,7 @@ body.clean .hud,body.clean #topoBadge,body.clean #triLabels,body.clean #scaleBar
   <div class="tools-label">INSPECT / 拓扑与款识</div>
   <div class="chips" id="inspect">
     <button class="chip" id="wireChip">拓扑线框 · W</button>
+    <button class="chip" id="topoChip">拓扑线描 · P</button>
     <button class="chip on" id="sealChip">款识 · S</button>
     <button class="chip on" id="handleChip">手提把 · ON · K</button>
   </div>
@@ -245,7 +246,7 @@ body.clean .hud,body.clean #topoBadge,body.clean #triLabels,body.clean #scaleBar
 <footer class="hud hud-bottom">
   <span>拖拽旋转 · 滚轮缩放</span>
   <span class="sep">/</span>
-  <span>D 昼夜 · O 描边 · B 证据 · W 线框 · S 款识 · K 手提把 · G 细节 · I 自检 · X OBJ · U 标尺 · N 净屏 · ? 帮助</span>
+  <span>D 昼夜 · O 描边 · B 证据 · W 线框 · P 线描 · S 款识 · K 手提把 · G 细节 · I 自检 · X OBJ · U 标尺 · N 净屏 · ? 帮助</span>
 </footer>
 
 <div id="loading">LOADING · GEOMETRY 1/2</div>
@@ -258,6 +259,7 @@ body.clean .hud,body.clean #topoBadge,body.clean #triLabels,body.clean #scaleBar
   <div><span class="k">空格</span>自转开关</div>
   <div><span class="k">B</span>背面推测区可视化</div>
    <div><span class="k">W</span>3D 拓扑线框：关 → 叠加 → 仅线框</div>
+   <div><span class="k">P</span>全部件拓扑线描 3D 展示（蓝壶身 / 橙壶嘴 / 青耳柱 / 金莲花 / 白手把，随 K 联动）</div>
    <div><span class="k">S</span>正面椭圆款识「般若自在烧壶」显隐</div>
    <div><span class="k">K</span>整个手提把显隐（也可直接点画布上的提梁）</div>
   <div><span class="k">1–7</span>自由 / 正 / 背 / 左 / 右 / 俯 / 底</div>
@@ -1716,7 +1718,8 @@ handleParts=handleParts.filter(function(m){return !isEarPiece(m);});
    注意 applyWire() 会把 vaseParts(==teapotParts) 全部设成 !only，
    故 applyWire 末尾必须再调 applyHandle()，否则 W 态切换会覆盖显隐。
    earParts 不参与 applyHandle，只由 applyWire 与 setStep 控制（线稿网格）。 */
-function applyHandle(){for(var i=0;i<handleParts.length;i++)handleParts[i].visible=!!state.handle;}
+function applyHandle(){for(var i=0;i<handleParts.length;i++)handleParts[i].visible=!!state.handle;
+  applyTopo();   /* v8.2：手把显隐必须同步到手把组拓扑线描 */}
 function setHandle(v){
   state.handle=!!v;applyHandle();
   var c=document.getElementById('handleChip');
@@ -2272,6 +2275,78 @@ function buildTopoLines(){
 }
 topoLines=buildTopoLines();
 
+/* ------------------------------------------------------------------ 全部件 3D 拓扑线描（v8.2 · P）
+   原有 W 三态只画壶身等参线（24 母线 / 11 纬线），提梁、莲花、壶嘴、耳柱没有拓扑线。
+   这里对 teapotParts 全部件做 EdgesGeometry(1°) 抽非共面边：去掉共面三角对角线、
+   保留四边网格与折线，合并成【本体 / 手把】两组 LineSegments；手把组随 K 显隐联动。
+   线沿原法线外推 .0025 避免共深度闪烁，只生成显示层，不改任何部件几何与尺度。 */
+var topoPartBody=null,topoPartHand=null,topoPartStats=null;
+function buildPartTopo(){
+  scene.updateMatrixWorld(true);
+  var B={p:[],c:[]},H={p:[],c:[]};
+  var stat={parts:0,edges:0,bodyEdges:0,handEdges:0,roles:{},thresholdDeg:1,offset:.0025};
+  var C={body:[.42,.68,.88],spout:[1.,.58,.26],ear:[.35,.95,.86],
+         lotus:[1.,.82,.48],handle:[.86,.92,1.]};
+  function roleOf(u){
+    if(u.isLotus||u.lotusRole)return 'lotus';
+    if(u.isSpout||u.isBore||u.isBoreMask||u.isMouthFace||u.isCavity||u.isRolledLip)return 'spout';
+    if(u.isEarPost||u.isEarPin||u.isBlendRing||u.isBlendRay)return 'ear';
+    return 'body';
+  }
+  var vec=new THREE.Vector3();
+  for(var i=0;i<teapotParts.length;i++){
+    var m=teapotParts[i],u=m.userData||{},g=m.geometry;
+    if(!g||!g.attributes||!g.attributes.position)continue;
+    var isH=handleParts.indexOf(m)>=0, isE=earParts.indexOf(m)>=0;
+    /* 莲花属手把组（随 K 隐藏），但配色单列金色，便于三维展示分层辨认 */
+    var role=isH?(u.isLotus?'lotus':'handle'):(isE?'ear':roleOf(u));
+    var col=C[role]||C.body;
+    var gc=g.clone(),pa=gc.attributes.position,na=gc.attributes.normal;
+    if(na&&na.count===pa.count){
+      for(var v=0;v<pa.count;v++)
+        pa.setXYZ(v,pa.getX(v)+na.getX(v)*.0025,
+                     pa.getY(v)+na.getY(v)*.0025,
+                     pa.getZ(v)+na.getZ(v)*.0025);
+      pa.needsUpdate=true;
+    }
+    var eg=new THREE.EdgesGeometry(gc,1);
+    var ep=eg.attributes.position,O=isH?H:B;
+    for(var e=0;e+1<ep.count;e+=2){
+      for(var q=0;q<2;q++){
+        vec.set(ep.getX(e+q),ep.getY(e+q),ep.getZ(e+q)).applyMatrix4(m.matrixWorld);
+        O.p.push(vec.x,vec.y,vec.z);O.c.push(col[0],col[1],col[2]);
+      }
+      stat.edges++;
+    }
+    stat.roles[role]=(stat.roles[role]||0)+1;
+    eg.dispose();gc.dispose();stat.parts++;
+  }
+  stat.bodyEdges=B.p.length/6;stat.handEdges=H.p.length/6;
+  function mk(O,name){
+    var gg=new THREE.BufferGeometry();
+    gg.setAttribute('position',new THREE.Float32BufferAttribute(O.p,3));
+    gg.setAttribute('color',new THREE.Float32BufferAttribute(O.c,3));
+    var mm=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.62,
+      depthTest:true,depthWrite:false});
+    var L=new THREE.LineSegments(gg,mm);L.userData.isTopoPart=true;L.name=name;
+    L.visible=false;L.renderOrder=4;scene.add(L);return L;
+  }
+  topoPartBody=mk(B,'TOPO_PART_BODY');
+  topoPartHand=mk(H,'TOPO_PART_HANDLE');
+  topoPartStats=stat;
+  return stat;
+}
+var TOPO_PART_STATS=buildPartTopo();
+function applyTopo(){
+  if(!topoPartBody)return;
+  topoPartBody.visible=!!state.topo;
+  topoPartHand.visible=!!(state.topo&&state.handle);
+  var c=document.getElementById('topoChip');
+  if(c){c.textContent=state.topo?'拓扑线描 · ON · P':'拓扑线描 · P';
+        c.classList.toggle('on',!!state.topo);}
+}
+function setTopo(v){state.topo=!!v;applyTopo();}
+
 
 /* ------------------------------------------------------------------ 舞台：云海 / 承托 / 浮尘 / 碎石 */
 function radialTexture(){
@@ -2387,7 +2462,7 @@ var PRESETS={
 };
 var state={mood:params.get('mood')==='dusk'?'dusk':'day',outline:params.get('outline')!=='0',
   view:'free',step:'素坯',evidence:false,stage:true,seal:true,fly:null,help:false,
-  wire:0,relief:false,handle:true};   /* wire: 0关 / 1叠加 / 2仅线框；handle: 手提把显隐 */
+  wire:0,relief:false,handle:true,topo:false};   /* wire: 0关/1叠加/2仅线框；topo: 全部件 3D 拓扑线描 */
 function flyTo(v){
   state.fly={from:{theta:orbit.theta,phi:orbit.phi,radius:orbit.radius},
     to:{theta:v.theta,phi:v.phi,radius:v.radius},t0:performance.now(),ms:820};
@@ -2535,6 +2610,7 @@ function setStep(s){
 }
 document.querySelectorAll('#steps .chip').forEach(function(b){b.onclick=function(){setStep(b.dataset.s);};});
 document.getElementById('wireChip').onclick=function(){setWire(state.wire+1);};
+document.getElementById('topoChip').onclick=function(){setTopo(!state.topo);};
 document.getElementById('sealChip').onclick=function(){setSeal(!state.seal);};
 document.getElementById('handleChip').onclick=function(){setHandle(!state.handle);};
 function toggleEvidence(){
@@ -2556,6 +2632,7 @@ addEventListener('keydown',function(e){
   else if(k==='o'){state.outline=!state.outline;setOutlineVisible(state.outline);syncHud();}
   else if(k==='b'){toggleEvidence();}
   else if(k==='w'){setWire(state.wire+1);}
+  else if(k==='p'){setTopo(!state.topo);}
   else if(k==='s'){setSeal(!state.seal);}
   else if(k==='k'){setHandle(!state.handle);}
   else if(k==='r'){hud.reset.onclick();}
@@ -2763,7 +2840,7 @@ document.getElementById('scaleChip').onclick=toggleScale;
 document.getElementById('cleanChip').onclick=toggleClean;
 
 /* 初始：线框关、款识开、素坯表达 */
-applyWire(); setSeal(true); setStep(state.step);
+applyWire(); setTopo(false); setSeal(true); setStep(state.step);
 
 /* 工具句柄：与参考页一致，供截图 / 自检使用 */
 window.AETHER={
@@ -2773,6 +2850,9 @@ window.AETHER={
   setView:setView,setStep:setStep,setEvidence:setEvidence,setStage:setStage,
   updateDiscPolar:updateDiscPolar,syncDisc:syncDisc,
   setWire:setWire,setSeal:setSeal,applyWire:applyWire,
+  setTopo:setTopo,applyTopo:applyTopo,getTopo:function(){return !!state.topo;},
+  topoPartBody:topoPartBody,topoPartHand:topoPartHand,
+  topoPartStats:topoPartStats,TOPO_PART_STATS:TOPO_PART_STATS,
   setHandle:setHandle,applyHandle:applyHandle,handleParts:handleParts,earParts:earParts,
   getHandle:function(){return state.handle;},
   topology:TOPO,topoLines:topoLines,
