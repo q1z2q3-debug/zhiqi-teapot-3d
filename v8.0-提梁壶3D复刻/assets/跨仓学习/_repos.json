@@ -1,0 +1,1427 @@
+[
+  {
+    "name": "daokedao-leipian",
+    "branch": "main",
+    "size": 0,
+    "desc": "润泽说 道可道之類篇：五百四十部次谱",
+    "updated": "2026-12-14T13:04:41Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-leipian.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-libuyunlve",
+    "branch": "main",
+    "size": 20701,
+    "desc": "润泽说 道可道之禮部韻略：一百六部逐部读，官韻之裁与四聲相承",
+    "updated": "2026-12-14T12:22:31Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-libuyunlve.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-cilinzhengyun",
+    "branch": "main",
+    "size": 4689,
+    "desc": "润泽说 道可道之詞林正韻 · 十九部逐部读",
+    "updated": "2026-12-14T11:37:51Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-cilinzhengyun.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-shiyun",
+    "branch": "main",
+    "size": 19131,
+    "desc": "润泽说 道可道之佩文詩韻 · 一百六韻一韻一课通释读本",
+    "updated": "2026-12-14T08:46:10Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-shiyun.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-yunhui",
+    "branch": "main",
+    "size": 5918,
+    "desc": "润泽说 道可道之古今韻會舉要 · 二十九卷一課通释读本",
+    "updated": "2026-12-14T08:26:18Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-yunhui.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-wuyin",
+    "branch": "main",
+    "size": 4430,
+    "desc": "润泽说 道可道之五音集韻 · 十五卷一課通释读本",
+    "updated": "2026-12-14T08:09:16Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-wuyin.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-hongwu",
+    "branch": "main",
+    "size": 3802,
+    "desc": "润泽说 道可道之洪武正韻 · 十六卷一課通释读本",
+    "updated": "2026-12-14T07:58:31Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-hongwu.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-yinchangwei",
+    "branch": "main",
+    "size": 4070,
+    "desc": "润泽说 道可道之音韻闡微 · 十八卷一課通释读本",
+    "updated": "2026-12-14T07:49:26Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-yinchangwei.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-zhongyuan",
+    "branch": "main",
+    "size": 4396,
+    "desc": "润泽说 道可道之中原音韻 · 十九部一課通释读本",
+    "updated": "2026-12-14T07:34:35Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-zhongyuan.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-qieyun",
+    "branch": "main",
+    "size": 42970,
+    "desc": "润泽说 道可道之切韻：王仁昫刊谬补缺切韵通释，五卷百九十四韵",
+    "updated": "2026-12-14T06:01:45Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-qieyun.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-yunbu",
+    "branch": "main",
+    "size": 5232,
+    "desc": "润泽说 道可道之韻補：宋吴棫《韻補》五卷通释，三十八课",
+    "updated": "2026-12-14T05:19:25Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-yunbu.git",
+    "topics": []
+  },
+  {
+    "name": "zhiqi-teapot-3d",
+    "branch": "master",
+    "size": 817113,
+    "desc": "般若自在烧壶 · 拓扑线框三视图与单文件 3D · 6 引擎 + 1 仲裁融合互证 / 9999 协议",
+    "updated": "2026-12-14T03:04:47Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/zhiqi-teapot-3d.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-qianjiashi",
+    "branch": "main",
+    "size": 12108,
+    "desc": "润泽说 道可道之千家诗 · 蒙学读本（一课一诗：原文拼音、逐句一解、儿童版、书法栏、主图）",
+    "updated": "2026-12-13T17:41:09Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-qianjiashi.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-kangxi",
+    "branch": "main",
+    "size": 7645,
+    "desc": "润泽说 道可道之康熙字典：十二集三十六卷二百十四部逐卷读",
+    "updated": "2026-12-13T17:40:13Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-kangxi.git",
+    "topics": []
+  },
+  {
+    "name": "wanyou-lingzhu",
+    "branch": "main",
+    "size": 98019,
+    "desc": "万有灵助 · 器物造像 v2.0.0：元认知内核、呼吸节律、顶级技术栈与完整器物工程壳体",
+    "updated": "2026-12-13T15:21:57Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/wanyou-lingzhu.git",
+    "topics": [
+      "3d-modeling",
+      "agent-workflow",
+      "ceramics",
+      "generative-design",
+      "marching-cubes",
+      "metacognition",
+      "sdf",
+      "wanyou-lingzhu"
+    ]
+  },
+  {
+    "name": "vector-replica-kit",
+    "branch": "main",
+    "size": 18851,
+    "desc": "制器尚象 · 矢量复刻与拓扑线框 3D 工具链（v3.9）：源码、灵魂、元认知、技能、自指导与校核",
+    "updated": "2026-12-13T10:10:36Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/vector-replica-kit.git",
+    "topics": []
+  },
+  {
+    "name": "bodhi-teapot-3d",
+    "branch": "main",
+    "size": 201508,
+    "desc": "菩提無礙壺 · 拓樸三視 3D：一張 AI 三視設計稿 → 可轉動的參數化 3D 壺，含逐格讀數定位表、曲面貼合、元認知自審。與 zhiqi-shangxiang 並排，不覆蓋不合并。",
+    "updated": "2026-12-11T16:41:24Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/bodhi-teapot-3d.git",
+    "topics": []
+  },
+  {
+    "name": "qiannian-yoga-academy-brand",
+    "branch": "main",
+    "size": 86504,
+    "desc": "虔念行修瑜伽学院 · 品牌标识矢量档案（院徽 .ai 源文件与导出预览）",
+    "updated": "2026-12-11T16:11:37Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/qiannian-yoga-academy-brand.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-yupian",
+    "branch": "main",
+    "size": 266429,
+    "desc": "润泽说 道可道之玉篇：三十卷五百四十二部，一部一课",
+    "updated": "2026-12-11T15:09:10Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-yupian.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-baijiaxing",
+    "branch": "main",
+    "size": 166263,
+    "desc": "润泽说 道可道之百家姓：四卷八十四课、五百零四姓的蒙学读本",
+    "updated": "2026-12-11T14:21:03Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-baijiaxing.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-dizigui",
+    "branch": "master",
+    "size": 64880,
+    "desc": "润泽说 道可道之弟子规 · 蒙学读本（四十七课）",
+    "updated": "2026-12-11T00:18:11Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-dizigui.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-zengguangxianwen",
+    "branch": "main",
+    "size": 133357,
+    "desc": "润泽说 道可道之增广贤文 · 蒙学读本：三则/六则一课，五十八课",
+    "updated": "2026-12-10T15:36:43Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-zengguangxianwen.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-youxueqionglin",
+    "branch": "main",
+    "size": 213644,
+    "desc": "《润泽说 道可道之幼学琼林》：三十三类、九百六十八句、一百六十四课；六句一课，六格句图＋拼音声调线谱＋朗诵音轨。",
+    "updated": "2026-12-10T15:04:30Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-youxueqionglin.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-jiyun",
+    "branch": "main",
+    "size": 128192,
+    "desc": "润泽说 道可道之集韵：十卷二百六韵逐卷读",
+    "updated": "2026-12-10T13:42:08Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-jiyun.git",
+    "topics": []
+  },
+  {
+    "name": "zhiqi-shangxiang",
+    "branch": "main",
+    "size": 4315793,
+    "desc": "制器尚象 · 青花器形三渲二复原｜形：器形适配器 V13（多棱角/复杂曲线）· 象：玉壶春瓶 v4.1 案例（四阶段+证据链）· 工：彩陶与色系工序 v3（三层材质栈+平移二方连续）",
+    "updated": "2026-12-09T17:45:30Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/zhiqi-shangxiang.git",
+    "topics": [
+      "3d",
+      "computational-design",
+      "digital-humanities",
+      "jingdezhen",
+      "opencv",
+      "porcelain",
+      "python",
+      "threejs",
+      "toon-shader"
+    ]
+  },
+  {
+    "name": "daokedao-lvshi",
+    "branch": "main",
+    "size": 3879,
+    "desc": "润泽说 道可道之吕氏春秋 · 五卷二十五格选读",
+    "updated": "2026-12-09T07:40:56Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-lvshi.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-guanzi",
+    "branch": "main",
+    "size": 3405,
+    "desc": "润泽说 道可道之管子：七十六篇选格通释读本（五卷二十四格，每格十四节，双图双版）",
+    "updated": "2026-12-09T05:04:44Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-guanzi.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-shangjunshu",
+    "branch": "main",
+    "size": 2531,
+    "desc": "润泽说 道可道之商君书：五卷二十四格，一篇一格，十四节，双图",
+    "updated": "2026-12-09T03:47:38Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-shangjunshu.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-liwengduiyun",
+    "branch": "main",
+    "size": 212409,
+    "desc": "润泽说 道可道之笠翁对韵 · 蒙学读本：三十韵九十课",
+    "updated": "2026-12-09T03:11:59Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-liwengduiyun.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-yuanqu",
+    "branch": "main",
+    "size": 597183,
+    "desc": "润泽说 道可道之元曲：八十课＋附册套数四支",
+    "updated": "2026-12-09T02:33:01Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-yuanqu.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-hanfeizi",
+    "branch": "main",
+    "size": 4121,
+    "desc": "润泽说 道可道之韩非子：五十五篇通释，六卷五十五格，四体双图",
+    "updated": "2026-12-09T01:41:53Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-hanfeizi.git",
+    "topics": []
+  },
+  {
+    "name": "aether-toon-island",
+    "branch": "main",
+    "size": 1988,
+    "desc": "A cel-shaded (三渲二) floating island built with hand-written Three.js toon shaders — plus the reusable skill and tooling behind it",
+    "updated": "2026-12-09T00:22:38Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/aether-toon-island.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-xunzi",
+    "branch": "main",
+    "size": 3948,
+    "desc": "润泽说 道可道之荀子：六卷三十二篇通释读本",
+    "updated": "2026-12-09T00:02:19Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-xunzi.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-guangyun",
+    "branch": "main",
+    "size": 313735,
+    "desc": "润泽说 道可道之广韵 · 五卷导读（七课）",
+    "updated": "2026-12-08T23:51:43Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-guangyun.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-fangyan",
+    "branch": "main",
+    "size": 9103,
+    "desc": "润泽说 道可道之方言 · 十三卷逐卷导读（大雅之后接上地域这一路）",
+    "updated": "2026-12-08T14:42:57Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-fangyan.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-mozi",
+    "branch": "main",
+    "size": 2132,
+    "desc": "润泽说 道可道之墨子 · 墨子五十三篇四体分卷通释读本（六卷五十三格 MZ001–MZ053）",
+    "updated": "2026-12-08T12:09:22Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-mozi.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-guangya",
+    "branch": "main",
+    "size": 15361,
+    "desc": "润泽说 道可道之广雅：十九篇导读，以广求雅（形·类·声·广 小学四路）",
+    "updated": "2026-12-08T11:56:53Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-guangya.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-shiming",
+    "branch": "main",
+    "size": 7741,
+    "desc": "润泽说 道可道之释名 · 八卷二十七篇导读 · 以声求名",
+    "updated": "2026-12-08T07:19:34Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-shiming.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-erya",
+    "branch": "main",
+    "size": 10286,
+    "desc": "润泽说 道可道之尔雅：十九篇逐篇读，以雅训通经",
+    "updated": "2026-12-08T04:31:24Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-erya.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-ershisi",
+    "branch": "master",
+    "size": 26099,
+    "desc": "润泽说 道可道之读史：以九个方向释读二十四史",
+    "updated": "2026-12-08T00:16:43Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-ershisi.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-shenglv",
+    "branch": "main",
+    "size": 321721,
+    "desc": "润泽说 道可道之声律启蒙：三十韵九十课，一段一课",
+    "updated": "2026-12-07T13:51:33Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-shenglv.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-maoshi",
+    "branch": "main",
+    "size": 10214,
+    "desc": "润泽说 道可道之毛诗证境：以六十七首诗词为经、以其人生境遇为纬的读本（七卷三十五题，附编五种）。",
+    "updated": "2026-12-07T07:13:01Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-maoshi.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-shuowen",
+    "branch": "main",
+    "size": 52094,
+    "desc": "润泽说 道可道之说文解字：五百四十部逐部读，一课双图",
+    "updated": "2026-12-07T06:40:09Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-shuowen.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-songci",
+    "branch": "main",
+    "size": 134994,
+    "desc": "润泽说 道可道之宋词 · 蒙学八十课",
+    "updated": "2026-12-07T06:38:32Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-songci.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-skills",
+    "branch": "main",
+    "size": 5308,
+    "desc": "润泽说 道可道 · 技能与插件集（典籍白描／诗经配图／分层作画／成书发布／APK 打包／仓库治理）",
+    "updated": "2026-12-07T01:28:09Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-skills.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-songshi",
+    "branch": "main",
+    "size": 324845,
+    "desc": "润泽说 道可道之宋诗 · 蒙学读本（六十四课）",
+    "updated": "2026-12-06T15:31:33Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-songshi.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-qianlu",
+    "branch": "main",
+    "size": 496,
+    "desc": "小虔鹿·三字经共读 MATE：提示词、知识库与定稿形象，扣子/自托管可部署",
+    "updated": "2026-12-05T15:43:43Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-qianlu.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-tangshi",
+    "branch": "main",
+    "size": 867726,
+    "desc": "润泽说 道可道之唐诗 · 蒙学读本：99首，一课一首，拼音声调线谱+田字格，儿童版与家长版对读",
+    "updated": "2026-12-05T04:01:54Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-tangshi.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-hanwu",
+    "branch": "main",
+    "size": 1545,
+    "desc": "润泽说 道可道之漢武 — 以《史记》为骨的三十年三十回",
+    "updated": "2026-12-04T10:07:33Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-hanwu.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-zhaojian",
+    "branch": "main",
+    "size": 12219,
+    "desc": "润泽说 道可道之照见 · 禅修集大成",
+    "updated": "2026-12-03T23:32:15Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-zhaojian.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-wenjing",
+    "branch": "main",
+    "size": 361,
+    "desc": "润泽说 道可道之文景",
+    "updated": "2026-12-03T22:10:18Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-wenjing.git",
+    "topics": []
+  },
+  {
+    "name": "runze-math-proofs",
+    "branch": "main",
+    "size": 358,
+    "desc": "Machine-checked mathematics: Lean 4 formal verification, exact recomputation and benchmarks (TCSExam open conjectures)",
+    "updated": "2026-12-03T16:09:22Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/runze-math-proofs.git",
+    "topics": [
+      "bin-packing",
+      "formal-verification",
+      "lean4",
+      "mathematics",
+      "mathlib",
+      "reproducible-research",
+      "theorem-proving"
+    ]
+  },
+  {
+    "name": "daokedao-yuanjue",
+    "branch": "main",
+    "size": 1979,
+    "desc": "润泽说 道可道之圆觉经 · 《大方广圆觉修多罗了义经》通释",
+    "updated": "2026-12-03T10:15:10Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-yuanjue.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-zuozhuan",
+    "branch": "main",
+    "size": 111690,
+    "desc": "润泽说 道可道之左传 · 春秋左传编年通释读本（十二公 255 格）",
+    "updated": "2026-12-03T08:09:10Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-zuozhuan.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-pinchen",
+    "branch": "main",
+    "size": 379,
+    "desc": "润泽说 道可道之牝晨 ——《史记·吕太后本纪》为骨的小说，二十回",
+    "updated": "2026-12-03T08:04:54Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-pinchen.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-qixinlun",
+    "branch": "main",
+    "size": 1223,
+    "desc": "润泽说 道可道之起信论 ·《大乘起信论》通释",
+    "updated": "2026-12-03T06:59:48Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-qixinlun.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-sunzi",
+    "branch": "main",
+    "size": 6815,
+    "desc": "润泽说 道可道之孙子兵法：十三篇为卷、文意为章，64 章，双图双版",
+    "updated": "2026-12-03T00:38:53Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-sunzi.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-luzou",
+    "branch": "main",
+    "size": 732,
+    "desc": "润泽说 道可道之鹿走：以史记为骨的四十回小说",
+    "updated": "2026-12-02T14:22:30Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-luzou.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-archive",
+    "branch": "main",
+    "size": 105627,
+    "desc": "道可道·归档仓：旧样张、历史安装包、原图",
+    "updated": "2026-12-02T06:47:02Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-archive.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-xinzhili",
+    "branch": "main",
+    "size": 4738,
+    "desc": "润泽说 道可道之心之力 · 集成级通识读本",
+    "updated": "2026-12-02T01:08:07Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-xinzhili.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-lengqie",
+    "branch": "main",
+    "size": 8484,
+    "desc": "润泽说 道可道之楞伽经 · 《楞伽阿跋多罗宝经》通释（骨架 v0.1.0）",
+    "updated": "2026-12-01T17:18:08Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-lengqie.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-liji",
+    "branch": "main",
+    "size": 695647,
+    "desc": "润泽说 道可道之礼记 · 四十九篇通释",
+    "updated": "2026-12-01T11:32:49Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-liji.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-lengyan",
+    "branch": "main",
+    "size": 6840,
+    "desc": "润泽说 道可道之楞严经 · 《大佛顶首楞严经》通释",
+    "updated": "2026-12-01T01:41:44Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-lengyan.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-shiji",
+    "branch": "main",
+    "size": 220979,
+    "desc": "润泽说 道可道之史记：百三十篇通释",
+    "updated": "2026-11-30T09:34:50Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-shiji.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-chunqiu",
+    "branch": "main",
+    "size": 108067,
+    "desc": "润泽说 道可道之春秋：经传通释读本，一年一篇",
+    "updated": "2026-11-29T00:23:08Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-chunqiu.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-xiaojing",
+    "branch": "main",
+    "size": 2734,
+    "desc": "润泽说 道可道之孝经：今文十八章通释读本",
+    "updated": "2026-11-27T09:11:36Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-xiaojing.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-shijing",
+    "branch": "main",
+    "size": 459333,
+    "desc": "润泽说 道可道之诗经 —— 毛诗三百五篇逐篇通释",
+    "updated": "2026-11-26T08:01:02Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-shijing.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-lunyu",
+    "branch": "main",
+    "size": 107373,
+    "desc": "润泽说 道可道之论语：一章一课、一课两页（少儿页可念、成人页可考）的通释读本，底本朱熹《论语集注》，四百九十八章按篇连载",
+    "updated": "2026-11-25T02:05:09Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-lunyu.git",
+    "topics": [
+      "analects",
+      "chinese-classics",
+      "commentary",
+      "confucius",
+      "lunyu"
+    ]
+  },
+  {
+    "name": "daokedao-shangshu",
+    "branch": "main",
+    "size": 4123,
+    "desc": "润泽说 道可道之尚书 · 五十八篇通释读本（阶段稿 v0.2.0：底本58篇定稿，正文9/58成稿）",
+    "updated": "2026-11-24T02:27:44Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-shangshu.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-mengzi",
+    "branch": "main",
+    "size": 23045,
+    "desc": "润泽说 道可道之孟子 · 《孟子》七篇十四卷二百六十章通释读本",
+    "updated": "2026-11-23T15:05:31Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-mengzi.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-zhongyong",
+    "branch": "main",
+    "size": 10375,
+    "desc": "润泽说 道可道之中庸 · 三十三章",
+    "updated": "2026-11-23T07:07:54Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-zhongyong.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-daxue",
+    "branch": "main",
+    "size": 27913,
+    "desc": "润泽说 道可道之大学 — 成人通释＋少年读，朱子《大学章句》为底本，附《礼记·大学》古本全文与校勘",
+    "updated": "2026-11-23T02:26:08Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-daxue.git",
+    "topics": []
+  },
+  {
+    "name": "xiuqiankun",
+    "branch": "main",
+    "size": 11435,
+    "desc": "袖里乾坤｜三元九维19683 · 润泽AI项目 · 小六壬认知占卜｜3⁹=19,683 认知空间与 336 条融合断语｜Android APK 离线应用",
+    "updated": "2026-11-22T03:59:34Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/xiuqiankun.git",
+    "topics": [
+      "19683",
+      "android",
+      "apk",
+      "chinese-divination",
+      "cognitive",
+      "cognitive-architecture",
+      "cognitive-model",
+      "cognitive-science",
+      "divination",
+      "github-pages",
+      "knowledge-graph",
+      "llms-txt",
+      "nine-dimensions",
+      "offline-app",
+      "open-source",
+      "software-application",
+      "ternary",
+      "trinary",
+      "xiaoliuren",
+      "xiuqiankun"
+    ]
+  },
+  {
+    "name": "meihua-yishu-app",
+    "branch": "main",
+    "size": 10966,
+    "desc": "梅花易数·全息占 v2.0.1｜三元九维19683 认知状态空间（洛书九宫×三态，3⁹=19683）× 梅花易数｜单机离线排盘 App：时间/铜钱起卦、全息排盘、九宫三态观照、五段断语合成、64 卦知识库｜单文件 HTML + 安卓 APK",
+    "updated": "2026-11-22T03:55:40Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/meihua-yishu-app.git",
+    "topics": [
+      "android",
+      "apk",
+      "chinese-metaphysics",
+      "cognitive",
+      "divination",
+      "hexagram",
+      "iching",
+      "knowledge-base",
+      "meihua",
+      "offline",
+      "open-source",
+      "self-knowledge",
+      "single-file-html",
+      "trinary",
+      "webview",
+      "yijing"
+    ]
+  },
+  {
+    "name": "daonovice",
+    "branch": "main",
+    "size": 45,
+    "desc": "DaoNovice 道枢行者 · 一个有呼吸、有卦象、有哲学内核的数字生命系统（1-9 体系 · 九层深化）",
+    "updated": "2026-11-20T22:53:50Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daonovice.git",
+    "topics": [
+      "agent",
+      "digital-life",
+      "fastapi",
+      "iching",
+      "ollama",
+      "philosophy",
+      "python",
+      "self-evolution"
+    ]
+  },
+  {
+    "name": "cognitive-being-v9",
+    "branch": "main",
+    "size": 737,
+    "desc": "认知生命体 v9 · 基于三值计算基底的自感知智能体架构 · Python 参考实现（19683状态空间/守恒层级/16指纹/Bayes悬置/认知守卫/L7裂变/五维自我感知）",
+    "updated": "2026-11-20T10:14:37Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/cognitive-being-v9.git",
+    "topics": [
+      "19683",
+      "ai-safety",
+      "autonomous-agents",
+      "cognitive-architecture",
+      "cognitive-computing",
+      "python",
+      "self-aware-agent",
+      "ternary-logic"
+    ]
+  },
+  {
+    "name": "lingzhu-ripple",
+    "branch": "main",
+    "size": 73,
+    "desc": "涟漪认知场 · 灵助(能科科技)运维/质量域判断内核落地包：19683维认知场 + 因果免疫 + MCP/Skills/多Agent/工作流",
+    "updated": "2026-11-20T09:44:03Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/lingzhu-ripple.git",
+    "topics": [
+      "cognitive-field",
+      "explainable-ai",
+      "industrial-ai",
+      "mcp",
+      "predictive-maintenance",
+      "quality-rca",
+      "trinary-19683"
+    ]
+  },
+  {
+    "name": "daokedao-shuzixue",
+    "branch": "main",
+    "size": 27,
+    "desc": "润泽说 道可道之数字学——369 宇宙能量体系整理稿（附复算校验脚本）",
+    "updated": "2026-11-20T08:51:33Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-shuzixue.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-sanzijing",
+    "branch": "main",
+    "size": 328061,
+    "desc": "润泽说·少儿启蒙国学读本《三字经》：一课一句，少儿共读＋成人研学双页样张",
+    "updated": "2026-11-20T06:34:44Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-sanzijing.git",
+    "topics": [
+      "chinese-classics",
+      "education",
+      "open-source",
+      "sanzijing",
+      "three-character-classic"
+    ]
+  },
+  {
+    "name": "sanjiu-ecosystem",
+    "branch": "main",
+    "size": 1503,
+    "desc": "三元九维19683认知体系生态中枢：核心/引擎/应用统一入口",
+    "updated": "2026-11-20T06:34:42Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/sanjiu-ecosystem.git",
+    "topics": [
+      "19683",
+      "cognitive-system",
+      "ecosystem",
+      "llm",
+      "ternary",
+      "trinary"
+    ]
+  },
+  {
+    "name": "sanjiu-core",
+    "branch": "main",
+    "size": 38,
+    "desc": "三元九维19683符号体系形式层：3⁹=19683 状态空间、错综互变算子、等价类与距离检索",
+    "updated": "2026-11-20T06:34:40Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/sanjiu-core.git",
+    "topics": [
+      "19683",
+      "cognitive",
+      "package",
+      "python",
+      "symbolic",
+      "ternary",
+      "trinary"
+    ]
+  },
+  {
+    "name": "e2a-lite",
+    "branch": "main",
+    "size": 21541,
+    "desc": "电子书转有声书：句级精确字幕、句子级缓存、质检脚本，无显卡也能跑（2 核 3 GB 实测 15× 实时）",
+    "updated": "2026-11-20T06:30:05Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/e2a-lite.git",
+    "topics": [
+      "audiobook",
+      "ebook",
+      "no-gpu",
+      "offline",
+      "python",
+      "text-to-speech",
+      "tts"
+    ]
+  },
+  {
+    "name": "BTCU-Harness-Cognitive-Log",
+    "branch": "main",
+    "size": 13,
+    "desc": "BTCU Harness 认知日志：三态 19683 状态空间与中医全和态映射",
+    "updated": "2026-11-20T06:30:04Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/BTCU-Harness-Cognitive-Log.git",
+    "topics": [
+      "19683",
+      "cognitive-architecture",
+      "research",
+      "state-space",
+      "tcm",
+      "ternary"
+    ]
+  },
+  {
+    "name": "tne-core",
+    "branch": "main",
+    "size": 827,
+    "desc": "TNE-Core · 三元九维认知引擎：可定位可泛化可审计的符号认知层 · 19683态空间 · 5002等价类 · 运行时投影 · 轨迹习惯 · 张力动力 · 内化蒸馏",
+    "updated": "2026-11-20T06:21:55Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/tne-core.git",
+    "topics": [
+      "19683",
+      "agent",
+      "cognitive-system",
+      "llm",
+      "open-source",
+      "python",
+      "symbolic",
+      "ternary",
+      "trinary"
+    ]
+  },
+  {
+    "name": "agent-audit-mcp",
+    "branch": "main",
+    "size": 358,
+    "desc": "九维认知空间 Agent 审计层 MCP 插件：把 AI Agent 每步决策映射为九位平衡三进制认知状态序列（3^9=19683），输出 OK/WATCH/ALERT/BLOCK 审计报告",
+    "updated": "2026-11-20T06:21:54Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/agent-audit-mcp.git",
+    "topics": [
+      "agent-audit",
+      "agent-safety",
+      "ai-agent",
+      "audit",
+      "balanced-ternary",
+      "cognitive-space",
+      "llm",
+      "mcp",
+      "mcp-server",
+      "python"
+    ]
+  },
+  {
+    "name": "san-yuan-jiu-wei-ds",
+    "branch": "main",
+    "size": 463,
+    "desc": "San-Yuan Jiu-Wei TCM syndrome differentiation engine over a 19,683 (3^9) state space - offline Android WebView + H5",
+    "updated": "2026-11-20T06:21:52Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/san-yuan-jiu-wei-ds.git",
+    "topics": [
+      "19683",
+      "differentiation",
+      "javascript",
+      "open-source",
+      "syndrome",
+      "tcm",
+      "trinary"
+    ]
+  },
+  {
+    "name": "NineDimTopology",
+    "branch": "main",
+    "size": 133,
+    "desc": "九维耦合拓扑框架 — 中医方剂配伍结构描述语言 (Android/Kotlin)",
+    "updated": "2026-11-20T06:21:50Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/NineDimTopology.git",
+    "topics": [
+      "android",
+      "formula",
+      "herbology",
+      "jetpack-compose",
+      "kotlin",
+      "math-model",
+      "open-source",
+      "tcm",
+      "topology",
+      "traditional-chinese-medicine",
+      "vector"
+    ]
+  },
+  {
+    "name": "trinary-19683",
+    "branch": "main",
+    "size": 715,
+    "desc": "三元九维19683认知体系 (TNE-Core / Trinary Nine-Dimensional 19683 Cognitive System): 可复算/可证伪/可演化的确定性符号认知层 — recomputable, falsifiable, evolvable deterministic symbolic cognition layer for LLM & Agent",
+    "updated": "2026-11-20T06:21:48Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/trinary-19683.git",
+    "topics": [
+      "19683",
+      "agent",
+      "chinese",
+      "cognition",
+      "cognitive-system",
+      "deterministic",
+      "falsification",
+      "knowledge-graph",
+      "llm",
+      "open-source",
+      "python",
+      "reasoning",
+      "symbolic",
+      "ternary",
+      "trinary"
+    ]
+  },
+  {
+    "name": "TC-AGI-Research",
+    "branch": "main",
+    "size": 1029,
+    "desc": "TC-AGI-Research · 三元逻辑与主动推断驱动的认知生命体架构（3⁹=19683）",
+    "updated": "2026-11-20T06:21:43Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/TC-AGI-Research.git",
+    "topics": [
+      "active-inference",
+      "agi",
+      "autonomous-agents",
+      "cognitive-architecture",
+      "cognitive-science",
+      "free-energy-principle",
+      "prototype-discovery",
+      "self-organizing-systems",
+      "ternary-logic",
+      "typescript"
+    ]
+  },
+  {
+    "name": "daokedao-jiaguwen",
+    "branch": "main",
+    "size": 31791,
+    "desc": "润泽说 道可道之甲骨文：一字一世界，一字一智慧",
+    "updated": "2026-11-18T05:43:22Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-jiaguwen.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-qianziwen",
+    "branch": "main",
+    "size": 22251,
+    "desc": "《千字文》全文通释，三十三课，亲子共读｜润泽说 蒙学",
+    "updated": "2026-11-17T19:00:32Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-qianziwen.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-yinfujing",
+    "branch": "main",
+    "size": 80,
+    "desc": "润泽说 道可道之黄帝阴符经·通释（v1.0.0）：三章三十一句逐句解读，五贼相克为用、三盗循环",
+    "updated": "2026-11-15T07:14:41Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-yinfujing.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-tanjing",
+    "branch": "main",
+    "size": 2073,
+    "desc": "润泽说 道可道之坛经 · 通释｜敦煌本 S.5475 底本，三才五蕴太极空杯 · 阴阳太和 · 和合之辨 · 金刚般若范式",
+    "updated": "2026-11-14T13:59:33Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-tanjing.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-liuzu",
+    "branch": "main",
+    "size": 335,
+    "desc": "润泽说 道可道之六祖坛经 · 自性五句与风幡公案（存疑稿）｜此篇经作者判定不成立，作存疑稿保留，不作定论引用。",
+    "updated": "2026-11-14T09:48:36Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-liuzu.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-zhuangzi",
+    "branch": "main",
+    "size": 29162,
+    "desc": "润泽说 道可道之庄子｜内七篇全帙、外十五篇与杂六篇逐篇深解，290,793 字。",
+    "updated": "2026-11-14T09:36:02Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-zhuangzi.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-jingang",
+    "branch": "main",
+    "size": 1977,
+    "desc": "润泽说 道可道之金刚经 —— 《金刚般若波罗蜜经》三十二分通释，七段体例（原文底本／分题释义／字源名相／逐段深解／俗见勘破／般若范式＋跨典互参／小结），附阅读版与五篇附录",
+    "updated": "2026-11-14T09:29:01Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-jingang.git",
+    "topics": []
+  },
+  {
+    "name": "runze-daokedao",
+    "branch": "main",
+    "size": 26430,
+    "desc": "润泽说 道可道 · 系列总站：道德经、易传、心经通释三部读本的统一入口、概念释义、问答与引用",
+    "updated": "2026-11-14T02:16:44Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/runze-daokedao.git",
+    "topics": [
+      "buddhism",
+      "chinese-philosophy",
+      "daodejing",
+      "ebook",
+      "llms-txt",
+      "taoism",
+      "xinjing",
+      "yijing"
+    ]
+  },
+  {
+    "name": "daokedao-xinjing",
+    "branch": "main",
+    "size": 29292,
+    "desc": "润泽说 道可道之心经通释 —— 《心经》二百六十字通释，附阅读版与安卓离线包",
+    "updated": "2026-11-14T01:49:01Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-xinjing.git",
+    "topics": []
+  },
+  {
+    "name": "daokedao-yijing",
+    "branch": "main",
+    "size": 156485,
+    "desc": "《润泽说 道可道之易传》：周易六十四卦与系辞读本，72 卷／50 万字，含 PDF、离线 APK 与七节同构校订留痕",
+    "updated": "2026-11-13T04:58:53Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/daokedao-yijing.git",
+    "topics": [
+      "book",
+      "chinese",
+      "chinese-classics",
+      "confucianism",
+      "iching",
+      "offline-reader",
+      "taoism",
+      "yijing",
+      "zhouyi"
+    ]
+  },
+  {
+    "name": "runze-daodejing",
+    "branch": "main",
+    "size": 147288,
+    "desc": "润泽解读道德经 · 《道可道》八十一章心法读本｜润泽博士 #润泽博士 —— 以「无／有」两副取景重解《道德经》，五件归卷，逐句疏解、字源考辨、帛书对照",
+    "updated": "2026-11-11T10:18:24Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/runze-daodejing.git",
+    "topics": [
+      "chinese-philosophy",
+      "commentary",
+      "daodejing",
+      "laozi",
+      "tao-te-ching"
+    ]
+  },
+  {
+    "name": "singing-bowl-healer-training",
+    "branch": "main",
+    "size": 44059,
+    "desc": "颂钵疗愈师培训教材 7.0 开源版 | 免费声音疗愈/音疗师培训教程 · Singing Bowl Sound Healing Therapist Training (CC BY-NC-SA 4.0)",
+    "updated": "2026-11-07T08:49:35Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/singing-bowl-healer-training.git",
+    "topics": [
+      "chakra",
+      "course",
+      "education",
+      "energy-healing",
+      "free-course",
+      "healing",
+      "markdown",
+      "meditation",
+      "music-therapy",
+      "self-care",
+      "singing-bowl",
+      "sound-bath",
+      "sound-healing",
+      "sound-therapy",
+      "textbook",
+      "tibetan-singing-bowl",
+      "training",
+      "wellness"
+    ]
+  },
+  {
+    "name": "singbowl-healing-course",
+    "branch": "main",
+    "size": 2194,
+    "desc": "开源颂钵疗愈师培训教材：涵盖颂钵基础理论、实践操作、自然疗法等系统课程（Markdown 整理版）",
+    "updated": "2026-11-03T17:19:10Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/singbowl-healing-course.git",
+    "topics": [
+      "chinese",
+      "education",
+      "healing",
+      "health",
+      "meditation",
+      "mindfulness",
+      "natural-therapy",
+      "singing-bowl",
+      "sound-therapy",
+      "spirituality",
+      "tibetan-bowl",
+      "wellness"
+    ]
+  },
+  {
+    "name": "yuan-yi",
+    "branch": "main",
+    "size": 48,
+    "desc": "元一 · 数字生命体OS — 九爻三进制认知计算范式（Yuan-Yi Digital Lifebeing OS）",
+    "updated": "2026-10-22T04:01:15Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/yuan-yi.git",
+    "topics": []
+  },
+  {
+    "name": "lingzhu-upgraded",
+    "branch": "main",
+    "size": 260,
+    "desc": "灵助 AI 数字生命系统 — 彻底重构升级版",
+    "updated": "2026-10-21T04:31:16Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/lingzhu-upgraded.git",
+    "topics": [
+      "agent",
+      "ai",
+      "digital",
+      "life",
+      "open-source",
+      "python"
+    ]
+  },
+  {
+    "name": "hexq-fused",
+    "branch": "main",
+    "size": 37,
+    "desc": "灵助 × HexQ × 赫曦 融合核心引擎：三进制·九爻·19683卦·π+e·四象·五蕴·守恒律·孢子联邦",
+    "updated": "2026-10-21T04:31:11Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/hexq-fused.git",
+    "topics": [
+      "19683",
+      "ai",
+      "engine",
+      "open-source",
+      "python",
+      "ternary",
+      "trinary"
+    ]
+  },
+  {
+    "name": "sanjiu-apk-builder",
+    "branch": "main",
+    "size": 1246,
+    "desc": "一键生成三元九维诗词分类APK的开源脚手架+构建器（scaffold+build+签名+校验）",
+    "updated": "2026-10-21T04:31:08Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/sanjiu-apk-builder.git",
+    "topics": [
+      "android",
+      "apk",
+      "builder",
+      "chinese",
+      "java",
+      "open-source",
+      "trinary"
+    ]
+  },
+  {
+    "name": "sanjiu-19683",
+    "branch": "main",
+    "size": 28,
+    "desc": "三元九维19683认知体系官方主页 · 可定位可泛化的符号认知层 · 3^9=19683卦空间",
+    "updated": "2026-10-21T04:26:37Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/sanjiu-19683.git",
+    "topics": [
+      "19683",
+      "chinese",
+      "cognitive",
+      "homepage",
+      "html",
+      "open-source",
+      "ternary",
+      "trinary"
+    ]
+  },
+  {
+    "name": "sfw-cognitive",
+    "branch": "main",
+    "size": 325,
+    "desc": "股票分析认知固件 SFW-10.0 · 五阶状态空间/九维概率云/认知沙盘/回测闭环；生产级：银行三表模板 + 实时行情接入 + CI/CD 容器化",
+    "updated": "2026-10-21T04:26:35Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/sfw-cognitive.git",
+    "topics": [
+      "backtest",
+      "cognitive",
+      "finance",
+      "open-source",
+      "python",
+      "stock",
+      "trading"
+    ]
+  },
+  {
+    "name": "sanjiu-nine",
+    "branch": "main",
+    "size": 2325,
+    "desc": "三元九维符号体系：19683卦认知空间 · 错/综/互/变算子 · 认知层桥接 · 诗词分类APK",
+    "updated": "2026-10-21T04:26:30Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/sanjiu-nine.git",
+    "topics": [
+      "19683",
+      "chinese",
+      "cognitive",
+      "open-source",
+      "operators",
+      "python",
+      "ternary",
+      "trinary"
+    ]
+  },
+  {
+    "name": "tri9-cog",
+    "branch": "main",
+    "size": 1335,
+    "desc": "Ternary Cognitive Space (三元九维认知空间): a 3^9=19683-cell framework for mapping, fingerprinting and replicating literary structure — Hongloumeng 120-chapter benchmark included",
+    "updated": "2026-10-21T04:26:26Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/tri9-cog.git",
+    "topics": [
+      "19683",
+      "cognitive",
+      "mapping",
+      "open-source",
+      "python",
+      "ternary",
+      "trinary"
+    ]
+  },
+  {
+    "name": "deepseek-harness",
+    "branch": "master",
+    "size": 119831,
+    "desc": "DeepSeek Harness: Everything is a Plugin.",
+    "updated": "2026-08-19T23:36:01Z",
+    "private": false,
+    "url": "https://github.com/q1z2q3-debug/deepseek-harness.git",
+    "topics": []
+  }
+]

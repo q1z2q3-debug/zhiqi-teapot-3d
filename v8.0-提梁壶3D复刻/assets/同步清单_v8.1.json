@@ -1,13 +1,13 @@
 {
   "project": "提梁壶3D复刻 v8.1",
   "generated_by": "tools/engines/_borrowed/manifest.py",
-  "file_count": 426,
-  "total_bytes": 165037697,
+  "file_count": 499,
+  "total_bytes": 184022098,
   "files": [
     {
       "path": "README.md",
-      "bytes": 24666,
-      "sha256": "1be373b780782b866c4ce07e02f80054871d9558aadd7f5d3bd6d9b882e6f573"
+      "bytes": 32670,
+      "sha256": "17e39ded82df5676ecfb278f9e159fa4cd935387a94e520bd1070aa778608eb5"
     },
     {
       "path": "archive/提梁壶3D复刻_v3.4_改前.html",
@@ -163,6 +163,31 @@
       "path": "archive/提梁壶3D复刻_v8.1_拓扑线描前.html",
       "bytes": 1098005,
       "sha256": "f01dc7ce26a32bdd80d4e375e7ac6ee0538c8ae727647e5df844b53200b721c9"
+    },
+    {
+      "path": "archive/提梁壶3D复刻_v8.2_拓扑复刻前.html",
+      "bytes": 1102121,
+      "sha256": "f723d5295b8923078c0a0fc19344709d56fdeed9534257154d5849a8349f3c6a"
+    },
+    {
+      "path": "archive/提梁壶3D复刻_v8.3_CAD前.html",
+      "bytes": 1111451,
+      "sha256": "d8be16a9c57828cc0ff27c63ec3375e049dd36540971216d83ce09deffbfdbe4"
+    },
+    {
+      "path": "archive/提梁壶3D复刻_v8.4_如实前.html",
+      "bytes": 1114941,
+      "sha256": "c1517a4a2740999048785b014933cfea3270f5b1a67c32eabd5b453eb8acb5bf"
+    },
+    {
+      "path": "archive/提梁壶3D复刻_v8.5_如实候选.html",
+      "bytes": 1116015,
+      "sha256": "7bb4a98c6a9fe178bc006e6c14f7737e25f00279a0c55edbd258f451516ad0de"
+    },
+    {
+      "path": "archive/提梁壶3D复刻_v8.6.html",
+      "bytes": 1118125,
+      "sha256": "d43828ba54d72a1b2fe7d88570f377a1e78e55429c9ff60a8e6a6a0da6e79b9b"
     },
     {
       "path": "archive/改前_侧.png",
@@ -437,7 +462,12 @@
     {
       "path": "assets/3D形态审核.json",
       "bytes": 609,
-      "sha256": "174ca327636edfd33e42e87bf4b6726073b0ca2ee2d0a90d171e9c0c88e2f0de"
+      "sha256": "3d030bcf9ebf14788670ed2cd2b1b5eee651c2f29f24232086f4d5086cb34678"
+    },
+    {
+      "path": "assets/CAD流程莲花细化审核.json",
+      "bytes": 8181,
+      "sha256": "8e4e05cce28aed31651befb61d4ab7fdf328258d024ff0beb6dacf9a9b032156"
     },
     {
       "path": "assets/_inline.js",
@@ -460,19 +490,24 @@
       "sha256": "27e6ce20f19607376e181f86891a4dd9904fa4817e38767b6701a11356894e50"
     },
     {
+      "path": "assets/俯视装配拓扑审核.json",
+      "bytes": 7477,
+      "sha256": "dfe632d1470f7c46d37fc6a04e60a243e8112dc6c13d04665e00470d0d335b57"
+    },
+    {
       "path": "assets/元认知循环.json",
-      "bytes": 3651,
-      "sha256": "c2c6e12c5d4a2d68be257a7da7defa46e88dbb6896c65ea6f9c5e6338581e5c0"
+      "bytes": 3669,
+      "sha256": "9664891b4ed8a50e32f73c12c18195f5adc1dbf07b02958f3897f1d8ab7897b8"
     },
     {
       "path": "assets/分组与孔向审核.json",
-      "bytes": 6099,
-      "sha256": "540c71a2336059fe4f5f2de13d25742f7903e16e11841815514f40c82d6641b4"
+      "bytes": 6095,
+      "sha256": "f207ac81db21e0ba6226017af64469f0ddf5c6c07a96620c734f19f018233ab3"
     },
     {
       "path": "assets/删繁就简审核.json",
-      "bytes": 6315,
-      "sha256": "a92c011febbc17bb49d5a6165e9eddb576816bc1d24a9e316e001ef874fe83da"
+      "bytes": 6319,
+      "sha256": "1c657b63f40984993d77496fcfe1458dd485877914e05f42ecf52a33ec568902"
     },
     {
       "path": "assets/参考_三视图线稿.jpg",
@@ -486,8 +521,8 @@
     },
     {
       "path": "assets/壶口精修审核.json",
-      "bytes": 2227,
-      "sha256": "2016ec33adfde0add876aa73765c168ea10f88d51670798d9c96dbeab08efe1a"
+      "bytes": 2225,
+      "sha256": "ec3bda151f6e17144efe57d6ac5402f2cac486319d013b8c843d79f417bab227"
     },
     {
       "path": "assets/壶嘴拓扑示意.json",
@@ -496,8 +531,8 @@
     },
     {
       "path": "assets/壶嘴正视图复刻审核.json",
-      "bytes": 1540,
-      "sha256": "7c106e533e56eee8ceddc29efc0a4343811d916bc1dd820ec9a00d05db9ab5ea"
+      "bytes": 1542,
+      "sha256": "f1266a546f3a221b79a09da88410e7c40d89fbfbfff181fc5acb4bfe37852e2b"
     },
     {
       "path": "assets/壶嘴细节规格.json",
@@ -511,68 +546,83 @@
     },
     {
       "path": "assets/壶耳融合审核.json",
-      "bytes": 6282,
-      "sha256": "11b83c9edf56f5b53caec4e0c0abfdf6f2f782ba46b8e0e980415a0874a735ca"
+      "bytes": 6271,
+      "sha256": "99553a10115c56f4810c82e14256568909f28f5ae8d7f1e22bb1ad21a8ad15f6"
     },
     {
       "path": "assets/复刻自检.json",
-      "bytes": 5942,
-      "sha256": "959008365388af115b703b9455b1b1e2771e0c93d28cb14fc5f19c6b7b4de476"
+      "bytes": 6235,
+      "sha256": "075f2b8160dae2c9a26d5ef9f1958d879ab5e2eb2cbc3f457b8db1a764c1568c"
     },
     {
       "path": "assets/复原度核对.json",
       "bytes": 2459,
-      "sha256": "865d0c8b57e1170441b221325605a6c9e8f1abbfdd2d5eff0566546b087081b7"
+      "sha256": "3ec0d082e936cc62bf6219bb79ddc0fa19655d791fefb8c059ad02d8eb5f4590"
+    },
+    {
+      "path": "assets/外部一致性尺审核.json",
+      "bytes": 6607,
+      "sha256": "0777b8658f207acf624b7058bb2c3b4020a3e0a1e2e9215ff682e8cc4d03c881"
     },
     {
       "path": "assets/多维互证引擎.json",
-      "bytes": 154163,
-      "sha256": "95709c81f96faf5d08fa676dfd0d52d368e913f2a4f9cfbfce28b38c339ec54b"
+      "bytes": 154214,
+      "sha256": "3db616c0f3f690ba9df4d1c126116f75aa50d6727f4ec95069446e5898a6c2a2"
     },
     {
       "path": "assets/帽檐飞边审核.json",
       "bytes": 1020,
-      "sha256": "783d587e8cd00e577de5d1911672d8009f6ef2e835f5fd27773466df6ec81443"
+      "sha256": "c725b4df2ae7aeb4b394a318672c8eb7fa07d48497683c1dd01dc79e8c9980ed"
+    },
+    {
+      "path": "assets/开放莲花与沿杆叠瓣审核.json",
+      "bytes": 6842,
+      "sha256": "dcc8899c3443e9277d22f90c43027c695d1c9a52a71ff0fee14690e7d27a13cd"
     },
     {
       "path": "assets/手把优化审核.json",
-      "bytes": 3388,
-      "sha256": "45b874c4889ea3dc9e0e2ac0a5138e9197dd67845ce5983a0dd0da442f1ffcb1"
+      "bytes": 3392,
+      "sha256": "aded8739449161041763c2324a9697e05aafdb768535f2bb211b5cbb2897baa5"
     },
     {
       "path": "assets/手把位置审核.json",
       "bytes": 3623,
-      "sha256": "72e85157ec4b926e0aab2f6d051932acf29808c682b011e6542056f21144eec3"
+      "sha256": "cb354a5848fb914b907a6cb6db3a541687754ac40b34a25866b3559629801635"
     },
     {
       "path": "assets/手把细节审核.json",
-      "bytes": 1865,
-      "sha256": "9dd1d0d915ca5ced790dd628af62ca71c789e229bf083703e0b7f30355714834"
+      "bytes": 2200,
+      "sha256": "c5e5c41ec2fee4d432d116b550880c026e8aeac87f2cf92386ad8cbec0a51477"
     },
     {
       "path": "assets/手提把显隐审核.json",
-      "bytes": 3525,
-      "sha256": "fefe60b900221a40b14d1dc13af0184a49403d26948ec2d60eafc22dd38b6b02"
+      "bytes": 3524,
+      "sha256": "23a7ca09bcdd021119f133f2401451bf53bb9b750550b377b32c2ca8113a7fba"
     },
     {
       "path": "assets/技能借鉴升级审核.json",
-      "bytes": 5222,
-      "sha256": "8078d6d73796f6257dab9c39cbcc84ed609c6ad75f4abbc40cb5984f58d254a0"
+      "bytes": 5226,
+      "sha256": "6f8f17e861fcc7e00c15b2aa60ec3a9f0d88495dcf5cfbb23c65040a52504955"
     },
     {
       "path": "assets/拓扑线描三维展示审核.json",
-      "bytes": 5063,
-      "sha256": "bf09bb06a320636e33bb1b1025d584fafcea438a5d6506676b2bcfaada1a649f"
+      "bytes": 5530,
+      "sha256": "50c99b4813feec2886817589195fbebcea9016c2697fa09487230954fe32160f"
+    },
+    {
+      "path": "assets/拓扑线描参考复刻审核.json",
+      "bytes": 6031,
+      "sha256": "012afaeadfd9737871772b7379ac277a5dbea519322e43459b2530a4ea6c79c4"
     },
     {
       "path": "assets/拱端参考重建审核.json",
-      "bytes": 8393,
-      "sha256": "18d0197173675f8e9585d965f8190db0114717264e12ef329576ff5c1d16d0b5"
+      "bytes": 8401,
+      "sha256": "96efd6c9cdaafed0e9c505dcfe7f90bacaae94044b1c522b1cb13ddb001c5c1f"
     },
     {
       "path": "assets/整体审核.json",
-      "bytes": 1773,
-      "sha256": "f9881447e31e669d8c11e5a20221bb7018abb47f4eef289f8938612f2d272f09"
+      "bytes": 1772,
+      "sha256": "ddda67b798a7984f7430a27e796848e83761860902c5260ecacdbc7593b2d529"
     },
     {
       "path": "assets/新参考图/用户红圈截图.png",
@@ -631,63 +681,228 @@
     },
     {
       "path": "assets/真穿孔审核.json",
-      "bytes": 6388,
-      "sha256": "f620c3aef57b56bd41153c4cc270378c9bd02f3d706cc864a25e6b4e76d7c8b9"
+      "bytes": 6401,
+      "sha256": "b13fde5782b07fe7242e7a7f322c49edb3df637e8ec247c73605433340a7c471"
     },
     {
       "path": "assets/示意图适配审核.json",
       "bytes": 3961,
-      "sha256": "e7314917bf9d7aad664f5ffb59a255a75cce922ff20ec489ef82f7b86ea9c15f"
+      "sha256": "e71150c69cd8c371de182bc0968bab8f86b8d073951c1aeb8f1a59206b29ced6"
     },
     {
       "path": "assets/立体模型_视觉外壳.obj",
-      "bytes": 168626,
-      "sha256": "235ed4d762fafa1b433d73588c60a903275f253b82f9b62830ef0098a21efdb2"
+      "bytes": 182609,
+      "sha256": "1d328b2ffa248916e38226830887f94aaef376d0a115685f89ca6fe11a70ec2c"
     },
     {
       "path": "assets/立体模型_认知补全.obj",
-      "bytes": 446926,
-      "sha256": "ea3b81c84697f7e73015399cfead0bb1bb96d68e636e1afbeb90fbf09748b54c"
+      "bytes": 437699,
+      "sha256": "0b95cf960186b2f4927da376b0b9b66d63c9254af9f50ea1f0df16b275c3e991"
     },
     {
       "path": "assets/耳孔插销审核.json",
       "bytes": 6952,
-      "sha256": "e6681a2d5eacbed148cf8e1e4cdd7383708a7f04b8dfad608317c8ea28ea766a"
+      "sha256": "9194ba4ba04243406c0ed6f7167bb75e62fb88334b940596377de51b3b8d6c27"
     },
     {
       "path": "assets/耳柱加宽审核.json",
       "bytes": 4137,
-      "sha256": "0f0645b50c69e68c3308c409ec04df34b0230bc56b072919d2abea4b63b3ec3b"
+      "sha256": "ea3d3a2cb8ddeb9da5aae5d661f27748c47f34793bcb01be045fc54ae9a6c8bd"
+    },
+    {
+      "path": "assets/自动证伪器审核.json",
+      "bytes": 5786,
+      "sha256": "8f7134f33e1ddb27a1dc7963208517e05cadb68067ebee40a3cefd94dc4be30a"
+    },
+    {
+      "path": "assets/自指导回路审核.json",
+      "bytes": 22357,
+      "sha256": "d119f2abf4c5e4caf9d05e8ca0d0685b3a328a41cdc9fcb0853fb578a7cf768d"
     },
     {
       "path": "assets/莲纹融入提梁杆审核.json",
-      "bytes": 4447,
-      "sha256": "6755fe91c65fe365e6dfad3e70f716aed20ce6f2321dbbcf22927be25bff7720"
+      "bytes": 4646,
+      "sha256": "4a6c536b0faf21e0681868e5dc24073d2c71888632118e389883826b115f80cc"
     },
     {
       "path": "assets/莲花提梁审核.json",
-      "bytes": 11047,
-      "sha256": "1942c0679886a2a62cb448f256eb7a0efe8a8fc97b96a0416615870433995070"
+      "bytes": 11053,
+      "sha256": "b514dd6828b5bd2cbb17a73f31489e58a6b3f80643c073969e388e765bd33a23"
     },
     {
       "path": "assets/莲花立面重构审核.json",
-      "bytes": 11569,
-      "sha256": "8338bb08869b940f8cfc0026aa87048106b50955365ba077988b5497b800307d"
+      "bytes": 11826,
+      "sha256": "c26e2fcbb3235cb1bbaf5d1cb67ff985b4c4587c6a9c72171d7771d730d900ec"
     },
     {
       "path": "assets/评测规格_v8.1.json",
       "bytes": 6904,
-      "sha256": "f72faa13e0fe22c9bf79e6888cb54afc67a8550fd64b4c9f9067d70140c39ea6"
+      "sha256": "c95d68157a741316c74df39c3ebd2d3abf68d1aebb298e832b631e88de06b567"
+    },
+    {
+      "path": "assets/跨仓学习/_repo_trees.json",
+      "bytes": 6078791,
+      "sha256": "cba4657e8d343bcb7d10da2940eca156fdd77c5f73c9e7147ae1723c6b3fe8ab"
+    },
+    {
+      "path": "assets/跨仓学习/_repos.json",
+      "bytes": 43981,
+      "sha256": "628581987d938f4d3eb681ea6b9a27d8f8174caed7e66691413868126139c675"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/aether-toon-island__skills_toon-3d-scene_SKILL.md",
+      "bytes": 5574,
+      "sha256": "f715df468e73592dce9ca93f2f5841361394eb7a1b9ad7452a0eaf457469b17a"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/aether-toon-island__skills_toon-3d-scene_references_shader-recipes.md",
+      "bytes": 4943,
+      "sha256": "352b1214e6230012898a4905a992d4cc754cfe19f2874835a16b7bb444f57a26"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/bodhi-teapot-3d__cognition_01_元认知内核_OCVAR.md",
+      "bytes": 3917,
+      "sha256": "50f78e0b37515d5021eb8e292a07217f4393d98474eb86f9f7169d5424e576e5"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/bodhi-teapot-3d__cognition_02_自指导推进协议.md",
+      "bytes": 5179,
+      "sha256": "117acf2fe00bc9b7579ad3b8db5797bfe077f7d5ef99a09e4f59992abb2adfff"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/bodhi-teapot-3d__cognition_03_Agent思维与灵魂_法则集.md",
+      "bytes": 5003,
+      "sha256": "1174d7b940f59278e85314ab467ff45e5d18751ad431df151ab0736cda86cc18"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/bodhi-teapot-3d__docs_24_1D2D3D4D融合互证引擎报告.md",
+      "bytes": 5320,
+      "sha256": "b27696df3f25f2fd5250aa909161b03f433835d24c1dce01f4a80de7c161fff8"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/bodhi-teapot-3d__docs_27_D7自指导执行器与第四次判据迁移报告.md",
+      "bytes": 6710,
+      "sha256": "77abd1709433dc60a4cf5eb60395503ff8cb25228f5533e409255ab5c4b30b11"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/bodhi-teapot-3d__playbook_18_升维引擎与校准体边界.md",
+      "bytes": 1287,
+      "sha256": "d7d5fa8e5ed12b9b1c79fc8f2a819c285d44988326570d680c36e8f7feb8b568"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/bodhi-teapot-3d__playbook_20_引擎落地到真实网格.md",
+      "bytes": 1336,
+      "sha256": "9486571175722d1fdea683373034d77ab5fa199f07339f4fef971a7d2d5d355e"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/bodhi-teapot-3d__prajna-kettle-3d_细节适配_3D细节差距清单.md",
+      "bytes": 2006,
+      "sha256": "58bfd85980b82fae38762e847b08eea37e173028d7301f6bb8ce6233c1652e40"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/bodhi-teapot-3d__prajna-kettle-3d_细节适配_一致性9999门槛报告.md",
+      "bytes": 6986,
+      "sha256": "653bc9df61563f60e3f00594e0e92a5a8587ce9bed61d4237cb75cb333ff9d86"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/bodhi-teapot-3d__prajna-kettle-3d_细节适配_一致性尺子.py",
+      "bytes": 4506,
+      "sha256": "2044e82c43e03d9e38d0ce6e46c379c97b1be468c7f1b36db27c5e58642c7b04"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/runze-math-proofs__lean_README.md",
+      "bytes": 3101,
+      "sha256": "4b39219dd55d92cbf32e70475db1549a81696581a30a05f9da9a0114927a2ae2"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/vector-replica-kit__docs_SKILLS.md",
+      "bytes": 21222,
+      "sha256": "4b186f5050fd9859d29ca9e4163ef7be47480835999b757fbd8e2be5e295d509"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/vector-replica-kit__docs_gates.html",
+      "bytes": 7032,
+      "sha256": "23f37a69460c4506ce3347ff0b8cf8357d14312e98d1dff92b0993def4c1ac8e"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/wanyou-lingzhu__SKILL.md",
+      "bytes": 5535,
+      "sha256": "77694eb17bf756eb333be8324dddf9e9ff527023beb52f9f1d96076fc52d9455"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/wanyou-lingzhu__agent_metacognition_loop.md",
+      "bytes": 1870,
+      "sha256": "2aef60a13e832affa8eb0996c7b6705eb42400a5c6ad2ccac649c10626d37bfa"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/wanyou-lingzhu__agent_self-improvement_engine.md",
+      "bytes": 11880,
+      "sha256": "0a7a3513df26a54efc872521e1c637391297e6dc83ff2e3066a0c7f544c4e903"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/wanyou-lingzhu__docs_v3.2.0_融合互證引擎報告.md",
+      "bytes": 4218,
+      "sha256": "18bb46348a8811ca6345ec5e82c0921b2c583585f9451f34a123de7f4311a321"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/wanyou-lingzhu__docs_引擎矩陣.md",
+      "bytes": 5289,
+      "sha256": "56cabd8679cd14d44adc4cf6627903e0b998384f5e15aae2e54f15795bdef388"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/wanyou-lingzhu__projects_prajna-handle-teapot_model_engineering_工程假設與缺口清單.md",
+      "bytes": 2585,
+      "sha256": "73fce9c7d87bf847e5e74ea2ae0a11ff12ea76b6af4fd5c5ffa411b61b062666"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/wanyou-lingzhu__projects_prajna-handle-teapot_model_engineering_工程檢驗清單.md",
+      "bytes": 1270,
+      "sha256": "bdc741d7990c24eb831b0ddc3e379a9d099db0969040783d00343be433acf1a8"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/zhiqi-shangxiang__cases_bore_源_形制规格_v5.md",
+      "bytes": 13509,
+      "sha256": "e403b64817b3930dd1d89530519481d148dd5df97d0eaa93ecd3593379da0443"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/zhiqi-shangxiang__cases_craft_tools_lineart_audit.py",
+      "bytes": 14745,
+      "sha256": "81404da1333612180c0a801c2480fc2ad5e0a65c0aa76ab5c3f00742025ee765"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/zhiqi-shangxiang__cases_craft_tools_replicate_v3.py",
+      "bytes": 22423,
+      "sha256": "7a5773434cad53285b7837235bb347023106c1add08f1ca9f212ba0359247f2c"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/zhiqi-teapot-3d__docs_17-融合互证引擎与9999协议.md",
+      "bytes": 7495,
+      "sha256": "a2b4a2ca73ea4bcb933666a9b0418078f164554ff65d922970b3644c32f7b697"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/zhiqi-teapot-3d__docs_19-球面认知投影升维与扰动裁决.md",
+      "bytes": 5043,
+      "sha256": "61fcc5c0dc5c180474b55008b9b2e837a38cc93f119a0a31667417fa87d40841"
+    },
+    {
+      "path": "assets/跨仓学习/精读原文/zhiqi-teapot-3d__reference_专家指导-形制复刻突破方案.md",
+      "bytes": 43638,
+      "sha256": "1f9a35c3ef0462b1381391a25677c474cd24c2cf711dbba653d089be1b670b7b"
     },
     {
       "path": "assets/轮廓闭合审核.json",
-      "bytes": 1234,
-      "sha256": "46bd99d2c99ef716441537365042748cf42d78689a913bae12e50b61c813f377"
+      "bytes": 1235,
+      "sha256": "1a73ea09e63857ef757c52e87cda70d179636e56b108fe8a948d7ae91edc4eb7"
     },
     {
       "path": "assets/连接处连续性审核.json",
-      "bytes": 2115,
-      "sha256": "525944c8d8d258ac579cfb25e5ce0dd7e34653b825eae4a6c61571e2e42d44f3"
+      "bytes": 2111,
+      "sha256": "0293a6bb3f500d9dd3f9a9def77b9a1b72d0e87dad88014b59f01ebe6dc397d8"
+    },
+    {
+      "path": "docs/CAD流程_莲花细化.md",
+      "bytes": 5958,
+      "sha256": "874d5ac72e54e068b242509b3242cb6ffe80f2d8c589eeb50b88a7e9e44b484e"
     },
     {
       "path": "docs/SKILL_壶嘴形态渐变链.md",
@@ -710,9 +925,14 @@
       "sha256": "9a25fa71a736dc5d9e8c5727613ac2803a4a053203b2c6e14ddcd3e4ea3d1454"
     },
     {
+      "path": "docs/俯视图为我所用_拱顶装配拓扑.md",
+      "bytes": 5581,
+      "sha256": "361341388a2d86f6394f381a06e3203cdfd16279d0b49d1bbc2ed8a9994cdd8c"
+    },
+    {
       "path": "docs/元认知循环记录.md",
       "bytes": 4710,
-      "sha256": "17130bc6e1bf5f37dbbe461357e91860a2e3b384879102bf0a5c8839b859fe8d"
+      "sha256": "e0b20ae0aa0d74100f5690b7a65f9c90be575b389fe81cb8712d10e136afce7e"
     },
     {
       "path": "docs/分组拆分与孔向修正.md",
@@ -721,8 +941,8 @@
     },
     {
       "path": "docs/反思与照搬清单.md",
-      "bytes": 44526,
-      "sha256": "4907ccd5a48c0d957f3f71fddc89d7b92b5306d438b84253866a4d69b474179a"
+      "bytes": 52319,
+      "sha256": "e389bf55e2292c7427278fb826151a63b69705666ed7944c5050774672c37228"
     },
     {
       "path": "docs/壶体棱角确定.md",
@@ -766,13 +986,18 @@
     },
     {
       "path": "docs/复刻说明.md",
-      "bytes": 29067,
-      "sha256": "56073990f87800b832858a641734331e4d505351f85cd14fef96f9bc458260ac"
+      "bytes": 35493,
+      "sha256": "c15c34acfc6d92cb4fedce3a860e40418d8477cf8471e44caf8e9e31e391a675"
     },
     {
       "path": "docs/多维融合互证引擎与9999.md",
       "bytes": 7487,
       "sha256": "7707f2a2e4ba7a2029eff617ee76cc50e848fc3ba80e1f02d41915ceea0014fc"
+    },
+    {
+      "path": "docs/如实设计_莲花诊断.md",
+      "bytes": 5635,
+      "sha256": "5a49b9d566d6315a26b0cb113390bbf5e6fe299fa5c390d7c2d21378160f6faf"
     },
     {
       "path": "docs/审核尝试留档/_u_3D形态审核.log",
@@ -840,6 +1065,11 @@
       "sha256": "8e776750d1e6ffa386b1d7a7674f11243db75b4b6133f11bd50e7795098aa945"
     },
     {
+      "path": "docs/开放莲花与沿杆叠瓣.md",
+      "bytes": 6649,
+      "sha256": "70ede1f1caae53069a58a60119b664a93d9c0c55b3a0b5de4f3c7ce68aaf3263"
+    },
+    {
       "path": "docs/手把优化.md",
       "bytes": 3816,
       "sha256": "9621c50d1fffe382c0794dc9d53e6d86d5c9cdf073028f55daf2993e837a3db6"
@@ -888,6 +1118,11 @@
       "path": "docs/拓扑线描三维展示.md",
       "bytes": 4152,
       "sha256": "19a658b443b6ebd0cb4581f236f192e4172e8531a777221516231086d4ffe52d"
+    },
+    {
+      "path": "docs/拓扑线描参考复刻.md",
+      "bytes": 9097,
+      "sha256": "bcf96db949c52eb0ccc2a43ab918a694160e7e4445365a4bfb25c3375e89d62c"
     },
     {
       "path": "docs/拱端按参考图彻底重建.md",
@@ -960,6 +1195,11 @@
       "sha256": "ee1cf06014e8a261c02c6fe3e897b0dcf490a17696bd47f8010a5b1da6685278"
     },
     {
+      "path": "docs/跨仓学习与突破升级.md",
+      "bytes": 8142,
+      "sha256": "e0666a6415f0afa1d5759b363c78cfddae860e67ff5ac65de96802d26fe8e4ca"
+    },
+    {
       "path": "docs/连接处与壶口完善.md",
       "bytes": 5177,
       "sha256": "de713d95172a43d9d54569aa4e71b98e32d3ce3b161d099844768902533ea3b7"
@@ -1011,18 +1251,18 @@
     },
     {
       "path": "shots/01_六视角.png",
-      "bytes": 801322,
-      "sha256": "b8e2afeddaebc442bd1314323b0f77ef1cf24227db733fc067719607343121a8"
+      "bytes": 786275,
+      "sha256": "388a737f5e9986359f815d1df6c02e76d73077ac0724c7d8c6f8872fdda9dbb0"
     },
     {
       "path": "shots/02_表达与线框.png",
-      "bytes": 793007,
-      "sha256": "44fcea6c6445df88255b495f2babba71dceb144bd93d051188ee3859b2a307b0"
+      "bytes": 771131,
+      "sha256": "c694e2e20eaca88a02f99ec2fd969e94c623ab99a040dd82375f07350e094dbd"
     },
     {
       "path": "shots/03_三视图.png",
-      "bytes": 641702,
-      "sha256": "f9025e580697206ab7001c51e0d92e8101a5e85e32742f19fbdfc367234acaa7"
+      "bytes": 623923,
+      "sha256": "35ed7e77874163d1d9b57f11e545d16a12ff2fc13883b4642d294ed43ed736af"
     },
     {
       "path": "shots/04_原图与复刻对照.png",
@@ -1046,8 +1286,8 @@
     },
     {
       "path": "shots/07_壶嘴三视图对位.png",
-      "bytes": 257967,
-      "sha256": "7621d2141f0f7a7060c0766905ae4bda372bac08907f26642df39fd64bbfede9"
+      "bytes": 257789,
+      "sha256": "ac16d65def1888c5a7d2660a8ae853b74e8eb275239f68e4ab97f0bb8215bf84"
     },
     {
       "path": "shots/08_灰陶三视图复原对照.png",
@@ -1066,8 +1306,8 @@
     },
     {
       "path": "shots/101_拱端参考重建审核.png",
-      "bytes": 358547,
-      "sha256": "8617c1ff217343bb28ff2b88f66bb1801911fb91fd495bdd089ede105d54adcf"
+      "bytes": 360736,
+      "sha256": "5921306657fcca64b9e95b3b5b440d6664e0326d8692eaf2b1d0961dbf055d83"
     },
     {
       "path": "shots/102_v60标准侧.png",
@@ -1091,8 +1331,8 @@
     },
     {
       "path": "shots/105_莲花立面重构审核.png",
-      "bytes": 248834,
-      "sha256": "72a1a3508df67dd13ef0baa45d760019328536bba82d8e5f1364aab43a37ea4b"
+      "bytes": 248985,
+      "sha256": "4d224f035c3445e1d3c82c3b7653c73cba206f3063ff06283846dbbb04791d45"
     },
     {
       "path": "shots/106_v70标准侧.png",
@@ -1116,8 +1356,8 @@
     },
     {
       "path": "shots/109_莲纹融入提梁杆审核.png",
-      "bytes": 332534,
-      "sha256": "6fba2267383f2e56c8045803f3f4fab1b68a2f8cdc8b2ae546f87d8eccc790d4"
+      "bytes": 336948,
+      "sha256": "de31d318d2a6f7cafaa06da05522887091bd3dc687c12f866e76faae39263560"
     },
     {
       "path": "shots/10_升级后壶体与壶嘴3D展示.png",
@@ -1141,18 +1381,18 @@
     },
     {
       "path": "shots/111_六引擎互证总览.png",
-      "bytes": 115350,
-      "sha256": "e00a05e05c5587dd6afa9595c5d8c1dcf41b2a3992eb273a561a36a0ffd4a6f5"
+      "bytes": 116585,
+      "sha256": "f94c95fa628843462dc6b14a1c45204956c2b75a9038529c0abc77e38dfdd792"
     },
     {
       "path": "shots/112_360认知投影环.png",
-      "bytes": 177297,
-      "sha256": "86110338b5788136a67c049246d9cd5a6ae55e55f6b9113ca0607703d70dd820"
+      "bytes": 175262,
+      "sha256": "5553a905a7d0517852432e43c63771872721cfdfe837eb7fa15be60c4d9193e3"
     },
     {
       "path": "shots/113_立体模型构建.png",
-      "bytes": 244089,
-      "sha256": "68901c0f3630c6d102dd4a81ac0210408a4ce411221f0f81504d27daa12f778c"
+      "bytes": 241661,
+      "sha256": "533fbe57efd92b0beeb62e982d733b536c0a0914c177299b57d51448d3a60659"
     },
     {
       "path": "shots/114_v80标准侧.png",
@@ -1171,23 +1411,98 @@
     },
     {
       "path": "shots/115_技能借鉴升级审核.png",
-      "bytes": 163194,
-      "sha256": "76e51698ba82ab126c58683dd247b1203c909ef207709364cc63573f0143a2b3"
+      "bytes": 162232,
+      "sha256": "d3636cf28eaa4a03740ddfbd0ade3e9ff44f94229ce0a542c3f3bffff82af852"
     },
     {
       "path": "shots/116_拓扑线描三维展示.png",
-      "bytes": 562269,
-      "sha256": "294bb77dfd0e7630d31b88efe21bc5966634e0eec3f8cfea777d429623b02f52"
+      "bytes": 569858,
+      "sha256": "1da5949cc5e8962fdca7fd7ffc699e94b3959f4946c20141cb9210029803c0a6"
     },
     {
       "path": "shots/117_拓扑线描审核.png",
-      "bytes": 247720,
-      "sha256": "e28f7eca3da25bf467f21050beda37f66b257d29575121d201ef517cfd6105e3"
+      "bytes": 249822,
+      "sha256": "b5be77303a5a7b951c4e53056af45519bb8afff997426258cf9d632080e5e8c4"
+    },
+    {
+      "path": "shots/118_拓扑线描参考对照.png",
+      "bytes": 641064,
+      "sha256": "babdcfa8b540a57f798b820dd8ad8269e8ff6716225cb67f458ba869ca404718"
+    },
+    {
+      "path": "shots/119_T47审核.png",
+      "bytes": 235239,
+      "sha256": "eb8d51b4e97fb6037e4227775bc380c51ebfd6fbdaac2417cc4d8b902638ca83"
     },
     {
       "path": "shots/11_3D形态审核.png",
-      "bytes": 558214,
-      "sha256": "4dadac6cbc6482f58cfe8da104e554a7f93883562a7e8c57875930cd9841566d"
+      "bytes": 551597,
+      "sha256": "98c41924051b05c599302fc670c68fb17236440940fde5e94a5ca606d10acf91"
+    },
+    {
+      "path": "shots/120_CAD六机位工程图.png",
+      "bytes": 859488,
+      "sha256": "0d3cf647e46d98063a16beb3432164c1b80ee367c60e429aa0fa91afaa51c959"
+    },
+    {
+      "path": "shots/121_T48审核.png",
+      "bytes": 269091,
+      "sha256": "9e9cf1c7eee78ba8940f69f2d3f9cfe5d4250ac2598f37320e9f4fb087778b5d"
+    },
+    {
+      "path": "shots/122_一致性尺体检.png",
+      "bytes": 471732,
+      "sha256": "1a7e9df15ac48e47912779f01dfa548ce400ba1f05166df9ad81a96c3ec14b9f"
+    },
+    {
+      "path": "shots/122_如实设计莲花诊断.png",
+      "bytes": 897361,
+      "sha256": "56879407b7b6424b41f73fb978c806bde501a3bd2b9e96a84d154fdd766d8bbd"
+    },
+    {
+      "path": "shots/123_一致性尺diff.png",
+      "bytes": 6362,
+      "sha256": "3af891eed1445f72fb7582554db84410d7677cead997513ad7c48025f4bca263"
+    },
+    {
+      "path": "shots/123_俯视装配拓扑.png",
+      "bytes": 441603,
+      "sha256": "4103d3d98e0ee00eacdceafa129b502b7982b296dfd1bdc1f903f03c888c8eae"
+    },
+    {
+      "path": "shots/124_T49审核.png",
+      "bytes": 216004,
+      "sha256": "28759836d8340eb9f7aa6da9dd8652e798d4d1033b9a469b0b3a44d76e8eb163"
+    },
+    {
+      "path": "shots/124_自指导回路.png",
+      "bytes": 127530,
+      "sha256": "80e36bd4f26586497af188def39878ff647f52046585a3cc94fac5841f1943b0"
+    },
+    {
+      "path": "shots/125_取舍解开三轮对照.png",
+      "bytes": 567496,
+      "sha256": "a539172a106b9138c58d31bbe94d45dbc4676d03bd58a1202f6dbcfe1f78fdf3"
+    },
+    {
+      "path": "shots/125_自动证伪器.png",
+      "bytes": 145184,
+      "sha256": "c0ca32122f9d11592b6431954410cf619eb376ee213921070b3f8f6ee08f6ad1"
+    },
+    {
+      "path": "shots/126_开放莲花沿杆叠瓣三视对照.png",
+      "bytes": 765340,
+      "sha256": "9eb91a654394547ed82170e45708ad6b7fe380cd840dfaa7d56fe697245b389a"
+    },
+    {
+      "path": "shots/127_T53审核.png",
+      "bytes": 224079,
+      "sha256": "eef51fe53a964dbc64805e6888ad5cf24624417d2ad190824b0d588fc7654e2b"
+    },
+    {
+      "path": "shots/128_开放莲花升级对照.png",
+      "bytes": 1006598,
+      "sha256": "9137acffb2d41b128a4d575e6f0377d07b21501911c776ebedb87133f8621d08"
     },
     {
       "path": "shots/12_壶嘴细节图_待确认.png",
@@ -1206,8 +1521,8 @@
     },
     {
       "path": "shots/15_元认知比对循环.png",
-      "bytes": 714211,
-      "sha256": "7e0105d5b6647b4397d6d893b99d4cb18873764e092c27bb18abdc6959adac4c"
+      "bytes": 714260,
+      "sha256": "7fe957ee1b1fb27bc825002115a6f378810be459f46e5b0cb549409459378927"
     },
     {
       "path": "shots/16_v35改后壶体与壶嘴3D展示.png",
@@ -1246,8 +1561,8 @@
     },
     {
       "path": "shots/23_壶嘴正视图复刻审核.png",
-      "bytes": 354877,
-      "sha256": "1aa71d15e9a55f32fc20a6f32317be01a4fdac56ab2c8c14e0514a5c37e6a9d5"
+      "bytes": 355891,
+      "sha256": "a1f9483a04238b99f782784172183a66cc737beab7c5fe73d99e22d71deff605"
     },
     {
       "path": "shots/24_v39壶嘴正视图.png",
@@ -1256,8 +1571,8 @@
     },
     {
       "path": "shots/25_整体审核.png",
-      "bytes": 262843,
-      "sha256": "29fefe5b27f857a9f539105226e9d36add5c289ef5009e1fd0fa8aa1a8ea06a4"
+      "bytes": 260599,
+      "sha256": "657f7c724d29fc23ff963fc0eebbca41bc325f1ae81c84d15f6c03afcb62bafd"
     },
     {
       "path": "shots/26_新工程图三视图对照.png",
@@ -1276,8 +1591,8 @@
     },
     {
       "path": "shots/29_连接处连续性审核.png",
-      "bytes": 463086,
-      "sha256": "94f734166383c4000b72f1590ff2f1faa75205ca6858665b200a90c5615143c8"
+      "bytes": 462839,
+      "sha256": "e2613cbbbc72bae0dfcc550d9945c4e93a18cafbaf555066ae84014b07025da5"
     },
     {
       "path": "shots/30_连接处完善改前改后.png",
@@ -1391,8 +1706,8 @@
     },
     {
       "path": "shots/44_三视图整体审核.png",
-      "bytes": 362093,
-      "sha256": "f5b82f08a4dd5f1a79c6d8423d6aedd3e1ba274db038ba475fc98254e9af11c7"
+      "bytes": 354439,
+      "sha256": "ea37fe970c30e9defd23325809f5dcda625212b4074417ccea2643a946e1b1d6"
     },
     {
       "path": "shots/45_新图82嘴部对照.png",
@@ -1461,8 +1776,8 @@
     },
     {
       "path": "shots/53_手把位置审核.png",
-      "bytes": 344006,
-      "sha256": "9f841744df037146b3b7289e14d61a35df25a09ec54daf7192102d8f6e479bcb"
+      "bytes": 341665,
+      "sha256": "f084b786adc4f48691ab5445f1ed17d6831fc5bfeaec05c814637779c78c1975"
     },
     {
       "path": "shots/54_手把位置改前改后.png",
@@ -1546,8 +1861,8 @@
     },
     {
       "path": "shots/64_示意图适配审核.png",
-      "bytes": 405496,
-      "sha256": "f68e9d072f4c29211dfc49e1b6e1233d95c163534f4ff611617f99e8fe4b4999"
+      "bytes": 402345,
+      "sha256": "043b0e128783ada6cffbcc3d3bd1ec7f1bf500e6254c44e4913a897777ca4075"
     },
     {
       "path": "shots/65_示意图适配改前改后.png",
@@ -1571,8 +1886,8 @@
     },
     {
       "path": "shots/67_手把优化审核.png",
-      "bytes": 319135,
-      "sha256": "31ed9a0640050e89dfa4606af6bca7b46211eb8b2bf1893dfc77be30978d3fa5"
+      "bytes": 302930,
+      "sha256": "2c1a3cca2537f20b9987dd495d754c097c3aa51721b558a595e991181eaa21b7"
     },
     {
       "path": "shots/68_手把优化改前改后.png",
@@ -1601,8 +1916,8 @@
     },
     {
       "path": "shots/71_乱区层级审核.png",
-      "bytes": 381310,
-      "sha256": "c5fa7b380fe78c8b786e83684abc035614c2b38a8ba117d749c876525225095e"
+      "bytes": 382928,
+      "sha256": "205b9eeb6334e384c41681f2bda319b953a6db6011e8b30626aeca048bd6eac8"
     },
     {
       "path": "shots/72_v51标准侧.png",
@@ -1621,8 +1936,8 @@
     },
     {
       "path": "shots/73_手提把显隐审核.png",
-      "bytes": 289013,
-      "sha256": "adeb3c481bb7a1af25df4e76624bb091fbe24d2706bcc7ceb1bfd48e54ef9921"
+      "bytes": 290865,
+      "sha256": "aa2650eabf1ee44b62f5ace0ccddb411e2dae9d24a6473a74ac18b8916571459"
     },
     {
       "path": "shots/74_手提把显隐与斜纹改前改后.png",
@@ -1646,8 +1961,8 @@
     },
     {
       "path": "shots/76_壶耳融合审核.png",
-      "bytes": 339339,
-      "sha256": "d88bdca9e6ba704c76226120fbf7ca0b4c8d7e5ac04222666aed92706e3f2ea8"
+      "bytes": 342905,
+      "sha256": "b6ffabcf2ec6737f2b3879b32a56ae5c861902b2a7b226810825b6d267ccbfe5"
     },
     {
       "path": "shots/77_壶耳融合改前改后.png",
@@ -1671,8 +1986,8 @@
     },
     {
       "path": "shots/79_分组与孔向审核.png",
-      "bytes": 266608,
-      "sha256": "c7b30a375820b3528c7b820da090de96d11838a786f202b4886ce4dde4d435fc"
+      "bytes": 267229,
+      "sha256": "c0f847504f7cb287489df259d3d4abfdf70c0fb0dfc7493d3bf67351324bb810"
     },
     {
       "path": "shots/80_隐藏分组改前改后.png",
@@ -1701,8 +2016,8 @@
     },
     {
       "path": "shots/83_耳柱加宽审核.png",
-      "bytes": 284168,
-      "sha256": "7a830ca9f80ccdb24f9c4a477f4a68e54c8a482b18887c94b717c672ba11159d"
+      "bytes": 284579,
+      "sha256": "020fabaa90b8c11818dae9d1a1b3f76ee23cb5c78a3a6ae16b14c023f0cfe134"
     },
     {
       "path": "shots/84_耳柱加宽改前改后.png",
@@ -1731,8 +2046,8 @@
     },
     {
       "path": "shots/87_真穿孔审核.png",
-      "bytes": 344463,
-      "sha256": "61c43d167c73686cb8ad80763aa792a2474ca478b2690297dd21ee9e8a8bf8fb"
+      "bytes": 347750,
+      "sha256": "78552908ce9c7784a3679a88c53290eb98f48f1134ec61a49642c149064f88f5"
     },
     {
       "path": "shots/88_真穿孔改前改后.png",
@@ -1756,8 +2071,8 @@
     },
     {
       "path": "shots/90_删繁就简审核.png",
-      "bytes": 256483,
-      "sha256": "979ffbd675f58e3e8054ed49c88477e056c7d7b22a19417fd5844cbc1f1efa1b"
+      "bytes": 256559,
+      "sha256": "320302928f3808862327e4b6fee6743bc8c6a0d08527655acff2ab93e99368f3"
     },
     {
       "path": "shots/91_手把删繁就简改前改后.png",
@@ -1781,8 +2096,8 @@
     },
     {
       "path": "shots/93_耳孔插销审核.png",
-      "bytes": 237365,
-      "sha256": "e42ff8a3760bd94e502eb2435b8657d42b59661a3db4375b77c88563dd694401"
+      "bytes": 240563,
+      "sha256": "41ad7137d021213098cd27704e71f4169bd3d7ef844353001a0a83ea99ed865c"
     },
     {
       "path": "shots/94_耳孔插销改前改后.png",
@@ -1811,8 +2126,8 @@
     },
     {
       "path": "shots/97_莲花提梁审核.png",
-      "bytes": 281405,
-      "sha256": "f1682cb80363f39f147c1e963133033ae356b9e5df51c4f7207a1c33b6583bf7"
+      "bytes": 278043,
+      "sha256": "5117d7f54b94e71b87572430f835d060f86658fb7af0f545a56e73655f52f8c3"
     },
     {
       "path": "shots/98_v59标准侧.png",
@@ -1858,6 +2173,26 @@
       "path": "tools/3D形态审核.py",
       "bytes": 5430,
       "sha256": "929f840fb05fc17e8031a19e5a4c92188cf460072dcf4db506f5fbaf7a7f795c"
+    },
+    {
+      "path": "tools/CAD流程莲花细化审核.py",
+      "bytes": 17456,
+      "sha256": "12c116b4d0bcd3f1137ab60b832957b3a2e31b8b54223867880642983e2b497b"
+    },
+    {
+      "path": "tools/_borrowed/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tools/_borrowed/autoguide_v2.py",
+      "bytes": 6994,
+      "sha256": "f288fe5f027c97315d250d3189c4fb41f0e71fced60858f2938758597dbb4426"
+    },
+    {
+      "path": "tools/_borrowed/consistency_ruler.py",
+      "bytes": 4936,
+      "sha256": "29cc64577ac68489acaec6fd5408b03f552168b4dfccc7f606a605e7a50dcfaf"
     },
     {
       "path": "tools/build_standalone.py",
@@ -1950,6 +2285,11 @@
       "sha256": "d4c39aac2864b44bd49efc12a52dac27191ffba708f38a9e07d25f105979035a"
     },
     {
+      "path": "tools/俯视装配拓扑审核.py",
+      "bytes": 15768,
+      "sha256": "b6b1957e686d6e15b80e2373764a35730dbab84e4376e97362f4dbc3f1a539fe"
+    },
+    {
       "path": "tools/元认知比对循环.py",
       "bytes": 15541,
       "sha256": "edb34e2e6b250a592aef19950b2d1a8163794152c77a621a0bc629454a2a2bd9"
@@ -1961,8 +2301,8 @@
     },
     {
       "path": "tools/删繁就简审核.py",
-      "bytes": 18659,
-      "sha256": "6d6ec7f64020c6e44365a3bfca8803e273bff7ea985f09bd10057b462fce3901"
+      "bytes": 19371,
+      "sha256": "8015d1267fef99859a99c0e614d27ada20ab0411c962c5bfd7f94a34374ece9e"
     },
     {
       "path": "tools/壶口精修审核.py",
@@ -1996,13 +2336,18 @@
     },
     {
       "path": "tools/复刻自检.py",
-      "bytes": 85107,
-      "sha256": "d9230f2c2f4391851f51125912ba03e7e90d9de7b2bb76ad116415f61857e164"
+      "bytes": 100389,
+      "sha256": "259f6de5f41798f5332c0b350fe8914cc43ea139c05f3ce6c31f97090e0ebf07"
     },
     {
       "path": "tools/复原度核对.py",
       "bytes": 9891,
       "sha256": "b5a0bed707c8a6b9e2f87f0f8d63b06a9474740375b2f44ea7984fee4155cf7f"
+    },
+    {
+      "path": "tools/外部一致性尺审核.py",
+      "bytes": 12326,
+      "sha256": "2ccedc398d8ed9837dddebba84691a5cc870e9ebe793efc1d7b1d0a396f0d0d8"
     },
     {
       "path": "tools/多维互证引擎.py",
@@ -2015,9 +2360,14 @@
       "sha256": "953d9e5c94e9178a0850e56b9e5b04ca6d368a00d340e50e74d389ffc2316d6f"
     },
     {
+      "path": "tools/开放莲花与沿杆叠瓣审核.py",
+      "bytes": 16526,
+      "sha256": "e0cdc7f4ad70e16d9e8fbb416e7a7fdd0e4a5c68303790f51aa0219e5f3b9afd"
+    },
+    {
       "path": "tools/手把优化审核.py",
-      "bytes": 12418,
-      "sha256": "2047aa7885f53a005779f87705d4b8275f287d7f8d0ee7e909692665f21aceac"
+      "bytes": 13323,
+      "sha256": "7fc03d0cb0f56c3412d760468415935e3d6c8abd86be63f573b517fb2c4c6cad"
     },
     {
       "path": "tools/手把位置审核.py",
@@ -2026,8 +2376,8 @@
     },
     {
       "path": "tools/手把细节审核.py",
-      "bytes": 12645,
-      "sha256": "db716db31495cdc8ce2634408de623d5b891fa9a6b09302357a9e69a73f1ff92"
+      "bytes": 14853,
+      "sha256": "39e248097b156b96050ba09d3b85950519117fb49431f21e2cbd8355b1698078"
     },
     {
       "path": "tools/手提把显隐审核.py",
@@ -2041,13 +2391,18 @@
     },
     {
       "path": "tools/拓扑线描三维展示审核.py",
-      "bytes": 14226,
-      "sha256": "2a7c72b7dba27cb8040bb52074aa1d35cbd859eb733c3e0597634475cd94972c"
+      "bytes": 15417,
+      "sha256": "71e549ab9525fdbb0d155e5d89aed5072182f571a0de7259343cfef4f705d9ed"
+    },
+    {
+      "path": "tools/拓扑线描参考复刻审核.py",
+      "bytes": 16070,
+      "sha256": "25f5aaf12c449620ce2d9784178e2e3f8ccb5b62d52abeb142f53461fbefe854"
     },
     {
       "path": "tools/拱端参考重建审核.py",
-      "bytes": 21015,
-      "sha256": "3249997232b4ae62008ee423b6a930412da39557a4b2ae9d053d9b5923118abc"
+      "bytes": 21409,
+      "sha256": "e1ba7bbf361269b7078041e9859695e1813dfa9936d9a90cacaafd021edbc74c"
     },
     {
       "path": "tools/整体审核.py",
@@ -2090,19 +2445,29 @@
       "sha256": "075d9c5fca7fd39082bfd2af1eb97f7ba30847b43afdf95b4bcccf18c2cc3ef2"
     },
     {
+      "path": "tools/自动证伪器审核.py",
+      "bytes": 13141,
+      "sha256": "47fda2c573786d7c9fa7440f376eb983f70accd0f666b74ec61970db47cf2668"
+    },
+    {
+      "path": "tools/自指导回路审核.py",
+      "bytes": 9192,
+      "sha256": "c705b2424cde17ef1f88eb6a53147dd3865ad01a43446d49b147830efd051a0a"
+    },
+    {
       "path": "tools/莲纹融入提梁杆审核.py",
-      "bytes": 16952,
-      "sha256": "e5cbdd657295ddcfbe29cfc0d51d55f539e7034b767cd353e121bcf34d2b8738"
+      "bytes": 19319,
+      "sha256": "29ff375c221fa923ffa7c617cda4afb2574df3af370d4db2a9ce71ec0ca275e4"
     },
     {
       "path": "tools/莲花提梁审核.py",
-      "bytes": 18988,
-      "sha256": "b91aba95ce42f18317c80d8f9030ca927c4f5c2e0f62268604dfcf10e7ef8a5f"
+      "bytes": 19719,
+      "sha256": "d3493cd378aa3593d05cb16f6cac7e5c79051072170ec28450777880c8fcaf8c"
     },
     {
       "path": "tools/莲花立面重构审核.py",
-      "bytes": 23721,
-      "sha256": "2c96cb9ece3d4546a8ef2ebd244f88dd353bf2e29e934d5d9dcf36a5fc57df0b"
+      "bytes": 24640,
+      "sha256": "4513efcb2e9a1b12d6ba28191e1a3e43c9d0010f462e6a67edc3d76a0f65fa7f"
     },
     {
       "path": "tools/轮廓闭合审核.py",
@@ -2126,13 +2491,13 @@
     },
     {
       "path": "提梁壶3D复刻.html",
-      "bytes": 1102121,
-      "sha256": "f723d5295b8923078c0a0fc19344709d56fdeed9534257154d5849a8349f3c6a"
+      "bytes": 1120555,
+      "sha256": "462fb97c7216d5d0a02190f0316f9da22e9ed85a0c75c6d6d4274c0eb0f414f0"
     },
     {
       "path": "预览.png",
-      "bytes": 730500,
-      "sha256": "94bb8f1109a816a309ec4964f3368688855ddf7fd51a5874183c7f7aa9a86857"
+      "bytes": 711924,
+      "sha256": "9323019de1a6b6a1cf0536ba6a22ce44ff792b3373ec92afc3257b24ab36c2d1"
     }
   ]
 }

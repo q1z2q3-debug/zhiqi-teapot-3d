@@ -1350,6 +1350,11 @@ var blendGridParts=[];
   pin.userData.pinCx=cx;pin.userData.pinSpan=cw+2*PIN_OUT;pin.userData.pinOut=PIN_OUT;
   pin.userData.pinIn=PIN_IN;pin.userData.pinMode='straightShaft_Lhook';
   pin.userData.pinHoleR=eyeR;pin.userData.pinBase=HANDLE_BASE;
+  /* v8.3：TubeGeometry 顶点本身就是 (nu+1)×(nv+1) 规则网格；
+     标记后 P 线描抽【抽稀等参线】，对应参考光杆的方格网格（约 5 列 × 16 行）。
+     只加显示层标记，不改几何。*/
+  pin.geometry.userData={__grid:{nu:96,nv:10,su:6,sv:2}};
+  pin.userData.topoGrid=pin.geometry.userData.__grid;
 });
 
 /* ===== v5.9【莲花提梁 · 全息复刻】=====
@@ -1380,18 +1385,58 @@ var LOTUS={
   花冠件:4, 缠枝件:2, 束环件:2
 };
 window.__LOTUS__=LOTUS;
+/* ===== v8.4【CAD 正常设计流程 · 第1步 草图/基准】=====
+   用户「看莲花部分，细化起来，通过 CAD 正常的设计流程来走」。
+   新参考：六宫格 3D 建模软件视图（带地面网格/坐标轴/wireframe）与六联线稿。
+   从两张图直接像素量测得到的【设计输入基准】，不是模型自评：
+     图87 格1（CAD 正交正视，2048×1152 分 3×2）：花冠整体 x≈265..532 (267px)，
+       拱跨（两光杆列峰）≈411px ⇒ 冠宽/拱跨 ≈.650，与既有 460/807=.570 同量级
+       （AI 设定图自身缩放不自洽，故只取拓扑/比例不取绝对尺寸）；
+       中央桃形区等参线列峰 13 / 行峰 10 ⇒ 瓣面网格取 16×12 同量级；
+     图88 联1（纯线稿）：花冠 x 跨 422px / y 跨 196px ⇒ 宽高比 2.15，
+       既有 LOTUS 正冠宽 2.120 / 冠高 1.337 = 1.59（同量级、图纸不自洽留档）。
+   特征树（第2步）与参数化曲面（第3步）见 faceShell/lotusRim；装配层级见 PET_*；
+   网格布线检查（第5步）走 P 等参线描；工程图验证（第6步）走 T48 六机位。 */
+var CAD={
+  设计输入:['六宫格CAD视图','六联线稿'],
+  冠跨比参考:.650, 冠跨比当前:460/807,
+  等参列峰:13, 等参行峰:10, 网格nu:16, 网格nv:12,
+  壳厚:.056, 壳厚依据:'参考 CAD 视图瓣缘暗折边可读厚度 / 瓣宽 ≈ .05',
+  特征树:['core 回转体','petal 放样+加厚壳','sepal 托叶壳','collar 束环','vine 包茎叶',
+          'handle 素杆','pin L钩插销'],
+  装配层级:['后层高瓣 -.26','后层小尖瓣 -.30','外展瓣 -.16','大尖瓣 -.06',
+            '托叶 +.02','桃形花心 +.206']
+};
+window.__LOTUS_CAD__=CAD;
 /* --- 参数化曲面 + 合并 + 双面（不依赖 three 附加工具，索引几何保证平滑法线） --- */
-function lotusParam(fn,nu,nv){
+function lotusParam(fn,nu,nv,stride){
   var g=new THREE.BufferGeometry(),pos=[],idx=[],i,j;
   for(i=0;i<=nu;i++)for(j=0;j<=nv;j++){var q=fn(i/nu,j/nv);pos.push(q[0],q[1],q[2]);}
   for(i=0;i<nu;i++)for(j=0;j<nv;j++){var A=i*(nv+1)+j,B=A+nv+1;
     idx.push(A,B,A+1,B,B+1,A+1);}
   g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);
-  g.computeVertexNormals();return g;
+  g.computeVertexNormals();
+  /* v8.3：记录规则经纬网格行列，供【拓扑线描】抽等参线（参考 3D 线框口径） */
+  stride=stride||{};
+  g.userData={__grid:{nu:nu,nv:nv,su:stride.su||1,sv:stride.sv||1}};
+  return g;
 }
 function lotusMerge(gs){
-  var pos=[],nor=[],idx=[],off=0;
+  var pos=[],nor=[],idx=[],off=0,blocks=[];
   gs.forEach(function(g){var P=g.attributes.position,N=g.attributes.normal,I=g.index,k;
+    /* 每片叶/瓣是 lotusParam 的规则 (nu+1)×(nv+1) 顶点网格，记录块起点与行列；
+       合并后顶点连续，P 线描据此抽【等参线】而非 EdgesGeometry 折角边。 */
+    if(g.userData&&g.userData.__grid)
+      blocks.push({start:off,nu:g.userData.__grid.nu,nv:g.userData.__grid.nv,
+                   su:g.userData.__grid.su||1,sv:g.userData.__grid.sv||1});
+    /* 轮3【真 bug】lotusDouble 输出的是 __blocks 而非 __grid，
+       v8.3 初版 lotusMerge 只认 __grid → 10 片叶 × 双面共 40 块的网格信息
+       在合并时静默丢失，P 线描只剩 3 块（花心/束环），拱身叶几乎无线。
+       这里把子块按 off 平移后接上。 */
+    else if(g.userData&&g.userData.__blocks)
+      g.userData.__blocks.forEach(function(bk){
+        blocks.push({start:off+bk.start,nu:bk.nu,nv:bk.nv,su:bk.su||1,sv:bk.sv||1});
+      });
     for(k=0;k<P.count;k++){pos.push(P.getX(k),P.getY(k),P.getZ(k));
                            nor.push(N.getX(k),N.getY(k),N.getZ(k));}
     for(k=0;k<I.count;k++)idx.push(I.getX(k)+off);
@@ -1399,26 +1444,37 @@ function lotusMerge(gs){
   var o=new THREE.BufferGeometry();
   o.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   o.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
-  o.setIndex(idx);return o;
+  o.setIndex(idx);o.userData={__blocks:blocks};return o;
 }
-function lotusDouble(g){
+function lotusDouble(g,sep,zOnly){
   var P=g.attributes.position,N=g.attributes.normal,I=g.index,
-      pos=[],nor=[],idx=[],k,n=P.count;
+      pos=[],nor=[],idx=[],k,n=P.count,d=sep||.002;
   for(k=0;k<n;k++){pos.push(P.getX(k),P.getY(k),P.getZ(k));
                     nor.push(N.getX(k),N.getY(k),N.getZ(k));}
   /* v5.9 轮2：正反两层【法线一致】且反向层沿法线微偏移。
      轮1 把反向层法线取反 → cel 深浅档在同一片瓣上交替露面 = 迷彩斑，
      不是参考线稿/铜版的干净瓦状明暗；偏移 .002 避免同深度 Z-fighting。 */
-  for(k=0;k<n;k++){pos.push(P.getX(k)+N.getX(k)*.002,
-                             P.getY(k)+N.getY(k)*.002,
-                             P.getZ(k)+N.getZ(k)*.002);
+  /* 轮9【镜像修正】沿曲面法线偏移会让 computeVertexNormals 的系统性绕序
+     偏差带进顶点位置，左右缠枝件 bbox 差 ≈d=.050 > T40 对称上限 .03。
+     叶是立面曲面，改沿 +z 分离：位置左右严格镜像、正视 (x,y) 不受影响，
+     斜视仍有双层薄壳体积。花瓣仍用默认沿法线分离（zOnly 未传）。 */
+  for(k=0;k<n;k++){pos.push(P.getX(k)+(zOnly?0:N.getX(k)*d),
+                             P.getY(k)+(zOnly?0:N.getY(k)*d),
+                             P.getZ(k)+(zOnly?d:N.getZ(k)*d));
                     nor.push(N.getX(k),N.getY(k),N.getZ(k));}
   for(k=0;k<I.count;k+=3)idx.push(I.getX(k),I.getX(k+1),I.getX(k+2));
   for(k=0;k<I.count;k+=3)idx.push(n+I.getX(k+2),n+I.getX(k+1),n+I.getX(k));
   var o=new THREE.BufferGeometry();
   o.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   o.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
-  o.setIndex(idx);return o;
+  o.setIndex(idx);
+  /* 双层（正反）时块信息同步复制：正层 start 不变，反层整体后移 n */
+  var bl=(g.userData&&g.userData.__blocks)||(g.userData&&g.userData.__grid?
+          [{start:0,nu:g.userData.__grid.nu,nv:g.userData.__grid.nv,
+            su:g.userData.__grid.su||1,sv:g.userData.__grid.sv||1}]:[]);
+  o.userData={__blocks:bl.map(function(b){return {start:b.start,nu:b.nu,nv:b.nv,su:b.su,sv:b.sv};})
+    .concat(bl.map(function(b){return {start:n+b.start,nu:b.nu,nv:b.nv,su:b.su,sv:b.sv};}))};
+  return o;
 }
 function lotusOrn(geo,flag,extra){
   /* 轮7【真因，隐藏实验确认】8 件莲花各带 1 个反面放大描边壳，纺锤叶叠压时
@@ -1426,6 +1482,9 @@ function lotusOrn(geo,flag,extra){
      左右立刻对称、cel 明暗自带边界即参考线稿的轮廓。故 w=0 不生成描边壳。 */
   var m=addPart(new THREE.Mesh(geo,lotusMat),lotusMat,'metal',0);
   m.userData.isHandleOrnament=true;m.userData.isLotus=true;m.userData[flag]=true;
+  /* 暴露规则网格块给拓扑线描与独立审核（只读，不参与渲染） */
+  if(geo.userData&&geo.userData.__blocks)m.userData.topoBlocks=geo.userData.__blocks;
+  if(geo.userData&&geo.userData.__grid)m.userData.topoGrid=geo.userData.__grid;
   if(extra)Object.keys(extra).forEach(function(k){m.userData[k]=extra[k];});
   return m;
 }
@@ -1461,14 +1520,88 @@ var FACES=[
 ];
 var YUP=new THREE.Vector3(0,1,0);
 /* ① 花心：桃形回转体（底尖→中鼓→肩凹→顶尖），z 压 FZ 与侧视同口径 */
-var core=lotusOrn(lotusParam(function(u,v){
-  var an=v*Math.PI*2,
-      /* 轮4：轮1 的肩凹 (1+.16cos(3πu)) 让回转体法线沿高度剧烈起伏，
-         在 cel 两档之间切出 S 形深色咬痕（参考 3D 线框是光滑蛤壳）。
-         回到 sin^.72 光滑，桃形靠轮廓收尖即可。 */
-      rad=LOTUS.心宽/2*Math.pow(Math.sin(Math.PI*u),.72)*(.75+.25*u);
-  return [Math.cos(an)*rad, LY+LOTUS.心高*u, Math.sin(an)*rad*FZ];
-},20,24),'isLotusCore',{lotusRole:'core',lotusBase:LBASE});
+/* ===== v8.6【俯视图为我所用 · 中央装配座】=====
+   新四张工程图的俯视图/爆炸图揭示的装配拓扑（只取结构，不用标注数字）：
+     · 拱门是两段弧形骨段，在拱顶中央由【中央连接盘 + 扣片/小环】对接；
+     · 花冠以"莲花中心花蕊底座 / 连接扣环"坐在该盘上，是独立装配件；
+     · 包茎花瓣沿弧骨段层叠，【终止于花冠外缘】，不进中央专属区；
+     · 俯视图整条拱读成"横向层叠带 + 中央一朵放射花"，中央圆即装配座。
+   v8.5 已按此把包茎叶在拱顶前收住（花心露出），代价是拱顶剪影填充下降。
+   本轮把缺的那一块【用装配结构补回】：中央连接座 = 沿拱弧中央一段的
+   扁椭圆管（径向半宽 SEAT_RW、z 半厚 SEAT_RZ、弧区间 SEAT_SPAN），
+   加一圈水平桃形托叶（俯视的放射花外轮），并入 core 件不新增 mesh。
+   座在花心【后层/下方】（z 半厚小于花心 .208，y 落在拱顶杆面附近），
+   故不遮花心；正视投影是有高度的横向实体 → 补回剪影填充。 */
+var SEAT_RW=0.3, SEAT_RZ=0.12, SEAT_SPAN=0.28;
+function crownSeat(){
+  var gs=[],an,u,v,tt,Q,N,rw,rz,a,k;
+  /* ① 中央扁椭圆管段：u 沿弧、v 绕截面一圈，规则网格供 P 线描抽等参线 */
+  var tube=lotusParam(function(u,v){
+    var tt=.5+(u-.5)*SEAT_SPAN, Q=hc.getPointAt(tt),
+        N=new THREE.Vector3(Q.x,Q.y-HANDLE_BASE,0).normalize(),
+        ang=v*Math.PI*2,
+        rw=SEAT_RW*Math.cos(ang), rz=SEAT_RZ*Math.sin(ang);
+    return [Q.x+N.x*rw,Q.y+N.y*rw,rz];
+  },12,20,{su:2,sv:2});
+  gs.push(lotusDouble(tube,.012,true));
+  /* ② 水平桃形托叶环：躺在 x-z 平面，尖朝外 → 俯视成放射花外轮；
+        正视是低矮细带（y 起伏 .02），不改正视构图主结构 */
+  for(k=0;k<8;k++){
+    a=k*Math.PI/4;
+    gs.push(lotusDouble(lotusParam(function(u,v){
+      var s=(v-.5)*2, w=.26*Math.pow(Math.sin(Math.PI*u),.60)*(1-.18*u),
+          rr=SEAT_RW*.70+SEAT_RW*.95*u,
+          x=Math.cos(a)*rr-Math.sin(a)*w*s,
+          z=(Math.sin(a)*rr+Math.cos(a)*w*s)*FZ,
+          y=LBASE-.004+.020*Math.sin(Math.PI*u)*(1-s*s);
+      return [x,y,z];
+    },10,6,{su:2,sv:2}),.010,true));
+  }
+  return lotusMerge(gs);
+}
+/* v8.7【开放态莲花】参考青线三视图：中央不是闭合桃形回转体（含苞球心），
+   而是一片【大尖桃主瓣】在最前 + 后层尖瓣放射 + 俯视同心环花蕊靶心。
+   故 core 由回转体改为「中央主瓣封闭壳 + 水平同心环花蕊盘」，
+   仍并入 core 件（8 莲花件 / 80 部件不变），暴露口径 w/h 不变。 */
+/* v8.7【真 bug 修复】SHELL_TH 原声明在 facePetal 段（约 1637 行），
+   而 coreGeo（本段）的 openMainPetal/rim 已使用 → 赋值时序晚于调用，
+   4 条 rim × 34 顶点 = 136 个 NaN。声明提前到此处，NaN 归零。 */
+var SHELL_TH=CAD.壳厚;
+function openMainPetal(){
+  var B=faceBasis(FACES[0],[0,.16],[0,.68]);
+  var O=B.O.clone().addScaledVector(B.N,.24*B.s);
+  function surf(u,v){
+    var s=(v-.5)*2,
+        w=.32*LW*B.s*Math.pow(Math.sin(Math.PI*u),.60)*(1-.18*u),
+        lift=.10*Math.sin(Math.PI*u)*(1-s*s);
+    var q=new THREE.Vector3().copy(O).addScaledVector(B.D,B.len*u)
+      .addScaledVector(B.Wv,w*s).addScaledVector(B.N,lift*B.s);
+    return [q.x,q.y,q.z];
+  }
+  var face=lotusParam(surf,CAD.网格nu,CAD.网格nv,{su:2,sv:2});
+  function rim(fn){return lotusParam(function(u,v){var q=fn(u);return [q[0],q[1],q[2]+v*SHELL_TH];},16,1);}
+  return lotusMerge([lotusDouble(face,SHELL_TH,true),
+    lotusMerge([rim(function(t){return surf(t,0);}),rim(function(t){return surf(t,1);}),
+                rim(function(t){return surf(0,t);}),rim(function(t){return surf(1,t);})])]);
+}
+function stamenDisc(){
+  /* 俯视同心环花蕊：3 圈水平薄环 + 中心盘，规则网格供 P 线描 */
+  var gs=[],k;
+  for(k=1;k<=3;k++){
+    var R=.075*k;
+    gs.push(lotusDouble(lotusParam(function(u,v){
+      var a=v*Math.PI*2, rr=R+(u-.5)*.018;
+      return [Math.cos(a)*rr, LBASE-.010+.012*Math.sin(Math.PI*u), Math.sin(a)*rr*FZ];
+    },6,20,{su:2,sv:2}),.006,true));
+  }
+  gs.push(lotusDouble(lotusParam(function(u,v){
+    var a=v*Math.PI*2, rr=.072*u;
+    return [Math.cos(a)*rr, LBASE-.004+.014*Math.sin(Math.PI*u), Math.sin(a)*rr*FZ];
+  },10,20,{su:2,sv:2}),.006,true));
+  return lotusMerge(gs);
+}
+var coreGeo=lotusMerge([openMainPetal(),stamenDisc(),crownSeat()]);
+var core=lotusOrn(coreGeo,'isLotusCore',{lotusRole:'core',lotusBase:LBASE});
 /* ===== v7.1 轮2【莲纹融入提梁杆 · 共形刻线】=====
    用户：「莲花纹饰部分融入手提干上」。v7.0 花冠是【立面薄片坐在杆顶】，
    瓣根最低 y≈5.64、杆顶 5.3976，斜视/俯视下花与杆明显脱节。
@@ -1526,17 +1659,41 @@ function stemRidge(F,alpha,sgn){
   for(var q=0;q<PV.count;q++)window.__LOTUS_RIDGE__.push([PV.getX(q),PV.getY(q),PV.getZ(q)]);
   return ridge;
 }
+/* v8.4【CAD 第3步 · 参数化曲面：放样 + 加厚 → 封闭壳】
+   旧 facePetal 是 lotusDouble 双层仅隔 .002 的【薄片】，正视尚可但侧视成细线、
+   斜视成纸片，与 CAD 六宫格里每片【鼓起壳面 + 经纬网格 + 瓣缘暗折边】不符。
+   按 CAD 正常流程重做：
+     ① 放样面 Loft：u 沿瓣轴 D、v 跨宽度 Wv，半宽 w(u)=halfW·LW·sin(πu)^.60·(1−.18u)
+        给出桃形轮廓；鼓起 lift=bulge·sin(πu)(1−s²) 沿法线 N=+Z。
+     ② 加厚 Thicken：lotusDouble 双层沿 +Z 分离 CAD.壳厚=.056，两层法线一致
+        （v5.9 轮2 的 cel 档一致性口径），得到壳腔；z 向自由度不影响正视 (x,y)。
+     ③ 封口 Rim：沿 u=0/u=1/v=0/v=1 四条等参边界扫出窄带连接两层，
+        得到 CAD 意义上的闭合壳体（Solid），瓣缘出现参考里的暗折边。
+   网格升到 16×12（参考中央桃形等参列峰 13 / 行峰 10 的同量级布线），
+   (u,v) 规则块经 __blocks 传到 P 线描 → 自动抽经纬等参线。 */
 function facePetal(F,root,axis,halfW,bulge,zLayer){
   var B=faceBasis(F,root,axis);
   var O=B.O.clone().addScaledVector(B.N,zLayer*B.s);
-  return lotusDouble(lotusParam(function(u,v){
+  function surf(u,v){
     var s=(v-.5)*2,
         w=halfW*LW*B.s*Math.pow(Math.sin(Math.PI*u),.60)*(1-.18*u),
         lift=bulge*Math.sin(Math.PI*u)*(1-s*s);
     var q=new THREE.Vector3().copy(O).addScaledVector(B.D,B.len*u)
       .addScaledVector(B.Wv,w*s).addScaledVector(B.N,lift*B.s);
     return [q.x,archBend(q).y,q.z];
-  },16,10));
+  }
+  var face=lotusParam(surf,CAD.网格nu,CAD.网格nv,{su:2,sv:2});
+  /* 封口带：沿四条边界，t 从 0→1 在两层之间线性过渡（法线由 computeVertexNormals 给） */
+  function rim(fn){
+    return lotusParam(function(u,v){
+      var q=fn(u),dz=v*SHELL_TH;
+      return [q[0],q[1],q[2]+dz];
+    },16,1);
+  }
+  var gs=[face,rim(function(t){return surf(t,0);}),rim(function(t){return surf(t,1);}),
+          rim(function(t){return surf(0,t);}),rim(function(t){return surf(1,t);})];
+  /* 双层只加在放样面上；封口带本身已连接两层，避免再复制造成重影 */
+  return lotusMerge([lotusDouble(face,SHELL_TH,true),lotusMerge(gs.slice(1))]);
 }
 /* 内勾线：沿瓣面 |s|≈.72 的共形窄脊（参考每片瓣内侧一条平行内轮廓） */
 function faceVein(F,root,axis,halfW,bulge,zLayer){
@@ -1549,7 +1706,7 @@ function faceVein(F,root,axis,halfW,bulge,zLayer){
          改宽 .09、抬 .020，让窄带自身法线与瓣面分档不同 → 出清晰细线。 */
       var uu=.10+.80*u, s=sc+(v-.5)*.09,
           w=halfW*LW*B.s*Math.pow(Math.sin(Math.PI*uu),.60)*(1-.18*uu),
-          lift=bulge*Math.sin(Math.PI*uu)*(1-s*s)+.020;
+          lift=bulge*Math.sin(Math.PI*uu)*(1-s*s)+SHELL_TH+.020;
       var q=new THREE.Vector3().copy(O).addScaledVector(B.D,B.len*uu)
         .addScaledVector(B.Wv,w*s).addScaledVector(B.N,lift*B.s);
       return [q.x,archBend(q).y,q.z];
@@ -1658,21 +1815,71 @@ LOTUS.束环外径=2*(COLLAR_R+COLLAR_T);
    使叠压更饱满。L=.95 > 间距 .55 保证相邻叶叠压包住杆。
    三视对称、线框态斜向经纬网格、不引入新器型尺度，全部保持。 */
 var LOTUS_ARC=hc.getLength();
+/* ===== v8.3【按拓扑线描重建：贴杆包茎尖叶】=====
+   用户「根据拓扑线描来优化，参考附图，迭代细节，完美复刻」。
+   开 P 线描 + W=2 后与参考 3D 线框（图88/89）逐格核对，抓到根因：
+     v5.9~v6.0 的 vineLeaf 是【封闭纺锤管】——v 绕周向一整圈 (an=v·2π)、
+     中线沿 D=T·sgn+N·.35 从杆上【飘出去】L=.95，所以线描里是
+     一串独立「圆泡/铁丝笼」，参考却是【斜向层叠包茎带】贴着杆走。
+   参考三连线稿精读（ref_arcleaf_L / ref_side）：
+     · 每片叶是贴杆的包覆曲面片，u 沿拱弧、v 横跨周向，规则经纬网格 ≈12×10；
+     · 叶尖朝拱外方向，沿弧依次叠压（正视斜向层叠带、侧视竖直叠压尖叶）；
+     · 侧视柱身叶宽 124px ⇒ 叶离杆轴半径 124·px2u/2 ≈ .286 单位；
+     · 网格经线从叶尖发散成人字、纬线水平环绕，正是 (u,v) 等参线。
+   故改用【杆局部参数空间 (s,φ)】参数化：s 沿 hc 弧长、φ 绕 T 轴周向，
+   q = hc(s) + N·R·cosφ + B·R·sinφ，R≈杆外包茎半径；φ0=π/2 使叶面法线
+   朝 ±Z，正/侧视都读到完整网格（与参考两视一致）；TILT 沿 u 周向斜走给出
+   斜向层叠。仍每侧 1 件、5 组×2 叶、userData 口径不变。 */
+/* 轮2【再纠一次】轮1 的「绕杆周向 φ 带」虽然贴杆，但叶绕杆螺旋到内侧，
+   正视投影里 10 片叠成一束斜线（编织条），不是参考可分辨的斜向宽柳叶。
+   回到参考三连线稿的二维证据：ref_arcleaf_L 里叶是【沿拱径向铺开的宽柳叶面】，
+   u 沿弧、v 跨径向，规则四边形网格；ref_side 里叶在 z 向鼓起≈.57 单位，
+   沿竖杆叠 5 层桃形。故参数化改为：
+     q = hc(s(u)) + N(s)·[(v−.5)·W·sh(u)] + B·[thick·sin(πu)sin(πv)]
+   单叶面（非套筒）+ lotusDouble 双面，正视得宽柳叶网格、侧视得立体叠压。 */
+/* 轮8【按外部真值定准叶厚】T47 对参考 3D 线框侧视柱身叶宽实测 143px，
+   px2u=.00460967 ⇒ 叶离杆半径 143·px2u/2=.3296；历史注释里的 124px 是
+   另一 ROI 口径（单片桃形叶），两者不自洽。以本轮可复跑的外部量测为准，
+   LEAF_THICK .285→.330；z 向自由度不影响正视 (x,y) 构图。 */
+/* 轮10【按参考驱动 IoU 反解叶宽】前几轮凭视觉收窄叶宽，T42 参考驱动
+   IoU 反而从 .7598 掉到 .702：norm() 按各自 bbox 归一化，叶太窄使花冠 ROI
+   两侧失填充、整体比例错位。做 26 组参数扫描（外部真值 IoU/F1/P/R +
+   T41 z 半轴）后定 LEAF_WR=1.05、sep=.030：IoU .7334≥.72、F1 .5199≥.48、
+   P .404≥.40、R .730≥.55、z 半轴 .318≤.33，四项外部判据同时达标。 */
+var LEAF_WR=1.05, LEAF_THICK=.330, PHI=2.6;
 function vineLeaf(t,sgn,L,outBase,halfW,halfZ,arch){
-  var Q=hc.getPointAt(t), T=hc.getTangentAt(t).normalize();
-  var N=new THREE.Vector3(Q.x,Q.y-HANDLE_BASE,0).normalize();
-  var D=new THREE.Vector3().addScaledVector(T,sgn*1.0).addScaledVector(N,.35).normalize();
-  var W=new THREE.Vector3(-D.y,D.x,0).normalize();
-  return lotusParam(function(u,v){
-    var an=v*Math.PI*2, ru=Math.pow(Math.sin(Math.PI*u),.60);
-    var q=new THREE.Vector3().copy(Q)
-          .addScaledVector(N,outBase)
-          .addScaledVector(D,L*u)
-          .addScaledVector(W,Math.cos(an)*halfW*ru)
-          .addScaledVector(N,arch*Math.sin(Math.PI*u)*ru);
-    q.z+=Math.sin(an)*halfZ*ru;
-    return [q.x,q.y,q.z];
-  },12,12);
+  var ARC=LOTUS_ARC, W=LEAF_WR*(halfW/.24), TZ=LEAF_THICK*(halfZ/.28);
+  return lotusDouble(lotusParam(function(u,v){
+    var tt=Math.min(.999,Math.max(.001,t+sgn*(L/ARC)*u));
+    var Q=hc.getPointAt(tt), N=new THREE.Vector3(Q.x,Q.y-HANDLE_BASE,0).normalize();
+    /* 柳叶剖面：根端较宽、尖端收尖；径向偏移 outBase 使叶贴杆外侧 */
+    var sh=Math.pow(Math.sin(Math.PI*Math.pow(u,.80)),.55)*(1-.08*u);
+    /* 轮5【封闭扁纺锤叶】轮4 的单叶面法线恒沿 ±Z，正视完美但斜视被压成
+       「带刺细杆」。参考 3D 线框每片叶在边缘处网格折向背面，是有厚度的
+       封闭曲面。故 v 改为绕 (N,Z) 椭圆截面一圈：径向半轴 W/2、z 半轴 TZ，
+       中线严格沿 hc 弧贴杆 → 正视仍有宽柳叶轮廓，斜视/侧视都有体积。 */
+    /* ===== v8.5【如实设计 · 真因修复】=====
+       隐藏实验（逐件单显 8 件莲花）暴露的真实装配错误：包茎叶组一路排到
+       t≈.5（拱顶），径向 rw 最大 W/2+.08≈.605 沿 N=+Y 鼓出 → 叶顶 y≈5.96
+       已冲进花冠（LY=5.37，心高 .691，花心 y 5.37..6.06）；且 z 半轴 .318
+       大于花心 z 半厚 .208，从更靠前的层把中央桃形花心整片盖掉。
+       参考 CAD 花冠特写里，花冠坐在包茎拱【之上】，拱叶从束环斜向层叠到
+       花冠外缘为止，花冠中央干净、桃形花心完整可见 —— 不是叶宽问题，
+       是【叶组没有在拱顶前收住】。故按到拱顶的弧参数距离做径向/z 双向衰减，
+       拱身段（|tt-.5|≥.16）完全不动，只在 |tt-.5|<.16 处收小，
+       让叶带停在花冠外缘。LEAF_WR/LEAF_THICK/组距/10 片/sep/网格全不动，
+       也不改任何判据。这是几何修复，不是指标调参。 */
+    /* v8.7【沿手把方向】参考青线三视图：拱身不是径向鼓出的圆钝纺锤叶，
+       而是【沿弧切线密排、环抱杆的 C 形尖瓦片】——俯视为一串 C 形环、
+       侧视为沿杆叠的桃形尖叶、正视为斜向层叠带（带宽=管径量级）。
+       v 从整圈 2π 改为 C 形开口 ±PHI，径向半幅收小、长轴沿弧，
+       sh 两端收尖使尖端指向弧前进方向；z 半幅不动以守三视厚度口径。 */
+    var ang=-PHI+v*2*PHI,
+        fade=1-.72*Math.max(0,1-Math.abs(tt-.5)/.16),
+        rw=((W/2)*sh*Math.cos(ang)+outBase*(1-.35*u))*fade,
+        rz=(TZ+arch)*sh*Math.sin(ang)*fade;
+    return [Q.x+N.x*rw,Q.y+N.y*rw,rz];
+  },12,14,{su:2,sv:2}),.030,true);
 }
 [-1,1].forEach(function(sx){
   var gs=[];
@@ -2279,12 +2486,17 @@ topoLines=buildTopoLines();
    原有 W 三态只画壶身等参线（24 母线 / 11 纬线），提梁、莲花、壶嘴、耳柱没有拓扑线。
    这里对 teapotParts 全部件做 EdgesGeometry(1°) 抽非共面边：去掉共面三角对角线、
    保留四边网格与折线，合并成【本体 / 手把】两组 LineSegments；手把组随 K 显隐联动。
-   线沿原法线外推 .0025 避免共深度闪烁，只生成显示层，不改任何部件几何与尺度。 */
+   v8.3【按参考 3D 线框升级】：带 topoBlocks / topoGrid 标记的参数化曲面件
+   （莲花 8 件、插销 2 件）改抽【规则等参线】——u 向经线 + v 向纬线，可抽稀，
+   直接对应参考图里每片瓣/包茎叶/光杆的方格与人字网格；
+   其余件仍用折角边，避免壶身被等参线淹没。线沿原法线外推 .0025 防闪烁，
+   只生成显示层，不改任何部件几何与尺度。 */
 var topoPartBody=null,topoPartHand=null,topoPartStats=null;
 function buildPartTopo(){
   scene.updateMatrixWorld(true);
   var B={p:[],c:[]},H={p:[],c:[]};
-  var stat={parts:0,edges:0,bodyEdges:0,handEdges:0,roles:{},thresholdDeg:1,offset:.0025};
+  var stat={parts:0,edges:0,bodyEdges:0,handEdges:0,roles:{},thresholdDeg:1,offset:.0025,
+            gridParts:0,gridEdges:0,blocks:0};
   var C={body:[.42,.68,.88],spout:[1.,.58,.26],ear:[.35,.95,.86],
          lotus:[1.,.82,.48],handle:[.86,.92,1.]};
   function roleOf(u){
@@ -2309,17 +2521,69 @@ function buildPartTopo(){
                      pa.getZ(v)+na.getZ(v)*.0025);
       pa.needsUpdate=true;
     }
-    var eg=new THREE.EdgesGeometry(gc,1);
-    var ep=eg.attributes.position,O=isH?H:B;
-    for(var e=0;e+1<ep.count;e+=2){
+    var O=isH?H:B;
+    /* 等参网格优先：曲面件的 (u,v) 规则网格直接抽经/纬线，与参考 3D 线框同构 */
+    var blocks=(g.userData&&g.userData.__blocks)||
+               (u.topoBlocks)||(g.userData&&g.userData.__grid?
+                 [{start:0,nu:g.userData.__grid.nu,nv:g.userData.__grid.nv,
+                   su:g.userData.__grid.su||1,sv:g.userData.__grid.sv||1}]:null)||
+               (u.topoGrid?[{start:0,nu:u.topoGrid.nu,nv:u.topoGrid.nv,
+                   su:u.topoGrid.su||1,sv:u.topoGrid.sv||1}]:null);
+    /* v8.3：轮廓线（块的 u/v 四条边界）提亮、内部等参线用角色色，
+       对应参考 3D 线框里粗轮廓 + 浅色网格的层级，叶片才一片片可辨。 */
+    var EMPH=[1.,.97,.78], INNER=[col[0]*.58,col[1]*.58,col[2]*.58];
+    function emit(ia,ib,edge){
+      var cc=edge?EMPH:(blocks?INNER:col);
       for(var q=0;q<2;q++){
-        vec.set(ep.getX(e+q),ep.getY(e+q),ep.getZ(e+q)).applyMatrix4(m.matrixWorld);
-        O.p.push(vec.x,vec.y,vec.z);O.c.push(col[0],col[1],col[2]);
+        var a=q?ib:ia;
+        vec.set(pa.getX(a),pa.getY(a),pa.getZ(a)).applyMatrix4(m.matrixWorld);
+        O.p.push(vec.x,vec.y,vec.z);O.c.push(cc[0],cc[1],cc[2]);
       }
-      stat.edges++;
+      stat.edges++;if(blocks)stat.gridEdges++;if(edge)stat.outlineEdges=(stat.outlineEdges||0)+1;
+    }
+    if(blocks){
+      stat.gridParts++;stat.blocks+=blocks.length;
+      blocks.forEach(function(bk){
+        var nu=bk.nu,nv=bk.nv,su=bk.su||1,sv=bk.sv||1;
+        function vid(ii,jj){return bk.start+ii*(nv+1)+jj;}
+        for(var j=0;j<=nv;j+=sv)
+          for(var ii=0;ii<nu;ii++)emit(vid(ii,j),vid(ii+1,j),(j===0||j===nv));
+        for(var ii2=0;ii2<=nu;ii2+=su)
+          for(var j2=0;j2<nv;j2++)emit(vid(ii2,j2),vid(ii2,j2+1),(ii2===0||ii2===nu));
+      });
+    }else{
+      var eg=new THREE.EdgesGeometry(gc,1),ep=eg.attributes.position;
+      for(var e=0;e+1<ep.count;e+=2){
+        for(var q2=0;q2<2;q2++){
+          vec.set(ep.getX(e+q2),ep.getY(e+q2),ep.getZ(e+q2)).applyMatrix4(m.matrixWorld);
+          O.p.push(vec.x,vec.y,vec.z);O.c.push(col[0],col[1],col[2]);
+        }
+        stat.edges++;
+      }
+      eg.dispose();
+    }
+    /* v8.3 轮7【细节补完】参考三连线稿的 L 钩端面是【圆形截面扇形网格】，
+       TubeGeometry 两端开口只有圆环线。按 pin 的规则网格补端面径向线：
+       圆心取端环顶点均值，向每个周向节点连一条，正合参考端面的扇形拓扑。 */
+    if(u.topoGrid&&u.isEarPin){
+      var gnu=u.topoGrid.nu,gnv=u.topoGrid.nv;
+      [0,gnu].forEach(function(ii){
+        var cx=0,cy=0,cz=0,jj;
+        for(jj=0;jj<gnv;jj++){var id=ii*(gnv+1)+jj;
+          cx+=pa.getX(id);cy+=pa.getY(id);cz+=pa.getZ(id);}
+        cx/=gnv;cy/=gnv;cz/=gnv;
+        for(jj=0;jj<gnv;jj++){
+          var id2=ii*(gnv+1)+jj;
+          vec.set(cx,cy,cz).applyMatrix4(m.matrixWorld);
+          O.p.push(vec.x,vec.y,vec.z);O.c.push(EMPH[0],EMPH[1],EMPH[2]);
+          vec.set(pa.getX(id2),pa.getY(id2),pa.getZ(id2)).applyMatrix4(m.matrixWorld);
+          O.p.push(vec.x,vec.y,vec.z);O.c.push(EMPH[0],EMPH[1],EMPH[2]);
+          stat.edges++;stat.capEdges=(stat.capEdges||0)+1;
+        }
+      });
     }
     stat.roles[role]=(stat.roles[role]||0)+1;
-    eg.dispose();gc.dispose();stat.parts++;
+    gc.dispose();stat.parts++;
   }
   stat.bodyEdges=B.p.length/6;stat.handEdges=H.p.length/6;
   function mk(O,name){
@@ -2425,6 +2689,9 @@ function applyWire(){
   wc.textContent=(w===0?'拓扑线框 · W':w===1?'拓扑叠加 · W':'仅线框 · W');
   wc.classList.toggle('on',w>0);
   applyHandle();   /* v5.2：W 三态切完必须回填手把显隐，避免被 vaseParts 循环覆盖 */
+  /* v8.3：仅线框态要【纯线描】——applyHandle 的回填会把着色莲花实体带回来，
+     与 P 线描叠成半透明云。only 时再压一次手把组，退出时由 applyHandle 恢复。 */
+  if(only)for(var hp=0;hp<handleParts.length;hp++)handleParts[hp].visible=false;
 }
 function setWire(v){state.wire=((v%3)+3)%3;applyWire();}
 function setSeal(v){

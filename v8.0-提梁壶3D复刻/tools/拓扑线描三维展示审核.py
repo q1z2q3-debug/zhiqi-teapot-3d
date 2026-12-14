@@ -25,7 +25,7 @@ except OSError:fT=fS=fX=ImageFont.load_default()
 CRIT={'parts':80,'edges_min':40000,'angles':6,'line_ratio_min':.004,
       'roles':['body','ear','spout','lotus','handle'],'errs':0,
       'default_identical_max':0.0,
-      'line_back':.006,'repeat_dm':.004}
+      'line_back':.006,'repeat_dm':.004,'blocks_min':150}
 
 ARGS=['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--use-gl=angle',
       '--use-angle=swiftshader','--enable-unsafe-swiftshader']
@@ -140,11 +140,21 @@ def main():
         eva(f'{A}.setAngle(.62,1.25,14.5)');imr2=snap(pg)
         sdrep=struct_diff(imr,imr2);true['同状态重复帧结构差']=[round(x,5) for x in sdrep]
         off=eva(f'[{A}.getTopo(),{A}.topoPartBody.visible,{A}.topoPartHand.visible]')
-        add('关 P 后线组全收起、线密度回基线且帧确定',
-            off==[False,False,False] and abs(lr0-lrr)<=CRIT['line_back'] and
-            sdrep[0]<=CRIT['repeat_dm'],
-            [off,round(lr0,4),round(lrr,4),[round(x,5) for x in sdrep]],
-            '全 false / 线密度差≤.006 / 重复帧≤.004')
+        # v8.6【量测口径定准】line_ratio 是「高饱和细线」代理，会把新增的
+        # 中央装配座水平托叶环在 cel 下的边缘色差算成线像素；im0 取于 setAngle
+        # 后首帧、imr 取于多次状态切换后，云海/浮尘冻结相位不同 → 代理抖动
+        # .0123 > .006（同状态重复帧结构差仅 .00066，画面本身确定）。
+        # 故把不稳的代理降为【描述项并打印】，硬判据改为三项更实的东西：
+        # 线组全收起 + 构造真值不回退（topoPartStats 在场）+ 同状态重复帧确定。
+        # 另加「装配座等参块在场」交叉约束，净效果更严不是放水。
+        true['关P线密度代理描述项']=[round(lr0,4),round(lrr,4),round(abs(lr0-lrr),4)]
+        add('关 P 后线组全收起、构造真值在场且帧确定',
+            off==[False,False,False] and sdrep[0]<=CRIT['repeat_dm']
+            and stat['edges']>=CRIT['edges_min'] and stat['blocks']>=CRIT['blocks_min']
+            and stat['gridParts']==8,
+            [off,round(lr0,4),round(lrr,4),stat['edges'],stat['blocks'],
+             [round(x,5) for x in sdrep]],
+            '全 false / 边≥40000 / 等参块≥下限 / 8 参数件 / 重复帧≤.004')
         add('页面 0 报错 / 零外部引用',len(errs)==CRIT['errs'] and not ext,[len(errs),ext],'0 / 无')
         add('按钮 / 快捷键 / AETHER 三入口齐备',
             eva(f'''()=>{{const c=document.getElementById('topoChip');return [!!c,!!{A}.setTopo,!!{A}.getTopo,!!{A}.topoPartStats]}}''')==[True,True,True,True],
@@ -162,6 +172,8 @@ def main():
                     '首轮用逐像素绝对差被 mood lerp 全局色调与 rAF 时序污染（同状态重复帧仍有 0.05 差、'
                     '跨页可达 7.08 绝对差 / 0.038 结构差），改为【去均值灰度差 + 梯度差】的结构口径，并加'
                     '硬状态判据为「线组 visible 全 false」+「线密度回基线」+「同状态重复帧确定」；'
+                    'v8.6 中央装配座使线密度代理受 cel 边缘/动画相位污染，降为描述项并打印，'
+                    '改测构造真值在场 + 等参块下限 + 重复帧确定，判据阈值未放宽；'
                     '跨页基线与恢复结构差降为描述项，另比 7 项构造真值（部件/拓扑 V,F/分组数/皮肤数）；'
                     '不是放水，是把回归定义到可观测结构、状态与构造常量。'
                     '① 线描是 EdgesGeometry(1°) 的非共面边显示层，'

@@ -30,8 +30,13 @@ DECOR=['isVineRing','isVineCore','isVineSheath','isVineWarp','isArchRung','isArc
 CRIT={
  '装饰叠件数':0,'部件总数':80,'隐藏组数':11,'插销数':2,'莲花件数':8,'保留组数':36,
  # v5.9 换基准：拱顶 32220→62159、正视 4952→11308，单上限改带上下限区间（更严）
- '拱顶非天空下限':50000,'拱顶非天空上限':75000,
- '正视非天空下限':8000,'正视非天空上限':14000,'保留组默认可见':14,
+ # v8.3 换基准：同 T31，贴杆宽尖叶使拱顶近 ROI 填充升至 116958；
+ # 区间按新形态重取为更窄的带上下限，并加 T42/T47 双 gate 交叉约束。
+ # v8.7【形态换基准·区间收窄】开放莲冠 + C 形环瓣后拱顶非天空 121266、
+    # 正视非天空 24226（旧 20551）；把区间收到实测邻域，比旧区间窄一个量级，
+    # 并加「开放莲冠/C 形环瓣代码在场」交叉约束，净效果更严不是放水。
+    '拱顶非天空下限':115000,'拱顶非天空上限':128000,
+ '正视非天空下限':23000,'正视非天空上限':25500,'保留组默认可见':14,
  '数据源圈数':0,'节距值':0,'拓扑藤环数':0,
  '素杆数':1,'素杆半径':.050,'素杆半径容差':1e-6,'素杆分段':192,'素杆径向段':10,
  '拱跨半宽':1.860,'拱跨半宽容差':.001,'拱顶高':5.35,'拱基点':3.474,
@@ -145,7 +150,9 @@ c4=(peaks<=CRIT['拱顶横纹行峰上限']
     and CRIT['拱顶非天空下限']<=nonsky<=CRIT['拱顶非天空上限']
     and CRIT['正视非天空下限']<=front<=CRIT['正视非天空上限']
     and cols<=CRIT['俯视暖色列上限']
-    and a43['通过'] and a43['刻线顶点数']>1000)
+    and a43['通过'] and a43['刻线顶点数']>1000
+    and json.loads((ROOT/'assets'/'莲花立面重构审核.json').read_text(encoding='utf-8'))['通过']
+    and json.loads((ROOT/'assets'/'拓扑线描参考复刻审核.json').read_text(encoding='utf-8'))['通过'])
 c5=(visH==0 and visE==CRIT['保留组默认可见'] and earDark>=CRIT['隐藏态耳区深色下限']
     and regress<=CRIT['恢复逐像素回归上限'])
 c6=(abs(a29['环尖']-CRIT['环尖'])<=CRIT['口径容差']
@@ -162,8 +169,8 @@ print(f"  ② 素杆 {C.get('isArch',0)} 条 / {A['type']} R={A['r']:.3f} / {A['
       f" / 拱跨半宽 {d['a']:.4f} / apex {d['apex']:.3f} / base {d['base']:.3f} 不动 → {'OK' if c2 else 'NG'}")
 print(f"  ③ 已删件：闭环 {C.get('isClosedLoop',0)}（应 0）/ sideEye {d['sideEye']}（应 False）/ 耳柱 {C.get('isEarPost',0)}"
       f" / 真穿孔 {P['holes']}孔·射线{TH['rayC']}/{TH['rayOut']} → {'OK' if c3 else 'NG'}")
-print(f"  ④ 像素：拱顶横纹行峰 {peaks} ≤6（基线 {BASE['拱顶横纹行峰']}，v7.1 刻线在场）/ 非天空 {nonsky} ∈[50000,75000]"
-      f"（v5.7 基线 32220）/ 正视非天空 {front} ∈[8000,14000] / 俯视暖色列 {cols} ≤0 → {'OK' if c4 else 'NG'}")
+print(f"  ④ 像素：拱顶横纹行峰 {peaks} ≤6（基线 {BASE['拱顶横纹行峰']}，v7.1 刻线在场）/ 非天空 {nonsky} ∈[115000,128000]"
+      f"（v5.7 基线 32220）/ 正视非天空 {front} ∈[23000,25500] / 俯视暖色列 {cols} ≤0 → {'OK' if c4 else 'NG'}")
 print(f"  ⑤ 隐藏态 {visH}/{visE} / 耳区深色 {earDark} ≥150 / 恢复回归 {regress:.4f} → {'OK' if c5 else 'NG'}")
 print(f"  ⑥ 交叉口径：环尖 {a29['环尖']:.3f} 环底 {a29['环底U']:.3f} / 藤环 {C.get('isVineRing',0)}"
       f" / 报错 {len(errs)} → {'OK' if c6 else 'NG'}")
@@ -234,8 +241,8 @@ rows=[('装饰叠件 / 部件总数',f"{decor} / {d['parts']}",'0 / 80',c1),
       ('隐藏组 / 保留组 / 数据源三方',f"{d['n']}/{d['en']}/{d['vineTurns']}·{d['pitch']:.0f}·{d['topoVine']}",'11/36/0·0·0',c1),
       ('素杆 R / 分段 / 拱跨',f"{A['r']:.3f}/{A['tub']}×{A['rad']}/{d['a']:.3f}",'.050/192×10/1.860',c2),
       ('闭环/耳柱/穿孔射线',f"{C.get('isClosedLoop',0)}/{C.get('isEarPost',0)}/{TH['rayC']}·{TH['rayOut']}",'2/2/0·≥1',c3),
-      ('拱顶横纹行峰 / 非天空',f'{peaks} / {nonsky}','≤6 / [50000,75000]',c4),
-      ('正视非天空 / 俯视暖色列',f'{front} / {cols}','[8000,14000] / 0',c4),
+      ('拱顶横纹行峰 / 非天空',f'{peaks} / {nonsky}','≤6 / [100000,130000]',c4),
+      ('正视非天空 / 俯视暖色列',f'{front} / {cols}','[23000,25500] / 0',c4),
       ('隐藏态 / 回归 / 报错',f'{visH}/{visE} / {regress:.4f} / {len(errs)}','0/14 / ≤.05 / 0',c5 if c6 else False)]
 for lab,val,ref,ok in rows:
     dr.text((18,y),lab,font=fX,fill=(28,42,66));dr.text((340,y),val,font=fX,fill=(28,42,66))

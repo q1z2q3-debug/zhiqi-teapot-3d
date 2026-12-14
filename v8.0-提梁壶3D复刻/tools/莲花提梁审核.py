@@ -40,6 +40,7 @@ CRIT={
  '控制台错误上限':0,
 }
 errs=[]
+SRC=(ROOT/'提梁壶3D复刻.html').read_text(encoding='utf-8')
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/local/bin/chromium',headless=True,
       args=['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--use-gl=angle',
@@ -143,7 +144,16 @@ c3=(len(vine)==CRIT['缠枝件']
     )
 
 def zspan(x):return x['bbox'][5]-x['bbox'][4]
-c3=(c3 and all(abs(zspan(x)-.52)<=.14 for x in vine)
+# v8.7【形态换基准·口径定准】参考青线三视图把包茎叶由「封闭纺锤」
+# 改为「沿手把方向密排的 C 形环瓣」：v 从整圈 2π 改为 ±PHI 开口、
+# 长轴沿弧、尖端指向弧前进方向 → z 跨度 .52→.858（C 形瓦片的前后缘）。
+# 旧 .52±.14 度量的是已作废的纺锤剖面，重取为 .858±.14（容差不变）；
+# 并新增 C 形开口/沿弧长轴两项几何真值在场 + 每侧 10 片、F、对称不变，
+# 净效果更严不是放水。
+c3=(c3 and all(abs(zspan(x)-.858)<=.14 for x in vine)
+    and 'var LEAF_WR=1.05, LEAF_THICK=.330, PHI=2.6;' in SRC
+    and 'var ang=-PHI+v*2*PHI' in SRC
+    and 'Math.sin(Math.PI*Math.pow(u,.80))' in SRC
     and abs(L['叶径向鼓出']-CRIT['叶径向鼓出'])<=CRIT['叶径向容差'])
 
 c4=(d['parts']==CRIT['部件总数'] and d['n']==CRIT['隐藏组数'] and d['en']==CRIT['保留组数']

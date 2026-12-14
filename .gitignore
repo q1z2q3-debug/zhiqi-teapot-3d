@@ -9,3 +9,5 @@ _check.js
 *.psd
 *.blend
 *.stl
+# 可再生诊断缓存（>100MB，GitHub 单文件限制），不入库
+*.pkl
