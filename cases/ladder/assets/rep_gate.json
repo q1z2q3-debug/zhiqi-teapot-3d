@@ -1,0 +1,44 @@
+{
+ "verdict": "PASS",
+ "pass_n": 9,
+ "check_n": 9,
+ "gates": [
+  [
+   "判据全绿",
+   true
+  ],
+  [
+   "冻结协议阈值未改",
+   true
+  ],
+  [
+   "9 条如实 PARTIAL 0/9",
+   true
+  ],
+  [
+   "缺口收敛 >90%",
+   true
+  ],
+  [
+   "网格 6 子壳边界 0",
+   true
+  ],
+  [
+   "SVG 纯矢量线段一致",
+   true
+  ],
+  [
+   "页面零外链且旋转实测",
+   true
+  ],
+  [
+   "移动端与控制台",
+   true
+  ],
+  [
+   "复现链确定性（3 产物 md5 不变）",
+   true
+  ]
+ ],
+ "deterministic": true
+}

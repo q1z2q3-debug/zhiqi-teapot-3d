@@ -11,11 +11,11 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 CASE = os.path.dirname(HERE); A = os.path.join(CASE, "assets")
 REF_IMG = os.path.join(os.path.dirname(os.path.dirname(CASE)), "reference", "参考图")
-G = json.load(open(os.path.join(A, "tea75_prism_geom.json")))
-TE = json.load(open(os.path.join(A, "tea75_topo_edges.json")))
-TV = json.load(open(os.path.join(A, "tea75_topo_views.json")))
-AT = json.load(open(os.path.join(A, "tea75_attrib.json")))
-CD = json.load(open(os.path.join(A, "tea75_candidates.json")))
+G = json.load(open(os.path.join(A, os.environ.get("TEA_GEOM","tea75_prism_geom.json"))))
+TE = json.load(open(os.path.join(A, os.environ.get("TEA_EDGES","tea75_topo_edges.json"))))
+TV = json.load(open(os.path.join(A, os.environ.get("TEA_VIEWS","tea75_topo_views.json"))))
+AT = json.load(open(os.path.join(A, os.environ.get("TEA_ATTR","tea75_attrib.json"))))
+CD = json.load(open(os.path.join(A, os.environ.get("TEA_CAND","tea75_candidates.json"))))
 
 def b64(path, size):
     im = Image.open(path).convert("RGB"); im.thumbnail(size)
@@ -28,13 +28,14 @@ G_PAGE = {k: G[k] for k in ("V","F","E","chi","BND","ZERO","quad","seg","n_ring"
                             "verts","faces","topo","edges","parts","rings","ring_sha16",
                             "measure","selfcheck","honest")}
 S = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
-INFO = dict(attrib=dict(pass_n=AT["pass_n"], check_n=AT["check_n"], verdict=AT["verdict"],
+INFO = dict(tag=os.environ.get("TEA_TAG","P1"), attrib=dict(pass_n=AT["pass_n"], check_n=AT["check_n"], verdict=AT["verdict"],
                         regions={k: dict(p95=q.get("p95"), verdict=q.get("verdict"))
                                  for k, q in AT["regions"].items()}),
             candidates=dict(n=CD["n"], baseline=CD["decision"]["baseline"]["p95"],
                             best=CD["decision"]["best"]["p95"], replace=CD["decision"]["replace"]),
             topo=dict(n_edges=TV["n_edges"], n_segments=TV["n_segments"]),
-            p0="标注一致性 FAIL（冲突 0.52816）", dual="双证据层 NOT_COMPARABLE")
+            p0="标注一致性 FAIL（冲突 0.52816）", dual="双证据层 NOT_COMPARABLE",
+            rep="复刻协议 v2 · 9 条 PARTIAL 0/9 · 缺口 2585→252")
 
 HTML = r'''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -205,11 +206,14 @@ function draw(){
  document.getElementById('hud').style.display=(mode==='topo4'||mode==='wire3d')?'none':'block';
  document.getElementById('hud').innerHTML='自检 '+G.selfcheck.pass_n+'/'+G.selfcheck.check_n
   +' ｜ '+G.V+' v / '+G.F+' f / '+G.E+' e ｜ Σχ '+G.chi+' · 边界 '+G.BND
-  +'<br>分段轮廓 24 环 × 64 点 ｜ 削角 '+G.cham+' ｜ 剖面 sha16 '+G.ring_sha16
+  +'<br>分段轮廓 '+G.n_ring+' 环 × '+G.seg+' 点 ｜ 削角 '+G.cham+' ｜ 剖面 sha16 '+G.ring_sha16
   +'<br>P0 '+INFO.p0+' ｜ '+INFO.dual
-  +'<br>分区归因 '+INFO.attrib.verdict+' '+INFO.attrib.pass_n+'/'+INFO.attrib.check_n
-  +' ｜ 候选回检 '+INFO.candidates.baseline+'→'+INFO.candidates.best+' px，替换 '+INFO.candidates.replace;
- document.getElementById('foot').textContent='铸铁壶 P1 · 四档 ｜ 拖拽旋转 · 滚轮缩放 · 1–4 切档 · 0 复位 · F/R/Q/P ｜ 零外链断网可开 · 矢量主交付：铸铁壶_完整拓扑线框四视图.svg ｜ '+INFO.attrib.verdict+' '+INFO.attrib.pass_n+'/'+INFO.attrib.check_n+' · 不得标复刻完成';
+  +'<br>'+(INFO.tag==='复刻' ? INFO.rep+' ｜ 路线：参考剖面驱动重建'
+      : '分区归因 '+INFO.attrib.verdict+' '+INFO.attrib.pass_n+'/'+INFO.attrib.check_n
+        +' ｜ 候选回检 '+INFO.candidates.baseline+'→'+INFO.candidates.best+' px，替换 '+INFO.candidates.replace);
+ document.getElementById('foot').textContent='铸铁壶 '+INFO.tag+' · 四档 ｜ 拖拽旋转 · 滚轮缩放 · 1–4 切档 · 0 复位 · F/R/Q/P ｜ 零外链断网可开 · 矢量主交付：'
+  +(INFO.tag==='复刻'?'铸铁壶_复刻_完整拓扑线框四视图.svg':'铸铁壶_完整拓扑线框四视图.svg')
+  +' ｜ '+(INFO.tag==='复刻'?'复刻协议 PARTIAL 0/9 · 不得标复刻完成':INFO.attrib.verdict+' '+INFO.attrib.pass_n+'/'+INFO.attrib.check_n+' · 不得标复刻完成');
 }
 var drag=false,lx=0,ly=0;
 cv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;spin=false;});
@@ -239,6 +243,6 @@ draw();loop();
 HTML = (HTML.replace("__GEO__", S(G_PAGE)).replace("__TE__", S(dict(edges=TE["edges"], E=TE["E"], levels=TE["levels"])))
         .replace("__TV__", S(dict(n_edges=TV["n_edges"], n_segments=TV["n_segments"])))
         .replace("__IMG__", S(IMG)).replace("__INFO__", S(INFO)))
-OUT = os.path.join(A, "铸铁壶_分段棱线.html")
+OUT = os.path.join(A, os.environ.get("TEA_HTML","铸铁壶_分段棱线.html"))
 open(OUT, "w", encoding="utf-8").write(HTML)
 print("TEA75_HTML", OUT, os.path.getsize(OUT), "bytes · 四档 · 零外链")

@@ -16,7 +16,7 @@ from _paths import REF_IMG, font_path
 HERE = os.path.dirname(os.path.abspath(__file__))
 CASE = os.path.dirname(HERE)
 A = os.path.join(CASE, "assets")
-G = json.load(open(os.path.join(A, "tea75_prism_geom.json")))
+G = json.load(open(os.path.join(A, os.environ.get("TEA_GEOM","tea75_prism_geom.json"))))
 M = json.load(open(os.path.join(A, "tea75_uv_measure.json")))
 W = np.asarray(Image.open(os.path.join(REF_IMG, "CMP_20261214235741410_b272cb34.png")).convert("RGB")).astype(int)
 CY = (W[:, :, 1] > 100) & (W[:, :, 2] > 100) & (W[:, :, 0] < W[:, :, 1]-20)
@@ -83,7 +83,7 @@ ATTR_OUT = dict(
     rule="阈值 12 px 预注册；不按分件合并总分、不放大 τ、不事后改口径；FAIL 如实留",
     honest="UV 网格是曲面经纬而非正交轮廓，偏差含 UV 密度与透视/标注线，不等同形制误差",
 )
-json.dump(ATTR_OUT, open(os.path.join(A, "tea75_attrib.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(ATTR_OUT, open(os.path.join(A, os.environ.get("TEA_ATTR","tea75_attrib.json")), "w"), ensure_ascii=False, indent=1)
 
 # ================= 2) 矢量完整拓扑四视图 =================
 adj = {}
@@ -160,7 +160,7 @@ sv.append('<text x="40" y="%s">削角比例 %s ｜ 24 环 × 64 点 ｜ 盖壳+�
           % (fmt(y0+38), G["cham"], G["selfcheck"]["pass_n"], G["selfcheck"]["check_n"]))
 sv.append('<text x="%s" y="%s" text-anchor="end" fill="#a8482f">纯矢量 · 零外链 · 读数来自 AI 生成 UV 线框，非实物取样</text>' % (fmt(Wi-40), fmt(y0+38)))
 sv.append('</g></g></svg>')
-SVG_PATH = os.path.join(A, "铸铁壶_完整拓扑线框四视图.svg")
+SVG_PATH = os.path.join(A, os.environ.get("TEA_SVG","铸铁壶_完整拓扑线框四视图.svg"))
 open(SVG_PATH, "w", encoding="utf-8").write("\n".join(sv))
 
 # PNG 预览
@@ -188,17 +188,17 @@ d.text((Wi-40, y0+12), "完整边 %d ｜ %d v / %d f / %d e ｜ Σχ %d · 边�
        % (E_N,G["V"],G["F"],G["E"],G["chi"],G["BND"],N_PASS,len(REGIONS)), font=f(13), fill=(120,118,112), anchor="ra")
 d.text((40, y0+38), "削角比例 %s ｜ 24 环 × 64 点 ｜ 盖壳+圆钮两子壳 ｜ 自检 %d/%d"
        % (G["cham"],G["selfcheck"]["pass_n"],G["selfcheck"]["check_n"]), font=f(13), fill=(120,118,112))
-PNG = os.path.join(A, "铸铁壶_完整拓扑线框四视图.png"); im.save(PNG, "PNG", optimize=True)
+PNG = os.path.join(A, os.environ.get("TEA_PNG","铸铁壶_完整拓扑线框四视图.png")); im.save(PNG, "PNG", optimize=True)
 
 json.dump(dict(edges=EDGES, E=E_N, levels=LEVELS, scale=SCALE,
                cell=[CELL_W,CELL_H], origin=ORIGIN, views=[v["key"] for v in VIEWS]),
-          open(os.path.join(A, "tea75_topo_edges.json"), "w"), separators=(",", ":"))
+          open(os.path.join(A,os.environ.get("TEA_EDGES","tea75_topo_edges.json")),"w"), separators=(",", ":"))
 META = dict(svg=os.path.basename(SVG_PATH), png=os.path.basename(PNG),
             svg_bytes=os.path.getsize(SVG_PATH), png_bytes=os.path.getsize(PNG),
             W=Wi, H=Hi, scale=SCALE, views=[v["title"] for v in VIEWS],
             n_edges=E_N, n_segments=4*E_N, n_levels=LEVELS, n_paths=4*LEVELS+6,
             honest="完整边集由成品网格真算；深度色阶为可视化分层，不改几何；读数非实物取样")
-json.dump(META, open(os.path.join(A, "tea75_topo_views.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(META, open(os.path.join(A,os.environ.get("TEA_VIEWS","tea75_topo_views.json")), "w"), ensure_ascii=False, indent=1)
 print("ATTR_TEA75", ATTR_OUT["verdict"], N_PASS, "/", len(REGIONS))
 for k, q in ATTR.items(): print(" ", k, q)
 print("TOPO_TEA75", META["svg_bytes"], "bytes ·", E_N, "边 × 4 =", META["n_segments"], "线段")

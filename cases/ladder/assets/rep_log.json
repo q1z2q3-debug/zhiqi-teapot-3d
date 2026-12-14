@@ -1,0 +1,2059 @@
+[
+ {
+  "round": -1,
+  "phase": "baseline",
+  "shortfall": 1684.618,
+  "pass_n": 0,
+  "metrics": {
+   "L": {
+    "xor": 0.3948,
+    "width": 0.95302,
+    "haus": 57.71,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   },
+   "M": {
+    "xor": 0.70592,
+    "width": 0.95172,
+    "haus": 188.35,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   },
+   "R": {
+    "xor": 0.22005,
+    "width": 0.14019,
+    "haus": 44.01,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   }
+  },
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.7,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 1.0268000000000002,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  },
+  "view": {
+   "L": {
+    "sx": 232.0,
+    "sy": 232.0,
+    "cx": 285.0,
+    "y0": 1040.0,
+    "cy": null
+   },
+   "M": {
+    "sx": 133.5,
+    "sy": 133.5,
+    "cx": 750.0,
+    "y0": 1060.0,
+    "cy": null
+   },
+   "R": {
+    "sx": 223.0,
+    "sy": 223.0,
+    "cx": 1188.0,
+    "y0": null,
+    "cy": 776.0
+   }
+  }
+ },
+ {
+  "round": 1,
+  "phase": "calibrate",
+  "shortfall": 781.83,
+  "pass_n": 0,
+  "metrics": {
+   "L": {
+    "xor": 0.25328,
+    "width": 0.1878,
+    "haus": 44.0,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   },
+   "M": {
+    "xor": 0.62746,
+    "width": 0.94306,
+    "haus": 115.0,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   },
+   "R": {
+    "xor": 0.15873,
+    "width": 0.1371,
+    "haus": 14.0,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   }
+  },
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.58621,
+   "arc_h": 1.3,
+   "arc_p": 0.82,
+   "span": 0.661,
+   "tube_r": 0.047,
+   "cone_ang": 28.0,
+   "cone_reach": 0.4,
+   "cone_r0": 0.25,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  },
+  "view": {
+   "L": {
+    "sx": 277.1936,
+    "sy": 189.03359999999998,
+    "cx": 285.0,
+    "y0": 1064.0,
+    "cy": null
+   },
+   "M": {
+    "sx": 159.5058,
+    "sy": 159.5058,
+    "cx": 790.0,
+    "y0": 1050.0,
+    "cy": null
+   },
+   "R": {
+    "sx": 258.68,
+    "sy": 205.16,
+    "cx": 1228.0,
+    "y0": null,
+    "cy": 776.0
+   }
+  }
+ },
+ {
+  "round": 1,
+  "phase": "opt",
+  "param": "cham",
+  "shortfall": 781.83,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.58621,
+   "arc_h": 1.3,
+   "arc_p": 0.82,
+   "span": 0.661,
+   "tube_r": 0.047,
+   "cone_ang": 28.0,
+   "cone_reach": 0.4,
+   "cone_r0": 0.25,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 1,
+  "phase": "opt",
+  "param": "body_h",
+  "shortfall": 775.259,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.69421,
+   "arc_h": 1.3,
+   "arc_p": 0.82,
+   "span": 0.661,
+   "tube_r": 0.047,
+   "cone_ang": 28.0,
+   "cone_reach": 0.4,
+   "cone_r0": 0.25,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 1,
+  "phase": "opt",
+  "param": "arc_h",
+  "shortfall": 774.913,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.69421,
+   "arc_h": 1.2235,
+   "arc_p": 0.82,
+   "span": 0.661,
+   "tube_r": 0.047,
+   "cone_ang": 28.0,
+   "cone_reach": 0.4,
+   "cone_r0": 0.25,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 1,
+  "phase": "opt",
+  "param": "arc_p",
+  "shortfall": 768.573,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.69421,
+   "arc_h": 1.2235,
+   "arc_p": 1.18,
+   "span": 0.661,
+   "tube_r": 0.047,
+   "cone_ang": 28.0,
+   "cone_reach": 0.4,
+   "cone_r0": 0.25,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 1,
+  "phase": "opt",
+  "param": "span",
+  "shortfall": 727.576,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.69421,
+   "arc_h": 1.2235,
+   "arc_p": 1.18,
+   "span": 0.787,
+   "tube_r": 0.047,
+   "cone_ang": 28.0,
+   "cone_reach": 0.4,
+   "cone_r0": 0.25,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 1,
+  "phase": "opt",
+  "param": "tube_r",
+  "shortfall": 700.709,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.69421,
+   "arc_h": 1.2235,
+   "arc_p": 1.18,
+   "span": 0.787,
+   "tube_r": 0.0632,
+   "cone_ang": 28.0,
+   "cone_reach": 0.4,
+   "cone_r0": 0.25,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 1,
+  "phase": "opt",
+  "param": "cone_ang",
+  "shortfall": 700.54,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.69421,
+   "arc_h": 1.2235,
+   "arc_p": 1.18,
+   "span": 0.787,
+   "tube_r": 0.0632,
+   "cone_ang": 17.2,
+   "cone_reach": 0.4,
+   "cone_r0": 0.25,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 1,
+  "phase": "opt",
+  "param": "cone_reach",
+  "shortfall": 700.511,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.69421,
+   "arc_h": 1.2235,
+   "arc_p": 1.18,
+   "span": 0.787,
+   "tube_r": 0.0632,
+   "cone_ang": 17.2,
+   "cone_reach": 0.2,
+   "cone_r0": 0.25,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 1,
+  "phase": "opt",
+  "param": "cone_r0",
+  "shortfall": 699.222,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.69421,
+   "arc_h": 1.2235,
+   "arc_p": 1.18,
+   "span": 0.787,
+   "tube_r": 0.0632,
+   "cone_ang": 17.2,
+   "cone_reach": 0.2,
+   "cone_r0": 0.331,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 1,
+  "phase": "opt",
+  "param": "lid_r",
+  "shortfall": 699.222,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.69421,
+   "arc_h": 1.2235,
+   "arc_p": 1.18,
+   "span": 0.787,
+   "tube_r": 0.0632,
+   "cone_ang": 17.2,
+   "cone_reach": 0.2,
+   "cone_r0": 0.331,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 1,
+  "phase": "opt",
+  "param": "leg_h",
+  "shortfall": 699.222,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.69421,
+   "arc_h": 1.2235,
+   "arc_p": 1.18,
+   "span": 0.787,
+   "tube_r": 0.0632,
+   "cone_ang": 17.2,
+   "cone_reach": 0.2,
+   "cone_r0": 0.331,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 2,
+  "phase": "calibrate",
+  "shortfall": 521.789,
+  "pass_n": 0,
+  "metrics": {
+   "L": {
+    "xor": 0.20486,
+    "width": 0.20166,
+    "haus": 24.28,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   },
+   "M": {
+    "xor": 0.5471,
+    "width": 0.8994,
+    "haus": 90.01,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   },
+   "R": {
+    "xor": 0.15638,
+    "width": 0.1294,
+    "haus": 14.0,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   }
+  },
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.69421,
+   "arc_h": 1.2235,
+   "arc_p": 1.18,
+   "span": 0.787,
+   "tube_r": 0.0632,
+   "cone_ang": 17.2,
+   "cone_reach": 0.2,
+   "cone_r0": 0.331,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  },
+  "view": {
+   "L": {
+    "sx": 277.1936,
+    "sy": 183.36259199999998,
+    "cx": 285.0,
+    "y0": 1064.0,
+    "cy": null
+   },
+   "M": {
+    "sx": 190.57752983999998,
+    "sy": 190.57752983999998,
+    "cx": 810.0,
+    "y0": 1064.0,
+    "cy": null
+   },
+   "R": {
+    "sx": 258.68,
+    "sy": 205.16,
+    "cx": 1228.0,
+    "y0": null,
+    "cy": 776.0
+   }
+  }
+ },
+ {
+  "round": 2,
+  "phase": "opt",
+  "param": "cham",
+  "shortfall": 521.789,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.69421,
+   "arc_h": 1.2235,
+   "arc_p": 1.18,
+   "span": 0.787,
+   "tube_r": 0.0632,
+   "cone_ang": 17.2,
+   "cone_reach": 0.2,
+   "cone_r0": 0.331,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 2,
+  "phase": "opt",
+  "param": "body_h",
+  "shortfall": 518.135,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.18,
+   "span": 0.787,
+   "tube_r": 0.0632,
+   "cone_ang": 17.2,
+   "cone_reach": 0.2,
+   "cone_r0": 0.331,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 2,
+  "phase": "opt",
+  "param": "arc_h",
+  "shortfall": 518.135,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.18,
+   "span": 0.787,
+   "tube_r": 0.0632,
+   "cone_ang": 17.2,
+   "cone_reach": 0.2,
+   "cone_r0": 0.331,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 2,
+  "phase": "opt",
+  "param": "arc_p",
+  "shortfall": 517.568,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.252,
+   "span": 0.787,
+   "tube_r": 0.0632,
+   "cone_ang": 17.2,
+   "cone_reach": 0.2,
+   "cone_r0": 0.331,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 2,
+  "phase": "opt",
+  "param": "span",
+  "shortfall": 517.568,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.252,
+   "span": 0.787,
+   "tube_r": 0.0632,
+   "cone_ang": 17.2,
+   "cone_reach": 0.2,
+   "cone_r0": 0.331,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 2,
+  "phase": "opt",
+  "param": "tube_r",
+  "shortfall": 504.059,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.252,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.2,
+   "cone_reach": 0.2,
+   "cone_r0": 0.331,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 2,
+  "phase": "opt",
+  "param": "cone_ang",
+  "shortfall": 503.808,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.252,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 22.6,
+   "cone_reach": 0.2,
+   "cone_r0": 0.331,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 2,
+  "phase": "opt",
+  "param": "cone_reach",
+  "shortfall": 503.712,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.252,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 22.6,
+   "cone_reach": 0.281,
+   "cone_r0": 0.331,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 2,
+  "phase": "opt",
+  "param": "cone_r0",
+  "shortfall": 502.947,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.252,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 22.6,
+   "cone_reach": 0.281,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.94,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 2,
+  "phase": "opt",
+  "param": "lid_r",
+  "shortfall": 502.535,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.252,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 22.6,
+   "cone_reach": 0.281,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8896,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.62
+  }
+ },
+ {
+  "round": 2,
+  "phase": "opt",
+  "param": "leg_h",
+  "shortfall": 500.704,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.252,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 22.6,
+   "cone_reach": 0.281,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8896,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 3,
+  "phase": "calibrate",
+  "shortfall": 484.046,
+  "pass_n": 0,
+  "metrics": {
+   "L": {
+    "xor": 0.22468,
+    "width": 0.17169,
+    "haus": 24.91,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   },
+   "M": {
+    "xor": 0.53053,
+    "width": 0.84772,
+    "haus": 85.15,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   },
+   "R": {
+    "xor": 0.15618,
+    "width": 0.1294,
+    "haus": 14.0,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   }
+  },
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.252,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 22.6,
+   "cone_reach": 0.281,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8896,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  },
+  "view": {
+   "L": {
+    "sx": 277.1936,
+    "sy": 183.36259199999998,
+    "cx": 285.0,
+    "y0": 1064.0,
+    "cy": null
+   },
+   "M": {
+    "sx": 227.70203265283195,
+    "sy": 190.57752983999998,
+    "cx": 810.0,
+    "y0": 1064.0,
+    "cy": null
+   },
+   "R": {
+    "sx": 258.68,
+    "sy": 205.16,
+    "cx": 1228.0,
+    "y0": null,
+    "cy": 776.0
+   }
+  }
+ },
+ {
+  "round": 3,
+  "phase": "opt",
+  "param": "cham",
+  "shortfall": 484.046,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.252,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 22.6,
+   "cone_reach": 0.281,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8896,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 3,
+  "phase": "opt",
+  "param": "body_h",
+  "shortfall": 484.046,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.252,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 22.6,
+   "cone_reach": 0.281,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8896,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 3,
+  "phase": "opt",
+  "param": "arc_h",
+  "shortfall": 484.046,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.252,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 22.6,
+   "cone_reach": 0.281,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8896,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 3,
+  "phase": "opt",
+  "param": "arc_p",
+  "shortfall": 482.812,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 22.6,
+   "cone_reach": 0.281,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8896,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 3,
+  "phase": "opt",
+  "param": "span",
+  "shortfall": 482.812,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 22.6,
+   "cone_reach": 0.281,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8896,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 3,
+  "phase": "opt",
+  "param": "tube_r",
+  "shortfall": 482.812,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 22.6,
+   "cone_reach": 0.281,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8896,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 3,
+  "phase": "opt",
+  "param": "cone_ang",
+  "shortfall": 482.347,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.281,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8896,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 3,
+  "phase": "opt",
+  "param": "cone_reach",
+  "shortfall": 482.289,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.4025,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8896,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 3,
+  "phase": "opt",
+  "param": "cone_r0",
+  "shortfall": 482.289,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.4025,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8896,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 3,
+  "phase": "opt",
+  "param": "lid_r",
+  "shortfall": 481.46,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.4025,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 3,
+  "phase": "opt",
+  "param": "leg_h",
+  "shortfall": 481.46,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.4025,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 4,
+  "phase": "calibrate",
+  "shortfall": 455.851,
+  "pass_n": 0,
+  "metrics": {
+   "L": {
+    "xor": 0.22067,
+    "width": 0.14972,
+    "haus": 24.74,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   },
+   "M": {
+    "xor": 0.51837,
+    "width": 0.81726,
+    "haus": 82.22,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   },
+   "R": {
+    "xor": 0.1577,
+    "width": 0.1294,
+    "haus": 14.0,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   }
+  },
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.4025,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  },
+  "view": {
+   "L": {
+    "sx": 268.877792,
+    "sy": 183.36259199999998,
+    "cx": 285.0,
+    "y0": 1064.0,
+    "cy": null
+   },
+   "M": {
+    "sx": 272.0583886136036,
+    "sy": 190.57752983999998,
+    "cx": 810.0,
+    "y0": 1064.0,
+    "cy": null
+   },
+   "R": {
+    "sx": 258.68,
+    "sy": 205.16,
+    "cx": 1228.0,
+    "y0": null,
+    "cy": 776.0
+   }
+  }
+ },
+ {
+  "round": 4,
+  "phase": "opt",
+  "param": "cham",
+  "shortfall": 455.851,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.4025,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 4,
+  "phase": "opt",
+  "param": "body_h",
+  "shortfall": 455.851,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.4025,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 4,
+  "phase": "opt",
+  "param": "arc_h",
+  "shortfall": 455.851,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.4025,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 4,
+  "phase": "opt",
+  "param": "arc_p",
+  "shortfall": 455.851,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.4025,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 4,
+  "phase": "opt",
+  "param": "span",
+  "shortfall": 455.851,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.4025,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 4,
+  "phase": "opt",
+  "param": "tube_r",
+  "shortfall": 455.851,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.4025,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 4,
+  "phase": "opt",
+  "param": "cone_ang",
+  "shortfall": 455.851,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.4025,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 4,
+  "phase": "opt",
+  "param": "cone_reach",
+  "shortfall": 455.801,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 4,
+  "phase": "opt",
+  "param": "cone_r0",
+  "shortfall": 455.801,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.8,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 4,
+  "phase": "opt",
+  "param": "lid_r",
+  "shortfall": 455.729,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.9008,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 4,
+  "phase": "opt",
+  "param": "leg_h",
+  "shortfall": 455.729,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.9008,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 5,
+  "phase": "calibrate",
+  "shortfall": 425.126,
+  "pass_n": 0,
+  "metrics": {
+   "L": {
+    "xor": 0.22148,
+    "width": 0.14711,
+    "haus": 24.73,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   },
+   "M": {
+    "xor": 0.5046,
+    "width": 0.77665,
+    "haus": 78.78,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   },
+   "R": {
+    "xor": 0.15607,
+    "width": 0.1294,
+    "haus": 14.0,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   }
+  },
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.9008,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  },
+  "view": {
+   "L": {
+    "sx": 268.877792,
+    "sy": 183.36259199999998,
+    "cx": 285.0,
+    "y0": 1064.0,
+    "cy": null
+   },
+   "M": {
+    "sx": 325.05536271553353,
+    "sy": 190.57752983999998,
+    "cx": 810.0,
+    "y0": 1064.0,
+    "cy": null
+   },
+   "R": {
+    "sx": 258.68,
+    "sy": 205.16,
+    "cx": 1228.0,
+    "y0": null,
+    "cy": 776.0
+   }
+  }
+ },
+ {
+  "round": 5,
+  "phase": "opt",
+  "param": "cham",
+  "shortfall": 425.126,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.9008,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 5,
+  "phase": "opt",
+  "param": "body_h",
+  "shortfall": 425.126,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.9008,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 5,
+  "phase": "opt",
+  "param": "arc_h",
+  "shortfall": 425.126,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.9008,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 5,
+  "phase": "opt",
+  "param": "arc_p",
+  "shortfall": 423.789,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.0359999999999998,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.9008,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 5,
+  "phase": "opt",
+  "param": "span",
+  "shortfall": 423.789,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.0359999999999998,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.9008,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 5,
+  "phase": "opt",
+  "param": "tube_r",
+  "shortfall": 423.789,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.0359999999999998,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.200000000000003,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.9008,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 5,
+  "phase": "opt",
+  "param": "cone_ang",
+  "shortfall": 423.779,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.0359999999999998,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 15.0,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.9008,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 5,
+  "phase": "opt",
+  "param": "cone_reach",
+  "shortfall": 423.779,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.0359999999999998,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 15.0,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.9008,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 5,
+  "phase": "opt",
+  "param": "cone_r0",
+  "shortfall": 423.779,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.0359999999999998,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 15.0,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 0.9008,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 5,
+  "phase": "opt",
+  "param": "lid_r",
+  "shortfall": 423.493,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.0359999999999998,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 15.0,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 1.0268000000000002,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 5,
+  "phase": "opt",
+  "param": "leg_h",
+  "shortfall": 423.493,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.0359999999999998,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 15.0,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 1.0268000000000002,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 6,
+  "phase": "calibrate",
+  "shortfall": 387.046,
+  "pass_n": 0,
+  "metrics": {
+   "L": {
+    "xor": 0.22217,
+    "width": 0.14917,
+    "haus": 24.88,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   },
+   "M": {
+    "xor": 0.48928,
+    "width": 0.73604,
+    "haus": 73.48,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   },
+   "R": {
+    "xor": 0.15147,
+    "width": 0.12129,
+    "haus": 14.0,
+    "checks": {
+     "xor": false,
+     "width": false,
+     "haus": false
+    }
+   }
+  },
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.0359999999999998,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 15.0,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 1.0268000000000002,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  },
+  "view": {
+   "L": {
+    "sx": 268.877792,
+    "sy": 183.36259199999998,
+    "cx": 285.0,
+    "y0": 1064.0,
+    "cy": null
+   },
+   "M": {
+    "sx": 388.3761473725194,
+    "sy": 190.57752983999998,
+    "cx": 810.0,
+    "y0": 1064.0,
+    "cy": null
+   },
+   "R": {
+    "sx": 250.9196,
+    "sy": 205.16,
+    "cx": 1228.0,
+    "y0": null,
+    "cy": 776.0
+   }
+  }
+ },
+ {
+  "round": 6,
+  "phase": "opt",
+  "param": "cham",
+  "shortfall": 387.046,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.0359999999999998,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 15.0,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 1.0268000000000002,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 6,
+  "phase": "opt",
+  "param": "body_h",
+  "shortfall": 387.046,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.0359999999999998,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 15.0,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 1.0268000000000002,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 6,
+  "phase": "opt",
+  "param": "arc_h",
+  "shortfall": 387.046,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.0359999999999998,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 15.0,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 1.0268000000000002,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 6,
+  "phase": "opt",
+  "param": "arc_p",
+  "shortfall": 386.192,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 15.0,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 1.0268000000000002,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 6,
+  "phase": "opt",
+  "param": "span",
+  "shortfall": 386.192,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 15.0,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 1.0268000000000002,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 6,
+  "phase": "opt",
+  "param": "tube_r",
+  "shortfall": 386.192,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 15.0,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 1.0268000000000002,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 6,
+  "phase": "opt",
+  "param": "cone_ang",
+  "shortfall": 385.743,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.7,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 1.0268000000000002,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 6,
+  "phase": "opt",
+  "param": "cone_reach",
+  "shortfall": 385.743,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.7,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 1.0268000000000002,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 6,
+  "phase": "opt",
+  "param": "cone_r0",
+  "shortfall": 385.743,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.7,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 1.0268000000000002,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 6,
+  "phase": "opt",
+  "param": "lid_r",
+  "shortfall": 385.743,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.7,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 1.0268000000000002,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ },
+ {
+  "round": 6,
+  "phase": "opt",
+  "param": "leg_h",
+  "shortfall": 385.743,
+  "pass_n": 0,
+  "params": {
+   "cham": 0.33728,
+   "body_h": 1.80221,
+   "arc_h": 1.2235,
+   "arc_p": 1.1079999999999999,
+   "span": 0.787,
+   "tube_r": 0.075,
+   "cone_ang": 17.7,
+   "cone_reach": 0.524,
+   "cone_r0": 0.34,
+   "cone_r1": 0.045,
+   "lid_r": 1.0268000000000002,
+   "knob_h": 0.11,
+   "ring_gain": 1.0,
+   "leg_h": 0.53
+  }
+ }
+]

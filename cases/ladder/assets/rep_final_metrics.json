@@ -1,0 +1,37 @@
+{
+ "metrics": {
+  "L": {
+   "xor": 0.22188,
+   "width": 0.14711,
+   "haus": 24.65,
+   "checks": {
+    "xor": false,
+    "width": false,
+    "haus": false
+   }
+  },
+  "M": {
+   "xor": 0.48875,
+   "width": 0.73604,
+   "haus": 73.33,
+   "checks": {
+    "xor": false,
+    "width": false,
+    "haus": false
+   }
+  },
+  "R": {
+   "xor": 0.15147,
+   "width": 0.12129,
+   "haus": 14.0,
+   "checks": {
+    "xor": false,
+    "width": false,
+    "haus": false
+   }
+  }
+ },
+ "pass_n": 0,
+ "check_n": 9,
+ "verdict": "PARTIAL"
+}
