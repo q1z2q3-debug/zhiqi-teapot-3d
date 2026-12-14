@@ -186,12 +186,14 @@ def lathe(profile, seg=SEG, a=1.0, b=1.0, cx=0.0, cz=0.0):
     return V, F
 
 def tube(centerline, radius, segV=10, seg=SEG):
-    """沿中心线扫圆管；中心线在 XY 平面，截面用 (n,b) 正交基。"""
+    """沿中心线扫圆管；中心线在 XY 平面，截面用 (n,b) 正交基。
+    radius 可为标量或逐点列表（v2.4 端口圆口沿用）。"""
     V, F = [], []
     starts = []
     for (x, y, z) in centerline:
         # 切线（差分）
         i = len(starts)
+        rad = radius[i] if isinstance(radius, (list, tuple)) else radius
         if i == 0: p0, p1 = centerline[0], centerline[1]
         elif i == len(centerline)-1: p0, p1 = centerline[-2], centerline[-1]
         else: p0, p1 = centerline[i-1], centerline[i+1]
@@ -205,9 +207,9 @@ def tube(centerline, radius, segV=10, seg=SEG):
         for k in range(segV):
             t = 2*math.pi*k/segV
             c, s = math.cos(t), math.sin(t)
-            V.append([x + radius*(c*nx + s*bx),
-                      y + radius*(c*ny + s*by),
-                      z + radius*(c*nz + s*bz)])
+            V.append([x + rad*(c*nx + s*bx),
+                      y + rad*(c*ny + s*by),
+                      z + rad*(c*nz + s*bz)])
     c0 = len(V); V.append(centerline[0])
     c1 = len(V); V.append(centerline[-1])
     for j in range(len(centerline)-1):
@@ -476,6 +478,7 @@ LOTUS_C = (0.0, FIT["lotus_bottom_y"], 0.0)   # 莲花底（参考 y=380）
 # v2.1 用户指令：莲花纹饰整体缩小、在手把上占 1/2、对称居中。
 # 单变量只作用于 ② 莲瓣装饰；① 提梁本体、壶体、视角与光线不动。
 ORN_SCALE = HP["ornament_scale"]        # 0.5：径向厚度 / 切向叶幅 / 拱顶莲花纵向 同步缩比
+V24 = HP.get("v24", {})                 # v2.4 新六视图复刻形态开关（R2 级）
 ORN_FRAC = HP["ornament_span_frac"]     # 0.5：沿拱弧长占比（对称中心 t=π/2）
 LOTUS_K = HP["lotus_K"]*ORN_SCALE       # v1.4 迭代参数 × 纹饰缩比
 EAR_X, EAR_Y = FIT["ear"]
@@ -619,7 +622,10 @@ def arc_leaf(t0, t1, theta0, bulge=None, nu=None, nv=None, radial=None, tang=Non
         xa, ya, _ = arc(t-eps); xb, yb, _ = arc(t+eps)
         tx, ty = xb-xa, yb-ya; L = math.hypot(tx, ty) or 1
         nx, ny = -ty/L, tx/L
-        w = 0.02+0.98*max(math.sin(math.pi*u), 0)**0.7
+        # v2.4：叶宽峰偏叶根、尖端朝拱顶收尖（鳞片叠压）；旧版为对称纺锤
+        _bias = V24.get("leaf_tip_bias", 0.5)
+        _u = u**_bias if _bias != 0.5 else u
+        w = 0.02+0.98*max(math.sin(math.pi*min(_u, 1.0)), 0)**0.7
         rowf, rowb = [], []
         for j in range(nv):
             v = -1+2*j/(nv-1)
@@ -668,12 +674,27 @@ def build_ears():
     add_part(8, "提耳 ×2", V, F, "#3d3d3b", "ear", 8,
              "铸铁环耳 · 与 L 形钩脚环扣摆动")
     V, F = [], []
-    for sx in (-1, 1):
-        off = len(V)
-        v, f = torus(sx*HALF_SPAN_FIT, ARC_Y0, 0.0, FIT["ring_R"], 0.020, axis="y")
-        V.extend(v); F.extend([[off+i for i in q] for q in f])
-    add_part(3, "束环 ×2", V, F, "#2f2f2e", "ring", 8,
-             "锻铁圆箍 · 分隔拱段与装配短杆（R 级环宽 115.4 px）")
+    # v2.4：扁鼓双唇环（新六视图：上下唇 + 中段鼓起），旧版为普通 torus
+    RR = FIT["ring_R"]
+    if V24.get("ring") == "bulged_lip":
+        prof = [(RR-0.004, ARC_Y0-0.030*ORN_SCALE*2), (RR+0.006, ARC_Y0-0.024*ORN_SCALE*2),
+                (RR+0.011, ARC_Y0-0.010), (RR+0.011, ARC_Y0+0.010),
+                (RR+0.006, ARC_Y0+0.024*ORN_SCALE*2), (RR-0.004, ARC_Y0+0.030*ORN_SCALE*2)]
+        for sx in (-1, 1):
+            off = len(V)
+            v, f = lathe([(r, y) for r, y in prof], seg=16, cx=sx*HALF_SPAN_FIT, cz=0.0)
+            # lathe 绕 y 轴，cx 平移到束环位置
+            V.extend(v); F.extend([[off+i for i in q] for q in f])
+        _rn = "扁鼓双唇圆箍（R2 新六视图）· 分隔拱段与装配短杆"
+        _rs = 16
+    else:
+        for sx in (-1, 1):
+            off = len(V)
+            v, f = torus(sx*HALF_SPAN_FIT, ARC_Y0, 0.0, RR, 0.020, axis="y")
+            V.extend(v); F.extend([[off+i for i in q] for q in f])
+        _rn = "锻铁圆箍 · 分隔拱段与装配短杆（R 级环宽 115.4 px）"
+        _rs = 8
+    add_part(3, "束环 ×2", V, F, "#2f2f2e", "ring", _rs, _rn)
 
 def build_ornament(t0, t1, emit=True):
     """② 莲瓣装饰的单一来源：构建与跨度求解都走这里（上游「判据与画面共用同一来源」纪律）。
@@ -688,16 +709,22 @@ def build_ornament(t0, t1, emit=True):
         b = t0+(t1-t0)*(k+1)/NLEAF
         # 镜像配对索引决定交错相位：k 与 NLEAF-1-k 取同值 → 左右严格对称
         mirror = min(k, NLEAF-1-k)
-        theta0 = 0.15 if mirror % 2 == 0 else 1.35
+        _ps = V24.get("leaf_phase_steps", 2)
+        theta0 = 0.15 + 0.60*(mirror % _ps)   # v2.4：环向交替鳞片；旧版双排 0.15/1.35
         _merge(dv, df, arc_leaf(a+HP["leaf_gap"], b-HP["leaf_gap"], theta0,
                                 bulge=HP["leaf_bulge"]*ORN_SCALE,
                                 radial=HP["leaf_radial"]*ORN_SCALE,
                                 tang=HP["leaf_tang"]*ORN_SCALE))
-    # 中心莲苞（水滴形回转体，按 LOTUS_K 纵向放大）
+    # v2.4：中心莲蓬球瓣（新六视图花心），旧版为水滴形莲苞
     BS = HP["bud_scale"]*LOTUS_K
-    prof = [(0.0, LOTUS_C[1]), (0.038*BS, LOTUS_C[1]+0.012*BS),
-            (0.062*BS, LOTUS_C[1]+0.052*BS), (0.060*BS, LOTUS_C[1]+0.105*BS),
-            (0.040*BS, LOTUS_C[1]+0.165*BS), (0.0, LOTUS_C[1]+0.205*BS)]
+    if V24.get("lotus_core") == "seedpod":
+        prof = [(0.0, LOTUS_C[1]), (0.040*BS, LOTUS_C[1]+0.008*BS),
+                (0.066*BS, LOTUS_C[1]+0.048*BS), (0.070*BS, LOTUS_C[1]+0.096*BS),
+                (0.052*BS, LOTUS_C[1]+0.140*BS), (0.0, LOTUS_C[1]+0.158*BS)]
+    else:
+        prof = [(0.0, LOTUS_C[1]), (0.038*BS, LOTUS_C[1]+0.012*BS),
+                (0.062*BS, LOTUS_C[1]+0.052*BS), (0.060*BS, LOTUS_C[1]+0.105*BS),
+                (0.040*BS, LOTUS_C[1]+0.165*BS), (0.0, LOTUS_C[1]+0.205*BS)]
     _merge(dv, df, lathe(prof, seg=12))
     if emit:
         for ang in (0.0, math.pi/2, math.pi, 3*math.pi/2):
@@ -713,6 +740,14 @@ def build_ornament(t0, t1, emit=True):
         for k in range(HP["petal_per_layer"]):
             phi = 2*math.pi*k/HP["petal_per_layer"]+layer*math.pi/HP["petal_per_layer"]
             _merge(dv, df, lotus_petal(phi, alpha, Lp, Wp))
+    # v2.4 第三层：内层错开小尖瓣（新六视图莲花为多层，中心莲蓬外围再叠一圈）
+    if V24.get("lotus_layers", 2) >= 3:
+        _n = V24.get("lotus_inner_petals", 6)
+        for k in range(_n):
+            phi = 2*math.pi*k/_n + math.pi/_n
+            _merge(dv, df, lotus_petal(phi, 0.62,
+                                       HP["petal_Lp"][1]*LOTUS_K*0.72,
+                                       HP["petal_Wp"][1]*LOTUS_K*0.80))
     if not emit:
         del HANDLE_GRID[g0:]; del HANDLE_OUTLINES[o0:]
     return dv, df
@@ -739,13 +774,21 @@ def build_handle():
     ORN_ARC_FRAC = 2*_arc_len(ORN_T0, math.pi/2)/ARC_LEN_FULL
     ORN_CENTER_FRAC = abs(math.cos(ORN_T0))**ARC_P
     cl = handle_centerline()
-    V, F = tube(cl, HANDLE_R, segV=12)
-    add_part(1, "提梁本体", V, F, "#333332", "handle", 12,
-             "逐笔实测半圆拱 + 装壶短杆 + L 形钩脚 · 一体连续圆管")
+    if V24.get("port") == "round_rim":
+        # v2.4：钩脚端口圆口沿 —— 首尾截面半径外扩，天然闭合、无边界边
+        _eps = 0.010
+        _r = [HANDLE_R]*len(cl)
+        _r[0] = _r[-1] = HANDLE_R+_eps
+        V, F = tube(cl, _r, segV=12)
+        _hn = "新六视图复刻：半圆拱 + 略内倾短杆 + 90° 圆角钩脚 + 端口圆口沿 · 一体连续圆管"
+    else:
+        V, F = tube(cl, HANDLE_R, segV=12)
+        _hn = "逐笔实测半圆拱 + 装壶短杆 + L 形钩脚 · 一体连续圆管"
+    add_part(1, "提梁本体", V, F, "#333332", "handle", 12, _hn)
     dv, df = build_ornament(ORN_T0, ORN_T1)
     add_part(2, "莲瓣装饰", dv, df, "#8a5a32", "petal", 7,
-             f"拱弧中段对称居中（x 跨度占手把 {ORN_FRAC:.2f}）的 {HP['leaf_count']} 尖叶双排交错"
-             f" + 拱顶莲花（2 层 12 瓣 + 莲苞）· 整体缩比 {ORN_SCALE:.2f}")
+             f"拱弧中段对称居中（x 跨度占手把 {ORN_FRAC:.2f}）的 {HP['leaf_count']} 尖叶鳞片叠压"
+             f" + 拱顶莲花（3 层 18 瓣 + 莲蓬球瓣）· 整体缩比 {ORN_SCALE:.2f} · R2 新六视图复刻")
 
 for fn in (build_body, build_lid, build_knob, build_spout, build_ears, build_handle):
     fn()

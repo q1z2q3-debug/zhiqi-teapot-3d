@@ -4,6 +4,8 @@ import os, sys
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _paths import ASSETS, REF_IMG, SHOTS, font_path, ensure_dirs
+import json
+G = json.load(open(str(ASSETS / "geom.json")))
 
 ensure_dirs()
 FONT = font_path()
@@ -122,6 +124,8 @@ x, y = 0, 5*CH
 d2.rectangle([x, y, x+CW*2, y+CH], fill=BG)
 d2.text((x+30, y+36), "v1.1 · 四图形制校准 + 专家方案升级", font=f(22), fill=INK, anchor="lm")
 lines = [
+    "v2.4 手把复刻：新六视图 15 项 R2 读数",
+    "  鳞片叠压叶 / 3 层莲花 / 扁鼓双唇环 / 圆口沿",
     "⑩ 全器拓扑：用户给的图41/图40 + 三层拓扑 + A/B 比对",
     "  拓扑 PARTIAL 13/14 · 图编辑距离 7 · cycle rank 0→1",
     "⑨ 手提把三款：原两款保留 + 自创款可隐藏",
@@ -155,7 +159,7 @@ lines = [
     "⑦ 莲花提梁：逐笔对照 + 复刻度仪表（v1.4）",
     "⑧ 融合互证：360 环带 + 7×7 矩阵 + 饱满度（v1.8）",
     "⑨ 手提把三款：丙 尚象棱提梁（自创 D 级）",
-    "7838 v / 7920 f · 边界边 0 · 四边面 96.061%",
+    f"{G['V']} v / {G['F']} f · 边界边 0 · 四边面 {round(100*G['QUAD']/G['F'],3)}%",
 ]
 for i, t in enumerate(lines):
     d2.text((x+30 + (i//7)*CW, y+68 + (i%7)*46), t, font=f(14), fill=(90, 88, 82), anchor="lm")

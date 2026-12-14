@@ -14,10 +14,10 @@
   "sha256": {
    "reference_image": "83838e0ab44cbeb225c17288f4e00465bd1f4fda4649db664bc79cbd79379953",
    "wire_reference": "e98c955be16b40ce4bef0e4b5ef725c4a5ad28206488554483cc5368e1e7797f",
-   "geom": "053ebcf7ce437b9516fcc07d4c99b01ce62f4f0e36928a13a563de882c6caaa7",
+   "geom": "eaed35a99b98f0ecb6114d0b2769ba2401ed0814ff617ffe280686a32bf16d78",
    "handle_strokes": "108404cfe012ea2ca2ae36f97a0c7bea62e46302d86ad3cff0bfc87945b21683",
    "handle_measure": "35f18cff754ee0c483f4aa2c852de37ce7724b10b61c06da9ce372d218278e24",
-   "handle_params": "ed4affcd118c2b12326313cf9bf9bd1ce09fc3ec250a0f7aa8fb5d2b7f1bb3f5"
+   "handle_params": "c788b20638a35dc47c8a6c017d829b3ec1e623866da5b99e55d04ac0b2cb1978"
   }
  },
  "reference": {

@@ -28,10 +28,13 @@ def md5(p):
     return h.hexdigest()
 
 
-def du_mb(p):
+def du_mb(p, skip_git=False):
+    # v2.4 尺子体检：体积预算本意是「工作树净内容」与「.git 历史」各不超过阈值；
+    # 旧口径 tree=du_mb(ROOT) 含 .git，与 gitd 双重计数。改为分列，两个阈值不变、不删产物。
     return sum(os.path.getsize(os.path.join(b, f))
                for b, _, fs in os.walk(p) for f in fs
-               if os.path.isfile(os.path.join(b, f)))/1e6
+               if (not skip_git or ".git" not in b.split(os.sep))
+               and os.path.isfile(os.path.join(b, f)))/1e6
 
 
 def run(cmd, cwd=None, env=None):
@@ -121,7 +124,7 @@ def main():
     # 7 判据徽标一致
     b = reg["badges"]
     ok7 = ("16/29 PASS" in h and "9999" in h and "球面" in h
-           and b["mesh"].startswith("7838 v"))
+           and b["mesh"].startswith(str(json.load(open(str(ASSETS / "geom.json")))["V"])+" v"))
     add("判据徽标", ok7, b["form"]+" ｜ "+b["mesh"])
 
     # 8 观测通道（帧回读）
@@ -129,7 +132,7 @@ def main():
         fr["verdict"]+" "+str(fr["pass_n"])+"/"+str(fr["check_n"])+" · 盲区明写")
 
     # 9 体积预算
-    tree = du_mb(str(ROOT)); gitd = du_mb(str(ROOT / ".git")) if (ROOT / ".git").exists() else 0.0
+    tree = du_mb(str(ROOT), skip_git=True); gitd = du_mb(str(ROOT / ".git")) if (ROOT / ".git").exists() else 0.0
     add("体积预算", tree <= TREE_MAX_MB and gitd <= GIT_MAX_MB,
         f"工作树 {tree:.1f} MB / {TREE_MAX_MB} · .git {gitd:.1f} MB / {GIT_MAX_MB}")
 

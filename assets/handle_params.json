@@ -1,6 +1,6 @@
 {
- "version": "v2.1-ornament",
- "note": "莲花/莲瓣逐笔复刻迭代参数；由 optimize_handle.py 坐标下降搜索，初值来自 v1.3；v2.1 追加纹饰缩比/跨度参数，单变量只改②莲瓣装饰，①提梁本体与壶体不动",
+ "version": "v2.4-handle-v24",
+ "note": "莲花/莲瓣逐笔复刻迭代参数；由 optimize_handle.py 坐标下降搜索，初值来自 v1.3；v2.1 追加纹饰缩比/跨度参数，单变量只改②莲瓣装饰，①提梁本体与壶体不动；v2.4 追加新六视图复刻形态开关，单变量只作用 ①②③ 手把分件，壶体 6 分件不动",
  "leaf_radial": 0.12793,
  "leaf_bulge": 0.00657,
  "leaf_tang": 2.8,
@@ -34,5 +34,24 @@
  "ornament_scale": 0.5,
  "ornament_span_frac": 0.5,
  "ornament_center_t": "pi/2",
- "ornament_note": "用户指令：整个莲花纹饰缩小、在手把上占 1/2、对称居中。"
+ "ornament_note": "用户指令：整个莲花纹饰缩小、在手把上占 1/2、对称居中。",
+ "v24": {
+  "source": [
+   "CMP_20261214190916985_74d2718a.png",
+   "CMP_20261214190914956_bc3238e2.png"
+  ],
+  "grade": "R2（用户新六视图逐行实测；与原稿 M 级、原图41 R 级分栏）",
+  "scale_unit_per_px": 0.00295787,
+  "leaf_mode": "shingle",
+  "leaf_tip_bias": 0.68,
+  "leaf_phase_steps": 4,
+  "lotus_layers": 3,
+  "lotus_outer_petals": 6,
+  "lotus_inner_petals": 6,
+  "lotus_core": "seedpod",
+  "ring": "bulged_lip",
+  "port": "round_rim",
+  "keep_ornament_frac": 0.5,
+  "note": "新图纹饰铺满整条拱弧，与 v2.1「占手把 1/2、对称居中」冲突；本轮保留 1/2 主口径，只升级形态语汇（鳞片叠压叶 / 三层莲花 / 扁鼓双唇环 / 钩脚圆口沿）。若要铺满，改 ornament_span_frac=1.0 即可，装配校验会同步重算。"
+ }
 }

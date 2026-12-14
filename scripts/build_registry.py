@@ -2,7 +2,7 @@
 """借上游 `cases/registry.json` 的「唯一数据源」口径，为本仓建构建链登记册。
 
 新增一步 = 加一条记录 + 落文件，不改页面生成器；闸门据本册立判据。
-输出 assets/chain_registry.json，含 28 步链、协议、产物 SHA-256、账本、判据徽标。
+输出 assets/chain_registry.json，含 29 步链、协议、产物 SHA-256、账本、判据徽标。
 """
 import json, os, sys, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -15,6 +15,7 @@ DEFERRED = {"chain_registry.json", "core_checks.json", "gate_v20.json"}
 STEPS = [
     ("measure_diff.py", "原稿四图逐行实测", "形制账 M", None),
     ("measure_handle.py", "手把逐笔实测", "转录账 R", "handle_measure.json"),
+    ("measure_handle_v24.py", "新六视图逐行实测 15 项读数", "转录账 R2", "handle_measure_v24.json"),
     ("extract_strokes.py", "图41 墨线矢量化", "转录账 R", "handle_strokes.json"),
     ("build_geom.py", "网格 + 三视图 PNG", "几何账", "geom.json"),
     ("calibrate.py", "轮廓数字化 + 三格标定", "形制账 I", "calibration.json"),
