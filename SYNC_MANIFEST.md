@@ -13,7 +13,7 @@
 | 方法文档 | 17 | 128715 |
 | 来源留痕 | 26 | 1207873 |
 | 根配置 / 清单 | 6 | 29762 |
-| 验收截图 | 12 | 3053444 |
+| 验收截图 | 12 | 3054645 |
 
 ## 同步范围
 
@@ -77,13 +77,13 @@
 | `docs/screenshots/shot_audit.png` | 332454 | `58aec902821e3a2b…` | 验收截图 |
 | `docs/screenshots/shot_back.png` | 363602 | `c1e0b06123b62688…` | 验收截图 |
 | `docs/screenshots/shot_eval999.png` | 336483 | `cc97766a94729084…` | 验收截图 |
-| `docs/screenshots/shot_handle.png` | 312394 | `55890ed98a448b0a…` | 验收截图 |
+| `docs/screenshots/shot_handle.png` | 312564 | `230c85e72f5b4b71…` | 验收截图 |
 | `docs/screenshots/shot_mobile.png` | 221475 | `ee69c5b4f18f42d6…` | 验收截图 |
 | `docs/screenshots/shot_skeleton.png` | 295001 | `df55bb0de93dc8a0…` | 验收截图 |
-| `docs/screenshots/shot_solid.png` | 181851 | `293af924b5699892…` | 验收截图 |
-| `docs/screenshots/shot_spout.png` | 200980 | `956747d2037680bc…` | 验收截图 |
+| `docs/screenshots/shot_solid.png` | 182406 | `a68e98f40c332269…` | 验收截图 |
+| `docs/screenshots/shot_spout.png` | 201068 | `5539c55b512f0031…` | 验收截图 |
 | `docs/screenshots/shot_views.png` | 207885 | `bf8d41fd17ddc87b…` | 验收截图 |
-| `docs/screenshots/shot_wire.png` | 187586 | `67497abed232783a…` | 验收截图 |
+| `docs/screenshots/shot_wire.png` | 187974 | `6b34de3467c018e1…` | 验收截图 |
 | `package.json` | 347 | `8ac4356b7cdb6d44…` | 根配置 / 清单 |
 | `reference/README.md` | 2451 | `c084e5851b18e95e…` | 来源留痕 |
 | `reference/cases__bodhi__README.md` | 8879 | `a79fd7139cc49bfb…` | 来源留痕 |
