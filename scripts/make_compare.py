@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""四张参考图 ↔ 本轮新版：形制差别对照板 + 壶嘴详图 + 七态预览。"""
+"""四张参考图 ↔ 本轮新版：形制差别对照板 + 壶嘴详图 + 八态预览。"""
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -16,7 +16,7 @@ NEW_PNG   = str(ASSETS / "般若自在烧壶_拓扑线框三视图.png")
 SHOT_DIR  = str(SHOTS)
 OUT_CMP   = str(ASSETS / "般若自在烧壶_形制差别对照板.png")
 OUT_SPOUT = str(ASSETS / "般若自在烧壶_壶嘴交界详图.png")
-OUT_FIVE  = str(ASSETS / "般若自在烧壶_七态预览.png")
+OUT_FIVE  = str(ASSETS / "般若自在烧壶_八态预览.png")
 
 BG = (248, 245, 236); INK = (51, 50, 47); INK2 = (120, 118, 112)
 LINE = (214, 208, 194); ACC = (168, 72, 48); GREEN = (58, 110, 92)
@@ -91,7 +91,7 @@ for i, t in enumerate(remain):
     d.text((830, 1206 + i*23), t, font=f(14), fill=INK2, anchor="lm")
 
 d.line([(50, 1392), (W-50, 1392)], fill=LINE, width=1)
-d.text((60, 1408), "构建自检 48/48 ｜ 页面运行时 52/52 ｜ 骨架审核 PASS 9/9 ｜ 999 冻结协议 PARTIAL 6/9（99.9% 未达）｜ 形制判据 14/23 PASS ｜ 7838 v / 7920 f ｜ 边界边 0",
+d.text((60, 1408), "构建自检 48/48 ｜ 页面运行时 52/52 ｜ 骨架 PASS 9/9 ｜ 999 协议 PARTIAL ｜ 9999 协议 PARTIAL 33/44（75.0%）｜ 形制判据 15/27 PASS ｜ 7838 v / 7920 f ｜ 边界边 0",
        font=f(14), fill=INK, anchor="lm")
 d.text((W-60, 1408), "单文件 · 零外链 · 断网可开 ｜ 非工程开模图", font=f(14), fill=INK2, anchor="rm")
 im.save(OUT_CMP, "PNG")
@@ -102,10 +102,10 @@ sp = load(SHOT_DIR + "/shot_spout.png").crop((0, 58, 1440, 862))
 sp.save(OUT_SPOUT, "PNG")
 print("SPOUT", OUT_SPOUT, sp.size)
 
-# ===================== 3) 七态预览 =====================
+# ===================== 3) 八态预览 =====================
 items = [("solid", "① 三维实体"), ("wire", "② 拓扑线框"), ("views", "③ 正交三视"),
          ("back", "④ 反投影校验"), ("spout", "⑤ 壶嘴交界"), ("audit", "⑥ 复刻审计"),
-         ("handle", "⑦ 莲花提梁")]
+         ("handle", "⑦ 莲花提梁"), ("fusion", "⑧ 融合互证")]
 CW, CH = 720, 430
 out = Image.new("RGB", (CW*2, CH*5), BG)
 d2 = ImageDraw.Draw(out)
@@ -132,7 +132,10 @@ lines = [
     "收尾：分面明暗 / 大圆角 / 平顶提梁 / 肩面凹线",
     "自检 构建 48/48 · 页面运行时 52/52",
     "骨架审核 PASS 9/9 · 零面积面 0 · 漂移 0",
-    "形制判据 14/23 PASS（FAIL 项如实外显）",
+    "形制判据 15/27 PASS（FAIL 项如实外显）",
+    "6 引擎 + 1 仲裁 · 9999 PARTIAL 33/44",
+    "  360° 36 帧 · 留一 p95 6.17% · 最坏 90°",
+    "  饱满度 凸包比 0.577 · 精确自交 4574 对",
     "999 冻结协议 PARTIAL 6/9 · 99.9% 未达",
     "  旧 100% 为聚合口径 · dev 93.188% / blind 75.737%",
     "  40 笔 S/V/G/C 分类 · 逐笔断笔 3 · 争议另库 13 笔",
@@ -141,6 +144,7 @@ lines = [
     "几何网格贴合 52.663%（145 轮迭代）",
     "⑥ 复刻审计：标定 / 分区归因 / 规格层 / 硬边界",
     "⑦ 莲花提梁：逐笔对照 + 复刻度仪表（v1.4）",
+    "⑧ 融合互证：360 环带 + 7×7 矩阵 + 饱满度（v1.8）",
     "7838 v / 7920 f · 边界边 0 · 四边面 96.061%",
 ]
 for i, t in enumerate(lines):

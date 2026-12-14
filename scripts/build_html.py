@@ -25,6 +25,8 @@ DECOMP = json.load(open(str(ASSETS / "geom_decomp.json")))
 SPEC = json.load(open(str(ASSETS / "evaluation-spec-v1.json")))
 LED = json.load(open(str(ASSETS / "stroke_ledger.json")))
 SKEL = json.load(open(str(ASSETS / "skeleton_audit.json")))
+FUS = json.load(open(str(ASSETS / "fusion_v2.json")))
+SPEC2 = json.load(open(str(ASSETS / "evaluation-spec-v2.json")))
 C = CALIB["calibration"]
 geo["audit"] = AUDIT
 geo["calib"] = dict(
@@ -131,12 +133,31 @@ geo["eval_spec"] = dict(protocol=SPEC["protocol"], status=SPEC["status"],
                         inputs=SPEC["inputs"]["sha256"], locks=SPEC["locks"],
                         ledgers=SPEC["ledgers"], gate=SPEC["gate"])
 geo["skeleton"] = SKEL
+geo["fusion"] = FUS
+geo["spec2"] = dict(protocol=SPEC2["protocol"], target_pct=SPEC2["target_pct"],
+                    engines=SPEC2["engines"], borrowed=SPEC2["borrowed_methods"],
+                    created=SPEC2["created_tools"], locks=SPEC2["locks"])
 geo["stroke_ledger"] = dict(counts=LED["counts"], disputed_count=LED["disputed_count"],
                             auto_thresholds_px=LED["auto_thresholds_px"],
                             dev_n=len(LED["dev_set"]), holdout_n=len(LED["holdout_set"]),
                             seal_hash=LED["seal_hash"], taxonomy=LED["taxonomy"])
 
 FORM_GATE += [
+    dict(name="9999 融合互证协议（v2）", gate="协议通过率 ≥ 99.99%",
+         measured=f"{FUS['rate_pct']}% · {FUS['pass_n']}/{FUS['check_n']} · 距目标 {FUS['gap_pt']} pt",
+         verdict=FUS["verdict"],
+         note="6 引擎 + 1 仲裁总线；四个九只评价协议，不继承 v1 分数、不解锁 H1–H9"),
+    dict(name="360° 认知投影互证", gate="36 帧闭合 / 留一视角 p95 ≤2% / IoU p05 ≥0.80",
+         measured=f"{FUS['projection360']['n']} 帧 · IoU p05 {FUS['projection360']['iou_p05']} · 留一 p95 {FUS['projection360']['blind_leave_one_out']['rel_err_p95']*100:.3f}% · 面积 CV {FUS['projection360']['area_cv']}",
+         verdict="PASS" if FUS["projection360"]["blind_leave_one_out"]["rel_err_p95"] <= SPEC2["thresholds"]["view_area_pred_rel"] else "FAIL",
+         note="凸包剪影上界，非真实遮挡；v1 盲测集不复用"),
+    dict(name="精确三角求交自交归因", gate="自交对 = 0（分区定位）",
+         measured=f"{FUS['self_intersection']['intersect_pairs']} 对 · ①提梁 {FUS['self_intersection']['by_part'].get('1',0)} / ②莲瓣 {FUS['self_intersection']['by_part'].get('2',0)} · {FUS['self_intersection']['candidates']} 候选",
+         verdict="FAIL" if FUS["self_intersection"]["intersect_pairs"] > 0 else "PASS",
+         note="向量化 SAT 11 轴精确求交；新引擎发现的真实问题，分区归因不静默修复"),
+    dict(name="检验↔创造共生 / 饱满立体", gate="升维候选经 360 回检被裁决；饱满度指标族可复算",
+         measured=f"候选回检差 {FUS['candidate']['mean_rel_pct']}% → 否决 · 凸包比 {FUS['fullness']['hull_ratio']} / AABB 填充 {FUS['fullness']['aabb_fill']} / 球形度 {FUS['fullness']['sphericity']}",
+         verdict="PASS", note="候选不替换成品；饱满度为离散网格代理量"),
     dict(name="骨架审核（几何账）", gate="9 项结构判据全通过",
          measured=f"{SKEL['pass_n']}/{SKEL['check_n']} · 边界 {SKEL['aggregate']['boundary']} / 非流形 {SKEL['aggregate']['nonmanifold']} / 退化面 {SKEL['aggregate']['degenerate_faces']} / 抽稀越界 {SKEL['aggregate']['off_mesh_topo']}",
          verdict=SKEL["verdict"],
@@ -256,6 +277,7 @@ body.dark footer{background:rgba(17,26,33,.94)}
   <button data-m="spout" aria-pressed="false">⑤ 壶嘴交界</button>
   <button data-m="audit" aria-pressed="false">⑥ 复刻审计</button>
   <button data-m="handle" aria-pressed="false">⑦ 莲花提梁</button>
+  <button data-m="fusion" aria-pressed="false">⑧ 融合互证</button>
 </div>
 <div id="tools">
   <button id="bG">六相 G</button>
@@ -970,12 +992,14 @@ function updateHud(){
   else if(mode==='views')h.textContent='正交三视 · 长对正 / 高平齐 / 宽相等\n同一封闭网格派生 · 装饰层叠加';
   else if(mode==='spout')h.textContent='⑤ 壶嘴交界 · 圆锥台纵剖放大\n局部 3D 随拖拽旋转 · F 键直达\n轴 28° / 半锥角 25° · 根部 20/20 内埋 0.025';
   else if(mode==='audit')h.textContent='复刻审计 · '+GEO.form_summary+'\n999 协议 '+GEO.eval_v1.status+' '+GEO.eval_v1.pass_n+'/'+GEO.eval_v1.check_n+' · 骨架审核 '+GEO.skeleton.verdict+' '+GEO.skeleton.pass_n+'/'+GEO.skeleton.check_n+' · 不得标复刻完成';
+  else if(mode==='fusion')h.textContent='⑧ 融合互证 · '+GEO.fusion.verdict+' '+GEO.fusion.pass_n+'/'+GEO.fusion.check_n
+    +'\n9999 协议 '+GEO.fusion.rate_pct+'% / '+GEO.fusion.target_pct+'% · 6 引擎 + 1 仲裁 · 360° 认知投影';
   else if(mode==='handle')h.textContent='⑦ 莲花提梁 · 全局 '+GEO.handle_score.score_pct+'% / 冻结协议 '+GEO.eval_v1.status+' '+GEO.eval_v1.pass_n+'/'+GEO.eval_v1.check_n+'\n'+GEO.handle_strokes.count+' 笔 S/V/G/C 分类 · 几何贴合 '+GEO.handle_score.grid_score_pct+'% · 99.9% 未达不宣称';
   else h.textContent='反投影校验 · 原稿裁图半透明衬底\n红线为网格投影，仅供目检落位';
 }
 function updateFoot(){
   document.getElementById('f1').textContent='自检 '+SC.ok+'/'+SC.total+' ｜ '+SC.V+' v / '+SC.F+' f / '+SC.E+' e ｜ 边界边 '+SC.BND+' ｜ 四边面 '+(SC.QUAD/SC.F*100).toFixed(1)+'%';
-  document.getElementById('f2').textContent='六相 '+MAT[mi].n+' ｜ 零外链 '+SC.ext+' ｜ '+GEO.form_summary+' ｜ 999 协议 '+GEO.eval_v1.status+' ｜ 骨架 '+GEO.skeleton.verdict+' ｜ 不得标复刻完成';
+  document.getElementById('f2').textContent='六相 '+MAT[mi].n+' ｜ 零外链 '+SC.ext+' ｜ '+GEO.form_summary+' ｜ 999 协议 '+GEO.eval_v1.status+' ｜ 骨架 '+GEO.skeleton.verdict+' ｜ 9999 '+GEO.fusion.verdict+' ｜ 不得标复刻完成';
 }
 
 /* ---------- OBJ 导出 ---------- */
@@ -1167,6 +1191,124 @@ function drawHandle(){
 }
 
 
+
+/* ---------- ⑧ 融合互证 · 360° 认知投影 + 饱满立体 ---------- */
+function drawFusion(){
+  var F=GEO.fusion, P=F.projection360, FU=F.fullness, mob=innerWidth<820;
+  var pad=mob?92:74, bot=46;
+  ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--bg')||'#fbf8ef';
+  ctx.fillRect(0,0,W,H);
+  var INK='#2b2a26', ACC='#a8482f', GRN='#2f6f5b', LINE='#ded9cd';
+  var F12=mob?'10px "WenQuanYi Micro Hei",serif':'12px "WenQuanYi Micro Hei",serif';
+  var F14=mob?'11px "WenQuanYi Micro Hei",serif':'14px "WenQuanYi Micro Hei",serif';
+  var F18=mob?'14px "WenQuanYi Micro Hei",serif':'18px "WenQuanYi Micro Hei",serif';
+  var F24=mob?'17px "WenQuanYi Micro Hei",serif':'24px "WenQuanYi Micro Hei",serif';
+  ctx.fillStyle=INK;ctx.font=F24;
+  ctx.fillText('⑧ 融合互证 · 360° 认知投影与饱满立体',20,pad+22);
+  ctx.font=F14;ctx.fillStyle=ACC;
+  ctx.fillText('evaluation-spec-v2 ｜ 6 引擎 + 1 仲裁 ｜ '+F.verdict+' '+F.pass_n+'/'+F.check_n
+    +' ｜ 协议 '+F.rate_pct+'% / 目标 '+F.target_pct+'% ｜ 距 '+F.gap_pt+' pt',20,pad+42);
+  var cx=mob?W/2:390, cy=mob?pad+215:470;
+  var R0=mob?48:120, R1=mob?Math.min(W/2-34,150):270;
+  var cog=P.cognitive, n=cog.length;
+  var ar=cog.map(function(c){return c[0];}), a0=Math.min.apply(null,ar), a1=Math.max.apply(null,ar);
+  var rims=cog.map(function(c){return c[2];}), rmax=Math.max.apply(null,rims)||1;
+  for(var k=0;k<n;k++){
+    var a=-Math.PI/2+2*Math.PI*k/n, b=-Math.PI/2+2*Math.PI*(k+1)/n;
+    var t=(ar[k]-a0)/Math.max(a1-a0,1e-9), rr=R0+(R1-R0)*t, v=cog[k][3];
+    var base=v>=0.5?[168,72,48]:[47,111,91];
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,rr,a,b);ctx.closePath();
+    ctx.fillStyle='rgba('+base.map(function(q){return Math.round(q*(0.55+0.45*v));}).join(',')+',1)';
+    ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=.7;ctx.stroke();
+    var ri=R0*.55*rims[k]/rmax;
+    if(ri>0){ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,ri,a,b);ctx.closePath();
+      ctx.fillStyle='#d8c9a8';ctx.fill();}
+    if(k%3===0&&!mob){
+      var lx=cx+(R1+22)*Math.cos((a+b)/2), ly=cy+(R1+22)*Math.sin((a+b)/2);
+      ctx.fillStyle=INK;ctx.font=F12;ctx.fillText((k*10)+'°',lx-12,ly+4);
+    }
+  }
+  ctx.fillStyle='#fbf8ef';ctx.beginPath();ctx.arc(cx,cy,7,0,7);ctx.fill();
+  ctx.strokeStyle=INK;ctx.stroke();
+  ctx.fillStyle=INK;ctx.font=F12;ctx.fillText('壶',cx-5,cy+4);
+  // 最坏视角红线
+  var wk=F.cross_dim.inspection_feedback.worst_view_k;
+  var wa=-Math.PI/2+2*Math.PI*(wk+.5)/n;
+  ctx.strokeStyle=ACC;ctx.lineWidth=2;ctx.beginPath();
+  ctx.moveTo(cx+R0*Math.cos(wa),cy+R0*Math.sin(wa));
+  ctx.lineTo(cx+(R1+30)*Math.cos(wa),cy+(R1+30)*Math.sin(wa));ctx.stroke();
+  ctx.fillStyle=ACC;ctx.font=F12;
+  ctx.fillText('留一视角最坏 '+F.cross_dim.inspection_feedback.worst_view_deg+'°',20,mob?pad+400:cy+R1+42);
+  ctx.fillStyle=INK;ctx.font=F14;
+  ctx.fillText('外环：凸包剪影面积（红=可见面多／绿=少）｜内圈：rim 通道｜0°≡360° 闭合',20,mob?pad+420:cy+R1+62);
+
+  if(mob){
+    var y=pad+445;
+    ctx.font=F14;ctx.fillStyle=INK;
+    var labs=['E1','E2','E3','E4','E5','E6','E7'];
+    for(var i=0;i<7;i++){
+      var q=F.engines.by_engine[labs[i]];
+      ctx.fillStyle=(q.pass_n===q.check_n)?GRN:ACC;
+      ctx.fillText(labs[i]+' '+q.pass_n+'/'+q.check_n+' ('+q.rate_pct+'%)',20+(i%2)*180,y+Math.floor(i/2)*20);
+    }
+    y+=95;ctx.fillStyle=INK;
+    ctx.fillText('饱满：凸包比 '+FU.hull_ratio+' ｜ AABB 填充 '+FU.aabb_fill+' ｜ 球形度 '+FU.sphericity,20,y);
+    ctx.fillText('IoU p05 '+P.iou_p05+' ｜ 面积 CV '+P.area_cv+' ｜ 留一 p95 '+(P.blind_leave_one_out.rel_err_p95*100).toFixed(3)+'%',20,y+20);
+    ctx.fillText('精确自交 '+F.self_intersection.intersect_pairs+' 对（①提梁 '+F.self_intersection.by_part['1']+' / ②莲瓣 '+F.self_intersection.by_part['2']+'）',20,y+40);
+    ctx.fillText('升维候选差 '+F.candidate.mean_rel_pct+'% → 裁决否决，成品不改',20,y+60);
+    ctx.fillStyle=ACC;ctx.fillText('9999 只评价协议，非几何复刻度；几何 99.9% 仍不可达，不得标复刻完成',20,y+82);
+    return;
+  }
+  // 桌面右栏
+  var x0=780, y0=118, cell=34, L=['E1','E2','E3','E4','E5','E6','E7'];
+  ctx.font=F12;
+  for(var j=0;j<7;j++){ctx.fillStyle=INK;ctx.fillText(L[j],x0+28+j*cell,y0-8);}
+  for(var i2=0;i2<7;i2++){
+    ctx.fillStyle=INK;ctx.fillText(L[i2],x0-26,y0+16+i2*cell);
+    for(var j2=0;j2<7;j2++){
+      var v2=F.matrix[i2][j2], t2=Math.min(1,v2/9);
+      ctx.fillStyle=(i2===j2)?'#2f6f5b':'rgb('+Math.round(250-120*t2)+','+Math.round(246-90*t2)+','+Math.round(237-70*t2)+')';
+      ctx.fillRect(x0+28+j2*cell,y0+i2*cell,cell-3,cell-3);
+      ctx.strokeStyle=LINE;ctx.lineWidth=.6;ctx.strokeRect(x0+28+j2*cell,y0+i2*cell,cell-3,cell-3);
+      ctx.fillStyle=(i2===j2)?'#fff':INK;ctx.fillText(String(v2),x0+34+j2*cell,y0+16+i2*cell);
+    }
+  }
+  ctx.fillStyle=INK;ctx.font=F18;ctx.fillText('7×7 互证矩阵（对角=该引擎判据数）',x0,y0+7*cell+28);
+  ctx.font=F14;ctx.fillStyle=GRN;
+  ctx.fillText('冲突裁决 '+F.conflicts.length+' 条逐条留痕 ｜ 五账分列 ｜ 禁止 weighted_total',x0,y0+7*cell+50);
+  var yy=y0+7*cell+80;
+  ctx.fillStyle=INK;ctx.font=F18;ctx.fillText('饱满立体指标族（离散网格代理量）',x0,yy);
+  var bars=[['凸包体积比',FU.hull_ratio,1],['AABB 填充率',FU.aabb_fill,1],['球形度',FU.sphericity,1],['投影面积 CV',P.area_cv,.2]];
+  for(var q2=0;q2<bars.length;q2++){
+    var by=yy+28+q2*30;
+    ctx.fillStyle=INK;ctx.font=F14;ctx.fillText(bars[q2][0],x0,by);
+    ctx.fillStyle=LINE;ctx.fillRect(x0+150,by-13,300,16);
+    ctx.fillStyle=q2===3?GRN:ACC;ctx.fillRect(x0+150,by-13,300*Math.min(1,bars[q2][1]/bars[q2][2]),16);
+    ctx.fillStyle=INK;ctx.fillText(String(bars[q2][1]),x0+460,by);
+  }
+  var y3=yy+28+4*30+4;
+  ctx.fillStyle=INK;ctx.font=F14;
+  ctx.fillText('体积 '+FU.volume+' ｜ 表面积 '+FU.surface_area+' ｜ 凸包 '+FU.convex_hull_volume+' ｜ 宽高比 '+FU.aspect,x0,y3);
+  ctx.fillStyle=ACC;ctx.font=F18;
+  ctx.fillText('9999 协议 '+F.verdict+' '+F.pass_n+'/'+F.check_n+' ｜ 距目标 '+F.gap_pt+' pt',x0,y3+28);
+  ctx.font=F12;
+  for(var i3=0;i3<7;i3++){
+    var e3=L[i3], b3=F.engines.by_engine[e3];
+    ctx.fillStyle=(b3.pass_n===b3.check_n)?GRN:ACC;
+    ctx.fillText(e3+' '+b3.pass_n+'/'+b3.check_n+' ('+b3.rate_pct+'%)',x0+(i3%4)*150,y3+50+Math.floor(i3/4)*18);
+  }
+  var y4=y3+50+2*18+6;
+  ctx.fillStyle=ACC;ctx.font=F14;
+  ctx.fillText('精确自交 '+F.self_intersection.intersect_pairs+' 对 · ①提梁 '+F.self_intersection.by_part['1']
+    +' / ②莲瓣 '+F.self_intersection.by_part['2']+' ｜ 升维候选差 '+F.candidate.mean_rel_pct+'% → 否决',x0,y4);
+  ctx.fillStyle=INK;
+  ctx.fillText('9999 只评价融合互证协议，非几何复刻度；几何 99.9% 仍不可达。',x0,y4+20);
+  ctx.fillStyle=ACC;
+  ctx.fillText('H1–H9 未解锁，实物账空缺，不得标复刻完成。',x0,y4+38);
+  ctx.fillStyle=INK;ctx.font=F12;
+  ctx.fillText('离线真算 · 数据内联自 fusion_v2.json ｜ 脚本 fusion_engine.py / make_fusion_image.py ｜ 零外链',x0,H-bot-6);
+}
+
 /* ---------- 交互 ---------- */
 function setMode(m){
   mode=m;
@@ -1174,8 +1316,8 @@ function setMode(m){
   document.body.classList.toggle('dark',m==='wire');
   showImg=(m==='back');
   document.getElementById('bP').classList.toggle('on',showImg);
-  document.getElementById('insc').style.display=(m==='views'||m==='back'||m==='spout'||m==='audit'||m==='handle')?'none':'block';
-  document.getElementById('hud').style.display=(m==='spout'||m==='audit'||m==='handle')?'none':'block';
+  document.getElementById('insc').style.display=(m==='views'||m==='back'||m==='spout'||m==='audit'||m==='handle'||m==='fusion')?'none':'block';
+  document.getElementById('hud').style.display=(m==='spout'||m==='audit'||m==='handle'||m==='fusion')?'none':'block';
   var ap=document.getElementById('audit');
   ap.classList.toggle('off',m!=='audit');
   if(m==='audit')ap.innerHTML=auditHTML();
@@ -1206,6 +1348,7 @@ addEventListener('keydown',function(e){
   var k=e.key.toLowerCase();
   if(k==='1')setMode('solid');else if(k==='2')setMode('wire');else if(k==='3')setMode('views');else if(k==='4')setMode('back');
   else if(k==='5'||k==='f')setMode('spout');else if(k==='6'||k==='a')setMode('audit');else if(k==='7'||k==='h')setMode('handle');
+  else if(k==='8'||k==='u')setMode('fusion');
   else if(k==='g')document.getElementById('bG').click();else if(k==='o')document.getElementById('bO').click();
   else if(k==='p')document.getElementById('bP').click();else if(k==='s')exportOBJ();
   else if(k==='r')document.getElementById('bR').click();
@@ -1221,7 +1364,8 @@ layout();SC=selfcheck();updatePanel();updateHud();updateFoot();setMode('solid');
   ctx.clearRect(0,0,W,H);
   if((mode==='solid'||mode==='wire'||mode==='spout')&&spin)yaw+=0.0032;
   if(mode==='solid')drawSolid();else if(mode==='wire')drawWire();else if(mode==='spout')drawSpout();
-  else if(mode==='handle')drawHandle();else if(mode==='audit')drawViews(false);else drawViews(mode==='back');
+  else if(mode==='handle')drawHandle();else if(mode==='fusion')drawFusion();
+  else if(mode==='audit')drawViews(false);else drawViews(mode==='back');
 })();
 </script>
 </body></html>

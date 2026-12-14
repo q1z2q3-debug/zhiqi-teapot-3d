@@ -1,0 +1,103 @@
+{
+ "protocol": "evaluation-spec-v2",
+ "status": "FROZEN",
+ "parent": "evaluation-spec-v1",
+ "parent_sha256": "f0902d416b5f56526ccbf6b49dc4e85f0ffacacdb7951060a9e6ea130f83da6d",
+ "note": "9999 = 四个九 99.99% 融合互证协议通过率（每万受检原子特征 ≤1 违例）；不是几何复刻度，不得与 99/999 分数合并或继承",
+ "inputs": {
+  "sha256": {
+   "geom": "c898cd35f38fedb18b202b3be243c8f8e78ba1b8aee983ebd570e646c9ca6691",
+   "handle_strokes": "108404cfe012ea2ca2ae36f97a0c7bea62e46302d86ad3cff0bfc87945b21683",
+   "handle_params": "713134d3fb243932d372b2f1039706b71a7b800bb05b194a63d9fe142cddc60c",
+   "handle_measure": "35f18cff754ee0c483f4aa2c852de37ce7724b10b61c06da9ce372d218278e24",
+   "calibration": "827d0484cc5ea01d5b057c0ac7bc17b017da32195f0f4263c0ae9a401aed658d",
+   "audit": "be683c659cf09b92950cd1e701a2a81eb4d9b5b50c394f8657d6eff03cdf1e7e",
+   "eval_v1": "be9022770ec14e981a191280e2d5003ee1aae2d798c79dc5b018dc1a44b5fd52",
+   "geom_decomp": "f1a034caf307d93961f915289b33ee33e3e26e7d36f1b2e7d1e8e5806258d42e",
+   "skeleton_audit": "e66a1318a9aee7aa8c7454d7241d1763ee4d299f1b183d8517205ae2aced442e",
+   "stroke_ledger": "efeaab8facce8287a9db1d087628b6b5ff5499f57ee7203716d7ae82de327d57",
+   "spec_v1": "f0902d416b5f56526ccbf6b49dc4e85f0ffacacdb7951060a9e6ea130f83da6d"
+  }
+ },
+ "engines": {
+  "count": 6,
+  "arbiter": 1,
+  "total": 7,
+  "labels": [
+   "E1 1D 弧长/剖面",
+   "E2 2D 三视/描线",
+   "E3 3D 立体/骨架",
+   "E4 4D 版本/证据/材质族",
+   "E5 360° 认知投影",
+   "E6 检验↔创造共生",
+   "E7 融合互证仲裁总线"
+  ],
+  "note": "6 引擎 + 1 仲裁器；不引入 trimesh / torch / Kaolin 等重型依赖，沿用 numpy/scipy/cv2，保住零外链与单文件红线"
+ },
+ "borrowed_methods": [
+  "trimesh / meshbench：watertight、winding consistency、normal consistency、feature edge、curvature 口径",
+  "geomcheck：self-intersection、hidden surface、thin wall 的确定性探针思路",
+  "Kaolin / SoftRas：多视图剪影与可微渲染的「独立观测通道」思想（本版不部署训练栈）",
+  "Metro / Chamfer / Hausdorff / F-score / Normal Consistency：表面误差分列度量",
+  "上游制器尚象：接缝比、单变量原则、几何交给程序写意交给模型"
+ ],
+ "created_tools": [
+  "E1–E6 六引擎（纯 numpy/scipy 离线实现）",
+  "E7 互证矩阵与冲突裁决器",
+  "360 认知投影环带与留一视角盲测",
+  "饱满度指标族（凸包比 / AABB 填充 / 球形度 / 投影面积稳定性）",
+  "同部件非邻接三角对精确求交（替代 AABB 粗筛）",
+  "升维候选生成 + 回检否决链"
+ ],
+ "tau_px": 3.0,
+ "target_pct": 99.99,
+ "projection": {
+  "n_azimuth": 36,
+  "step_deg": 10.0,
+  "elevation_deg": 0.0,
+  "blind": "留一视角（逐帧用其余 35 帧插值预测，v1 笔迹盲测集不复用）",
+  "note": "0° 与 360° 为同一帧，覆盖闭合差必须为 0"
+ },
+ "thresholds": {
+  "mother_line_resid": 1e-05,
+  "seam_band": [
+   0.68,
+   1.21
+  ],
+  "arc_resample_rel": 0.005,
+  "view_area_pred_rel": 0.02,
+  "view_iou_p05": 0.8,
+  "coverage_closure_px": 0.0,
+  "self_intersect_max": 0,
+  "volume_positive_min": 1e-09,
+  "quad_pct_min": 85.0,
+  "evidence_grade_set": "MIARF",
+  "protocol_chain": [
+   "evaluation-spec-v1",
+   "evaluation-spec-v2"
+  ]
+ },
+ "locks": [
+  "τ 不放大，仍 3.00 px；τ 曲线只作诊断",
+  "v1 分数不继承；v1 笔迹盲测集只用一次，v2 用留一视角",
+  "禁止 weighted_total；五账分列不变",
+  "装壶变换不参与真值构造；评价几何在模型单位做",
+  "升维候选不得因分数高就替换成品；须经 360 回检裁决",
+  "任何阈值改动 => 协议版本 +1，旧结果 NOT_COMPARABLE"
+ ],
+ "ledgers": [
+  "转录账(描线)",
+  "几何账(网格/轮廓/法向/曲率/拓扑)",
+  "装壶账(接口适配)",
+  "形制账(M/I/A/R/F 证据与 H1–H9)",
+  "实物账(扫描/测量，当前空缺)"
+ ],
+ "gate": {
+  "label": "不得标复刻完成",
+  "rule": "任一形制账 FAIL 或实物账空缺，则整体不得标「复刻完成」",
+  "current_max_supported": "L1（部分主张）",
+  "note": "四个九只评价融合互证协议，不解锁 H1–H9、不解锁实物账"
+ },
+ "rounding": "round(x,4) for percentages; round(x,6) for geometry",
+ "float_precision": "float64"
+}

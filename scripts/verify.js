@@ -29,7 +29,7 @@ fs.mkdirSync(SHOT_DIR, { recursive: true });
     panel: document.getElementById('panel').textContent.slice(0, 120)
   }));
   console.log(JSON.stringify(info, null, 2));
-  for (const m of ['solid', 'wire', 'views', 'back', 'spout', 'audit', 'handle']) {
+  for (const m of ['solid', 'wire', 'views', 'back', 'spout', 'audit', 'handle', 'fusion']) {
     await page.click('#modes button[data-m="' + m + '"]');
     await new Promise(r => setTimeout(r, 700));
     await page.screenshot({ path: path.join(SHOT_DIR, 'shot_' + m + '.png') });

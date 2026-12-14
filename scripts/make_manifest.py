@@ -47,13 +47,13 @@ def main():
     for r in rows:
         k = r["kind"]; by_kind[k] = by_kind.get(k, [0, 0]); by_kind[k][0] += 1; by_kind[k][1] += r["bytes"]
     man = dict(
-        project="zhiqi-teapot-3d", version="v1.7",
+        project="zhiqi-teapot-3d", version="v1.8",
         note="全量同步清单；文件级 SHA-256，任何改动都会改变对应哈希",
         generated_by="scripts/make_manifest.py",
         file_count=len(rows), total_bytes=total,
         by_kind={k: dict(count=v[0], bytes=v[1]) for k, v in by_kind.items()},
         scope=dict(
-            included=["本项目自建脚本与能力单元", "方法内核 / 元认知 / 自检体系文档",
+            included=["本项目自建脚本与能力单元（含 6 引擎 + 1 仲裁融合互证）", "方法内核 / 元认知 / 自检体系文档",
                       "用户侧需求指令谱与版本演化", "专家指导研究成果", "上游方法摘要与来源标注",
                       "全部产物、验收截图、存疑另库留痕", "根配置与依赖清单"],
             excluded="平台系统提示词、内置技能与工具清单、调用参数与委托原文、内部规则与架构不在同步范围",
@@ -62,7 +62,7 @@ def main():
     )
     json.dump(man, open(OUT_JSON, "w"), ensure_ascii=False, separators=(",", ":"))
 
-    L = ["# 全量同步清单（v1.7）", "",
+    L = ["# 全量同步清单（v1.8）", "",
          "> 由 `scripts/make_manifest.py` 生成；文件级 SHA-256 供第三方核对完整性。",
          f"> 共 **{len(rows)}** 个文件、**{total/1024/1024:.2f} MB**。", "",
          "## 分类汇总", "", "| 类别 | 文件数 | 字节 |", "| --- | --- | --- |"]
@@ -75,7 +75,7 @@ def main():
     for r in rows:
         L.append(f"| `{r['path']}` | {r['bytes']} | `{r['sha256'][:16]}…` | {r['kind']} |")
     L += ["", "## 复现", "",
-          "```bash", "python scripts/make_manifest.py   # 17. 重算全量清单", "git status --short               # 应为空（清单自洽）", "```", "",
+          "```bash", "python scripts/make_manifest.py   # 20. 重算全量清单", "git status --short               # 应为空（清单自洽）", "```", "",
           "完整哈希见 `assets/sync_manifest.json`。", ""]
     open(OUT_MD, "w", encoding="utf-8").write("\n".join(L))
     print("MANIFEST", OUT_MD, os.path.getsize(OUT_MD), "bytes ·", len(rows), "files ·",
