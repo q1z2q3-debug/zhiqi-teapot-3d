@@ -1,0 +1,56 @@
+{
+ "verdict": "PASS",
+ "pass_n": 9,
+ "check_n": 9,
+ "gates": [
+  [
+   "线层判据全绿",
+   true
+  ],
+  [
+   "冻结协议阈值未改",
+   true
+  ],
+  [
+   "旧账不继承（4 类 NOT_COMPARABLE）",
+   true
+  ],
+  [
+   "圆为视觉相不进几何",
+   true
+  ],
+  [
+   "网格边界 0 / 零面积 0",
+   true
+  ],
+  [
+   "SVG 纯矢量且线段数一致",
+   true
+  ],
+  [
+   "页面零外链且旋转实测",
+   true
+  ],
+  [
+   "移动端与控制台",
+   true
+  ],
+  [
+   "复现链确定性（4 产物 sha256 不变）",
+   true
+  ]
+ ],
+ "deterministic": true,
+ "sha256_before": {
+  "line_geom.json": "b3132ca4b7aefc8b630d9a38c864d48673b77a0b05bd1b97a9db3ba4b8387bcb",
+  "line_profile.json": "eadefc6afdcbac93362e77dfa6094045ffac20903d8ac6a9da1e83276b1a6388",
+  "线源铸铁壶_完整拓扑线框四视图.svg": "e00807428c680660a1847982c9d9094a1ea616c990a999ea17ed78f06f7aa784",
+  "线源铸铁壶.html": "abec191c983c2aead4bbe5c3dc83127d1ff004a273f9c4db0148e90743da94f2"
+ },
+ "sha256_after": {
+  "line_geom.json": "b3132ca4b7aefc8b630d9a38c864d48673b77a0b05bd1b97a9db3ba4b8387bcb",
+  "line_profile.json": "eadefc6afdcbac93362e77dfa6094045ffac20903d8ac6a9da1e83276b1a6388",
+  "线源铸铁壶_完整拓扑线框四视图.svg": "e00807428c680660a1847982c9d9094a1ea616c990a999ea17ed78f06f7aa784",
+  "线源铸铁壶.html": "abec191c983c2aead4bbe5c3dc83127d1ff004a273f9c4db0148e90743da94f2"
+ }
+}

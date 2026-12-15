@@ -1,0 +1,196 @@
+{
+ "title": "线源落地 · 线层判据评估",
+ "spec": "line-spec-v1",
+ "verdict": "PASS",
+ "pass_n": 31,
+ "check_n": 31,
+ "checks": [
+  {
+   "name": "冻结协议 line-spec-v1",
+   "ok": true,
+   "got": "line-spec-v1",
+   "want": "line-spec-v1/frozen"
+  },
+  {
+   "name": "模板为唯一形制真值 (T)",
+   "ok": true,
+   "got": "template-spec-v1 为唯一形制真值；几何真源只有线（逐行边界点、等",
+   "want": "template-spec-v1"
+  },
+  {
+   "name": "圆为视觉相、不进几何真源",
+   "ok": true,
+   "got": "圆角方形、斜肩圆滑、平顶圆盖同心圆、圆拱、圆锥台均为线网视觉相，不另立曲",
+   "want": "不另立曲面假设"
+  },
+  {
+   "name": "旧账 4 类 NOT_COMPARABLE",
+   "ok": true,
+   "got": "4",
+   "want": ">=4"
+  },
+  {
+   "name": "推断与实测分开标注",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "段内等分 CV < 1e-9",
+   "ok": true,
+   "got": "8.483709002472644e-16",
+   "want": "<1e-9"
+  },
+  {
+   "name": "镜像相位 Hausdorff < 1e-9",
+   "ok": true,
+   "got": "1.1102230246251565e-16",
+   "want": "<1e-9"
+  },
+  {
+   "name": "闭合 seam ≈ 1",
+   "ok": true,
+   "got": "1.0",
+   "want": "1±0.02"
+  },
+  {
+   "name": "逐行线性插值残差 < 1e-12",
+   "ok": true,
+   "got": "0.0",
+   "want": "<1e-12"
+  },
+  {
+   "name": "线网密度越过视觉圆阈值",
+   "ok": true,
+   "got": "64",
+   "want": ">=35.1"
+  },
+  {
+   "name": "弦高 < 1px（圆是视觉相的量化）",
+   "ok": true,
+   "got": "0.3011",
+   "want": "<1"
+  },
+  {
+   "name": "三视同构：侧视成竖杆",
+   "ok": true,
+   "got": "0.094",
+   "want": "<0.141"
+  },
+  {
+   "name": "三视同构：俯视成横杆",
+   "ok": true,
+   "got": "0.094",
+   "want": "<0.141"
+  },
+  {
+   "name": "三视同构：正视成圆拱",
+   "ok": true,
+   "got": "0.7953",
+   "want": ">0.576"
+  },
+  {
+   "name": "斜肩存在且非直筒",
+   "ok": true,
+   "got": "27.7",
+   "want": ">20%"
+  },
+  {
+   "name": "几何自检 16/16",
+   "ok": true,
+   "got": "16/16",
+   "want": "16/16"
+  },
+  {
+   "name": "边界 0 / 零面积 0",
+   "ok": true,
+   "got": "0/0",
+   "want": "0/0"
+  },
+  {
+   "name": "OBJ 无越界引用",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "Σχ 与 V-E+F 一致",
+   "ok": true,
+   "got": "14",
+   "want": "14"
+  },
+  {
+   "name": "剖面折线只作线性插值（无曲面假设）",
+   "ok": true,
+   "got": "UV 网格密度分割 → 逐行含中心最长段 → 对称半宽 ",
+   "want": "只作线性插值"
+  },
+  {
+   "name": "区间外采样仅端点 clamp、不计残差",
+   "ok": true,
+   "got": "9",
+   "want": ">0 且登记"
+  },
+  {
+   "name": "SVG 合法纯矢量",
+   "ok": true,
+   "got": "True/0",
+   "want": "OK/0"
+  },
+  {
+   "name": "SVG 零外链",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "四视逐视全画 30256 线段",
+   "ok": true,
+   "got": "60528",
+   "want": "60528"
+  },
+  {
+   "name": "页面零外链",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "运行时四档齐备",
+   "ok": true,
+   "got": "4",
+   "want": "4"
+  },
+  {
+   "name": "拖拽自由旋转实测",
+   "ok": true,
+   "got": "1.232",
+   "want": ">1 rad"
+  },
+  {
+   "name": "移动端 390 无溢出",
+   "ok": true,
+   "got": "False",
+   "want": "False"
+  },
+  {
+   "name": "控制台零报错",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "页脚常显不得标复刻完成",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "HUD 常显真源＝线与视觉相",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  }
+ ],
+ "honest": "判据只判线；曲面拟合类判据 NOT_COMPARABLE；读数非实物取样，不得标复刻完成"
+}
