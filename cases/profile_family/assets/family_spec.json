@@ -1,0 +1,92 @@
+{
+ "version": "profile-family-spec-v1",
+ "status": "PROVISIONAL",
+ "title": "一型三相 · 铸铁壶剖面区间族",
+ "authority": "template-spec-v1 已降 provisional（v3.9 P0-1）；三态均为区间候选，形制判定暂停",
+ "upstream_borrow": "借上游『一型六相 · 单变量原则：只换材质与装饰，视角光线写死同一后缀；锁定项逐条点名；渲染图证象、线框图证形没漂』的口径，单变量改为归一化剖面折线 r(t)",
+ "single_variable": "归一化剖面折线 r(t)",
+ "locked": {
+  "H": 1.4382978723404256,
+  "SEG": 64,
+  "N_RING": 36,
+  "CHAM": 0.3,
+  "SPAN": 1.28,
+  "ARCH": 0.72,
+  "RAD": 0.047,
+  "parts_n": 7,
+  "overlay_sha": "f1163231bd806d50",
+  "view": "四档同一视角/光线后缀",
+  "material": "六相材质槽锁定",
+  "single_variable": "归一化剖面折线 r(t)"
+ },
+ "states": [
+  {
+   "key": "P6",
+   "method": "UV 密度分割+最大连通块",
+   "rows": 117,
+   "half_px": 241.0,
+   "narrow_pct": 35.9,
+   "ring_sha": "629c35dd5c9fe1f5"
+  },
+  {
+   "key": "P7",
+   "method": "竖向线密度峰",
+   "rows": 348,
+   "half_px": 235.0,
+   "narrow_pct": 27.7,
+   "ring_sha": "1002c5a073066d12"
+  },
+  {
+   "key": "P9",
+   "method": "水平 Sobel 梯度峰配对（异质）",
+   "rows": 374,
+   "half_px": 236.0,
+   "narrow_pct": 32.9,
+   "ring_sha": "a91b4c4934531665"
+  }
+ ],
+ "interval": {
+  "narrow_pct_geom": {
+   "P6": 35.9,
+   "P7": 27.7,
+   "P9": 32.9
+  },
+  "narrow_pct_min": 27.7,
+  "narrow_pct_max": 35.9,
+  "profile_reading": {
+   "P6": 41.5,
+   "P7": 27.7,
+   "P9": 32.6
+  },
+  "half_rule": {
+   "P6": "fallback(0,1)：行集稀疏，直壁段无采样行",
+   "P7": "直壁段 t∈(.10,.65) 中位",
+   "P9": "直壁段 t∈(.10,.65) 中位"
+  },
+  "caliber_note": "几何态收窄用 r(1)/r(.5)，v3.9 仲裁读数用分区中位比，两套口径不同；P6 行集稀疏（117 行、直壁段无采样行）故尺度归一回退到 (0,1) 中位并登记；不改口径去凑、不取平均、不选真值",
+  "note": "区间而非六位小数；不取平均、不选真值、不折算成分数"
+ },
+ "blocked_external": [
+  "第三方人工独立描线金标（v3.9 P0-1）",
+  "criteria_changelog 非构建方签字（v3.9 P0-3）"
+ ],
+ "discipline": [
+  "单变量原则",
+  "锁定项逐条点名",
+  "渲染图证象 / 线框图证形没漂两层分开存",
+  "推断与实测分开标注",
+  "被否稿不销毁",
+  "单文件零外链断网可存",
+  "存疑不判定"
+ ],
+ "not_comparable": [
+  "345/345 元数据",
+  "9999 PARTIAL 33/44",
+  "v3.6 31/31",
+  "v3.7 31/31",
+  "v3.8 37/37",
+  "v3.9 整改 28/28",
+  "曲面拟合 Chamfer/Hausdorff"
+ ],
+ "honest": "三套剖面全部源自同一张 AI 概念图；P9 属异质算法但同一执行主体，不构成 L4 人工金标。三态只把『规格改写为区间』的整改动作落到几何，不解除任何 BLOCKED 项，不得标复刻完成。"
+}

@@ -1,0 +1,80 @@
+{
+ "foot": "线源铸铁壶 · 四档 ｜ 拖拽旋转 · 滚轮缩放 · 1–4 切档 · T 切剖面态 · O 叠加 · 0 复位 · F/R/Q/P ｜ 零外链断网可开 · 矢量主交付：线源铸铁壶_升级版_四视与叠加层.svg ｜ profile-family-spec-v1 PROVISIONAL · 自检 27/27 · 圆为视觉相不进几何真源 · 不得标复刻完成",
+ "hud": "线层自检 27/27 ｜ 3698 v / 3880 f / 7564 e ｜ Σχ 14 · 边界 0真源＝线：逐行边界点 → 折线 → 只作线性插值 ｜ 36 环 × 64 点等分闭合圆是线的极致视觉相（n≥35.11，弦高 0.3011 px）｜ seam 1 ｜ 等分CV 8.5e-16 ｜ 相位 1.1e-16肩收窄 27.7%（竖线密度口径）｜ 41.5% 属另一口径，登记 NOT_COMPARABLE三视同构：主视圆拱 / 侧视竖杆 / 俯视横杆相位体检 undefined/undefined：可定向 undefined ｜ 边界回路 undefined ｜ 缝定向 +1藤编 64 圈螺旋（相位 CV 4.5e-14）｜ 345/345 · 9999 33/44 · v3.6 31/31 · v3.7 31/31 · v3.8 37/37 · v3.9 28/28 全不继承当前剖面态 P7：几何收窄 27.7% ｜ HALF 235px ｜ ring_sha 1002c5a073066d12一型三相区间 [27.7%, 35.9%]（三值并列，不取平均、不选真值）PROVISIONAL：形制判定暂停 ｜ 2 项 BLOCKED_EXTERNAL 未解除",
+ "external": 0,
+ "modes": [
+  "solid",
+  "wire",
+  "topo4",
+  "wire3d"
+ ],
+ "keys": [
+  "P6",
+  "P7",
+  "P9"
+ ],
+ "curIdx": 1,
+ "curKey": "P7",
+ "geom": [
+  3698,
+  3880,
+  7564
+ ],
+ "narrow": 27.7,
+ "half": 235,
+ "selfcheck": [
+  27,
+  27
+ ],
+ "interval": {
+  "P6": 35.9,
+  "P7": 27.7,
+  "P9": 32.9
+ },
+ "blocked": 2,
+ "vine": 64,
+ "showOvl": true,
+ "states": [
+  {
+   "key": "P7",
+   "narrow": 27.7,
+   "half": 235,
+   "ring": "1002c5a073066d12",
+   "verts": 3698,
+   "faces": 3880
+  },
+  {
+   "key": "P9",
+   "narrow": 32.9,
+   "half": 236,
+   "ring": "a91b4c4934531665",
+   "verts": 3698,
+   "faces": 3880
+  },
+  {
+   "key": "P6",
+   "narrow": 35.9,
+   "half": 241,
+   "ring": "629c35dd5c9fe1f5",
+   "verts": 3698,
+   "faces": 3880
+  }
+ ],
+ "loop_back": "P7",
+ "ovl_switch": {
+  "off": false,
+  "on": true
+ },
+ "rot": {
+  "dyaw": 1.2319999999999998,
+  "dpitch": -0.236
+ },
+ "mobile": {
+  "over": false,
+  "sw": 390,
+  "iw": 390
+ },
+ "errs": [],
+ "distinct_narrow": true,
+ "verdict": "PASS"
+}

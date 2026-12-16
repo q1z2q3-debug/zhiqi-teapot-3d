@@ -1,0 +1,41 @@
+{
+ "verdict": "PARTIAL",
+ "pass_n": 7,
+ "check_n": 7,
+ "gates": [
+  [
+   "三态族自检与单变量锁定",
+   true
+  ],
+  [
+   "P7 态严格复现既有线源",
+   true
+  ],
+  [
+   "区间三值并列、口径差登记",
+   true
+  ],
+  [
+   "PROVISIONAL 与 2 项 BLOCKED 如实留",
+   true
+  ],
+  [
+   "矢量十二格与页面运行时全绿",
+   true
+  ],
+  [
+   "既有产物未动",
+   true
+  ],
+  [
+   "复现确定性",
+   true
+  ]
+ ],
+ "blocked_external": [
+  "第三方人工独立描线金标",
+  "criteria_changelog 非构建方签字"
+ ],
+ "deterministic": true,
+ "honest": "闸门 PARTIAL 是预期结果：形制判定仍暂停，两项需外部异质方"
+}

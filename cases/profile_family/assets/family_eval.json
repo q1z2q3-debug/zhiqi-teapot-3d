@@ -1,0 +1,206 @@
+{
+ "title": "一型三相升级 · 验收评估",
+ "verdict": "PARTIAL",
+ "technical_pass_n": 31,
+ "technical_check_n": 31,
+ "blocked": [
+  {
+   "name": "第三方人工独立描线金标",
+   "reason": "第三方人工独立描线金标（v3.9 P0-1）"
+  },
+  {
+   "name": "criteria_changelog 非构建方签字",
+   "reason": "criteria_changelog 非构建方签字（v3.9 P0-3）"
+  }
+ ],
+ "note": "技术判据全绿不等于形制判定恢复；BLOCKED_EXTERNAL 未解除",
+ "checks": [
+  {
+   "name": "三态族自检 27/27",
+   "ok": true,
+   "got": "27/27",
+   "want": "27/27"
+  },
+  {
+   "name": "三态 V/F/E 全同且等于既有线源",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "三态 faces / edges 逐字节全同",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "三态 overlay 逐字节全同（叠加层锁定）",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "P7 态 verts 与 v3.6 主网格逐值相同",
+   "ok": true,
+   "got": "同源构造严格复现",
+   "want": "逐值相同"
+  },
+  {
+   "name": "唯一变量 r(t)：三态 ring_sha 互异",
+   "ok": true,
+   "got": "3",
+   "want": "3"
+  },
+  {
+   "name": "单变量锁定项逐条点名",
+   "ok": true,
+   "got": "12",
+   "want": ">=11"
+  },
+  {
+   "name": "区间三值并列不取平均",
+   "ok": true,
+   "got": "[35.9, 27.7, 32.9]",
+   "want": "三值并列"
+  },
+  {
+   "name": "几何收窄口径与仲裁读数分栏登记",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "P6 稀疏行尺度回退留痕",
+   "ok": true,
+   "got": "fallback(0,1)：行集稀疏，直壁段无采样行",
+   "want": "登记回退"
+  },
+  {
+   "name": "三态均 PROVISIONAL 且不得宣称形制真值",
+   "ok": true,
+   "got": "3",
+   "want": "3"
+  },
+  {
+   "name": "借上游一型六相单变量口径",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "2 项 BLOCKED_EXTERNAL 未解除",
+   "ok": true,
+   "got": "2",
+   "want": "2"
+  },
+  {
+   "name": "7 类旧账 NOT_COMPARABLE",
+   "ok": true,
+   "got": "7",
+   "want": ">=7"
+  },
+  {
+   "name": "SVG 合法纯矢量零位图",
+   "ok": true,
+   "got": "True/0",
+   "want": "OK/0"
+  },
+  {
+   "name": "SVG 零外链",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "十二格网格线段 90768",
+   "ok": true,
+   "got": "90768",
+   "want": "90768"
+  },
+  {
+   "name": "赭线叠加层线段 11712",
+   "ok": true,
+   "got": "11712",
+   "want": "11712"
+  },
+  {
+   "name": "SVG 命令数与线段账一致",
+   "ok": true,
+   "got": "204960",
+   "want": "204960"
+  },
+  {
+   "name": "页面零外链",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "运行时四档齐备",
+   "ok": true,
+   "got": "4",
+   "want": "4"
+  },
+  {
+   "name": "T 切三态实测三收窄互异",
+   "ok": true,
+   "got": "[27.7, 32.9, 35.9]",
+   "want": "三值互异"
+  },
+  {
+   "name": "T 循环回到初态",
+   "ok": true,
+   "got": "P7",
+   "want": "P7"
+  },
+  {
+   "name": "O 叠加层开关实测",
+   "ok": true,
+   "got": "false→true",
+   "want": "可切换"
+  },
+  {
+   "name": "自由旋转实测",
+   "ok": true,
+   "got": "1.232",
+   "want": ">1 rad"
+  },
+  {
+   "name": "移动端 390 无溢出",
+   "ok": true,
+   "got": "False",
+   "want": "False"
+  },
+  {
+   "name": "控制台零报错",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "HUD 常显 PROVISIONAL 与区间",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "页脚常显不得标复刻完成",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "复现链确定性（7 产物 sha256 不变）",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "既有 11 产物一字未动",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  }
+ ],
+ "honest": "本轮未改任何既有产物、网格、阈值与分数；PROVISIONAL 常显，不得标复刻完成"
+}
