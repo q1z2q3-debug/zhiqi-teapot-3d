@@ -1,0 +1,232 @@
+{
+ "title": "铸铁壶升级 · 线相位判据评估",
+ "spec": "line-spec-v2",
+ "verdict": "PASS",
+ "pass_n": 37,
+ "check_n": 37,
+ "checks": [
+  {
+   "name": "冻结协议 line-spec-v2",
+   "ok": true,
+   "got": "line-spec-v2",
+   "want": "frozen"
+  },
+  {
+   "name": "父协议 v3.6 + v3.7 双源登记",
+   "ok": true,
+   "got": "line-spec-v1 + mobius-line-spec-v1",
+   "want": "双源"
+  },
+  {
+   "name": "主网格锁死（单变量原则）",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "6 类旧账 NOT_COMPARABLE",
+   "ok": true,
+   "got": "6",
+   "want": ">=6"
+  },
+  {
+   "name": "存疑不判定写进纪律",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "不得标复刻完成",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "主网格 verts 与 v3.6 逐字节同",
+   "ok": true,
+   "got": "3698",
+   "want": "3698 同值"
+  },
+  {
+   "name": "主网格 faces 与 v3.6 逐字节同",
+   "ok": true,
+   "got": "3880",
+   "want": "3880 同值"
+  },
+  {
+   "name": "主网格 V/F/E/Σχ 不变",
+   "ok": true,
+   "got": "(3698, 3880, 7564, 14)",
+   "want": "(3698,3880,7564,14)"
+  },
+  {
+   "name": "几何自检 23/23",
+   "ok": true,
+   "got": "23/23",
+   "want": "23/23"
+  },
+  {
+   "name": "相位体检 7/7 分件",
+   "ok": true,
+   "got": "7",
+   "want": "7"
+  },
+  {
+   "name": "7 分件全部可定向",
+   "ok": true,
+   "got": "[True, True, True, True, True, True, True]",
+   "want": "全 True"
+  },
+  {
+   "name": "7 分件边界回路 0",
+   "ok": true,
+   "got": "[0, 0, 0, 0, 0, 0, 0]",
+   "want": "全 0"
+  },
+  {
+   "name": "7 分件 χ=2",
+   "ok": true,
+   "got": "[2, 2, 2, 2, 2, 2, 2]",
+   "want": "全 2"
+  },
+  {
+   "name": "7 分件缝定向 +1 / cosτ +1",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "全分件参数等分 CV<1e-4（tube 登记 NA）",
+   "ok": true,
+   "got": "[4.3e-05, 3e-06, 2.1e-05, None, None, None, 2.5e-05]",
+   "want": "<1e-4 或 NA"
+  },
+  {
+   "name": "弦长 CV 登记为视觉相不判形制",
+   "ok": true,
+   "got": "0.535",
+   "want": "登记"
+  },
+  {
+   "name": "壶嘴截面按 y-z 平面恢复参数",
+   "ok": true,
+   "got": "2.5e-05",
+   "want": "<1e-4"
+  },
+  {
+   "name": "藤编 64 圈（模板 60–70）",
+   "ok": true,
+   "got": "64",
+   "want": "60–70"
+  },
+  {
+   "name": "藤编相位 CV<1e-12",
+   "ok": true,
+   "got": "4.478217074997551e-14",
+   "want": "<1e-12"
+  },
+  {
+   "name": "藤编 cosτ=+1 可定向螺旋",
+   "ok": true,
+   "got": "1.0",
+   "want": "+1"
+  },
+  {
+   "name": "藤编非独立分件、不进网格",
+   "ok": true,
+   "got": "False",
+   "want": "False"
+  },
+  {
+   "name": "水滴挂环 ×2",
+   "ok": true,
+   "got": "2",
+   "want": "2"
+  },
+  {
+   "name": "肩部小孔 ×2 且存疑标注",
+   "ok": true,
+   "got": "2",
+   "want": "2"
+  },
+  {
+   "name": "铭文牌竖排 6 字只叠加",
+   "ok": true,
+   "got": "6",
+   "want": "6"
+  },
+  {
+   "name": "叠加层线点数可复核",
+   "ok": true,
+   "got": "769",
+   "want": "769"
+  },
+  {
+   "name": "SVG 合法纯矢量",
+   "ok": true,
+   "got": "True/0",
+   "want": "OK/0"
+  },
+  {
+   "name": "SVG 零外链",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "四视 30256 网格线段 + 3904 赭线段",
+   "ok": true,
+   "got": "68320",
+   "want": "68320"
+  },
+  {
+   "name": "页面零外链",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "运行时四档齐备",
+   "ok": true,
+   "got": "4",
+   "want": "4"
+  },
+  {
+   "name": "O 叠加层开关实测",
+   "ok": true,
+   "got": "false→true",
+   "want": "可切换"
+  },
+  {
+   "name": "自由旋转实测",
+   "ok": true,
+   "got": "1.232",
+   "want": ">1 rad"
+  },
+  {
+   "name": "移动端 390 无溢出",
+   "ok": true,
+   "got": "False",
+   "want": "False"
+  },
+  {
+   "name": "控制台零报错",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "页脚常显不得标复刻完成",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "HUD 常显相位体检与藤编",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  }
+ ],
+ "honest": "判据只判线层；曲面拟合类 NOT_COMPARABLE；读数非实物取样，不得标复刻完成"
+}

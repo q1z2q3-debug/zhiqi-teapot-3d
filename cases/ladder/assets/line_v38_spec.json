@@ -1,0 +1,37 @@
+{
+ "version": "line-spec-v2",
+ "frozen": true,
+ "parent": "line-spec-v1 + mobius-line-spec-v1",
+ "title": "铸铁壶线相位升级：莫比乌斯能力回流 + 模板语汇补齐",
+ "claim": "不规则器形同为线的相位变化；升级不引入曲面本体，只扩容线的自由度与叠加层",
+ "single_variable": "主网格锁死（verts/faces 与 v3.6 逐字节同）；本轮只加相位体检与线叠加层",
+ "thresholds": {
+  "param_cv": 0.0001,
+  "param_note": "成品 verts 保留 6 位小数的舍入容差；弦长 CV 属视觉相不判",
+  "seam_tol": 0.02,
+  "phase_cv": 1e-12,
+  "vis_n": 35.1,
+  "vine_turns": [
+   60,
+   70
+  ]
+ },
+ "discipline": [
+  "逐行/逐段只作线性插值与等分",
+  "相位/闭合/定向交给程序",
+  "单变量原则",
+  "推断与实测分开标注",
+  "被否稿不销毁",
+  "单文件零外链断网可开",
+  "存疑不判定"
+ ],
+ "not_comparable": [
+  "series_gate 345/345",
+  "9999 融合互证 PARTIAL 33/44",
+  "ladder 铸铁壶旧线",
+  "v3.6 线源 31/31",
+  "v3.7 莫比乌斯 31/31",
+  "曲面拟合 Chamfer/Hausdorff/剪影XOR"
+ ],
+ "honest": "模板为 AI 生成 UV 线框概念图，读数非实物取样；藤编圈数/挂环/肩孔属 A 级先验，功能存疑不判定；不宣称开模尺寸，不得标复刻完成"
+}
