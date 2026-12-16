@@ -1,0 +1,35 @@
+{
+ "version": "gate-injection-v1",
+ "items": [
+  {
+   "name": "语法错脚本必须非零退出",
+   "ok": true,
+   "rc": 1
+  },
+  {
+   "name": "缺输入必须非零退出且不写 PASS",
+   "ok": true,
+   "rc": 1
+  },
+  {
+   "name": "子进程非零退出应被上游捕获",
+   "ok": true,
+   "rc": 7
+  },
+  {
+   "name": "既有闸门重跑 line_v38_gate.py",
+   "ok": true,
+   "rc": 0,
+   "tail": "V38_EVAL PASS 37 / 37\nV38_GATE PASS 9 / 9 · 确定性 True\n"
+  },
+  {
+   "name": "既有闸门重跑 mobius_gate.py",
+   "ok": true,
+   "rc": 0,
+   "tail": "MOBIUS_EVAL PASS 31 / 31\nMOBIUS_GATE PASS 9 / 9 · 确定性 True\n"
+  }
+ ],
+ "pass_n": 5,
+ "check_n": 5,
+ "honest": "注入测试只证非零退出被观察；既有闸门未被修改，不覆盖其产物"
+}

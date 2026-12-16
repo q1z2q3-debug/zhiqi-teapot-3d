@@ -1,0 +1,61 @@
+{
+ "version": "profile-arbitration-v1",
+ "claim": "同一张模板主视、同一量纲（半宽 px）、同为 T 级声称，仅分割算法不同 ⇒ 不得标 NOT_COMPARABLE",
+ "same_input_image": true,
+ "input_sha256": "4320e1485ff89754",
+ "input_note": "两 source 字段文件名不同但字节哈希相同：模板原图与其入库副本是同一张图，专家卷『输入不同』这一条部分不成立；越界判定反而更硬——同图双读法冲突",
+ "profiles": {
+  "P6": {
+   "method": "UV 网格密度分割（不填孔）+ 最大连通块 + 含中心最长段；对称半宽排除壶嘴外伸",
+   "rows": 117,
+   "straight": 241.0,
+   "shoulder_high": 141.0,
+   "narrow_pct": 41.5
+  },
+  "P7": {
+   "method": "UV 网格密度分割 → 逐行含中心最长段 → 对称半宽 → 折线 → 只作线性插值",
+   "rows": 348,
+   "half_px": 235.0,
+   "narrow_pct": 27.7
+  },
+  "P9": {
+   "method": "异质实现：高斯平滑 + 水平 Sobel |∂Ink/∂x| 逐行左右峰配对 + 行基线显著度阈 + ±3 行中位",
+   "rows": 374,
+   "straight": 236.0,
+   "shoulder_high": 159.0,
+   "narrow_pct": 32.6,
+   "independence": "异质算法，但同一执行主体/同源 AI 概念图，不构成 L4 人工金标"
+  }
+ },
+ "pairs": {
+  "P6_UV密度分割↔P7_竖线密度峰": {
+   "common_rows": 103,
+   "p50": 15.0,
+   "p95": 102.0,
+   "max": 105.0,
+   "mean": 32.02
+  },
+  "P6_UV密度分割↔P9_梯度边缘": {
+   "common_rows": 117,
+   "p50": 16.0,
+   "p95": 77.0,
+   "max": 82.0,
+   "mean": 26.96
+  },
+  "P7_竖线密度峰↔P9_梯度边缘": {
+   "common_rows": 348,
+   "p50": 2.0,
+   "p95": 50.0,
+   "max": 114.0,
+   "mean": 8.46
+  }
+ },
+ "worst_p95": 102.0,
+ "threshold_px": 8,
+ "verdict": "PROVISIONAL",
+ "action": "template-spec-v1 由 frozen 降 provisional，形制判定暂停，规格改写为区间而非六位小数",
+ "blocked_external": [
+  "缺第三方人工独立描线；P9 仍属同源自证，不可当金标"
+ ],
+ "honest": "不取平均、不放宽容差、不以『读取难度账』结案；三套读数并列留档"
+}

@@ -1,0 +1,20 @@
+{
+ "version": "continuous-deviation-v2",
+ "claim": "补报线层 vs 模板逐行连续偏差；区分自证量与跨口径量",
+ "self_check": {
+  "p50_px": 0.0,
+  "p95_px": 0.0,
+  "max_px": 90.0,
+  "note": "模型折线由 line_profile 同一批行构造，p50/p95 恒真为 0；max 来自区间外端点 clamp，不构成符合度证据"
+ },
+ "cross_profile": {
+  "name": "模型半宽 ↔ P6 UV密度分割半宽",
+  "rows": 103,
+  "p50_px": 16.0,
+  "p95_px": 102.0,
+  "max_px": 105.0,
+  "note": "不同算法口径的跨读法一致性，仍同源 AI 概念图；按总裁决书 P0-1 不得标 NOT_COMPARABLE"
+ },
+ "scope": "对 AI 概念图纸面的符合度，与实物无关；不得换算成形制完成宣称",
+ "honest": "第一版只报自证量（0.0/0.0/90.0）被尺子体检抓出并修正为双口径；留痕不删"
+}

@@ -1,0 +1,9 @@
+{
+ "title": "工作假设（可修订，非冻结）：圆是线的极致视觉状态",
+ "status": "WORKING_HYPOTHESIS",
+ "math": "内接正 n 边形弦高 R(1−cos(π/n))；R≈250px、1px 阈 ⇒ n≥35.1；64 点弦高 0.301px",
+ "scope": "仅证明『该分辨率下折线不可分辨于圆』，不证明圆不是几何本体",
+ "moved_from": "line-spec-v1.visual_phase",
+ "risk": "曾被用作把弦长 CV 0.535 移出判据域的依据；自此不得授予修改判据域的权限",
+ "review": "任何援引本假设变更判据者，须在 criteria_changelog.json 登记并由非构建方签字"
+}

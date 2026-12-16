@@ -1,0 +1,177 @@
+{
+ "version": "criteria-categories-v1",
+ "source": "line_eval.json",
+ "verdict": "分层报数，声明类不计技术得分",
+ "layers": {
+  "declaration": {
+   "pass_n": 9,
+   "check_n": 9
+  },
+  "self_consistency": {
+   "pass_n": 18,
+   "check_n": 18
+  },
+  "external_measure": {
+   "pass_n": 4,
+   "check_n": 4
+  }
+ },
+ "items": [
+  {
+   "name": "冻结协议 line-spec-v1",
+   "category": "declaration",
+   "ok": true
+  },
+  {
+   "name": "模板为唯一形制真值 (T)",
+   "category": "declaration",
+   "ok": true
+  },
+  {
+   "name": "圆为视觉相、不进几何真源",
+   "category": "declaration",
+   "ok": true
+  },
+  {
+   "name": "旧账 4 类 NOT_COMPARABLE",
+   "category": "declaration",
+   "ok": true
+  },
+  {
+   "name": "推断与实测分开标注",
+   "category": "declaration",
+   "ok": true
+  },
+  {
+   "name": "段内等分 CV < 1e-9",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "镜像相位 Hausdorff < 1e-9",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "闭合 seam ≈ 1",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "逐行线性插值残差 < 1e-12",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "线网密度越过视觉圆阈值",
+   "category": "declaration",
+   "ok": true
+  },
+  {
+   "name": "弦高 < 1px（圆是视觉相的量化）",
+   "category": "declaration",
+   "ok": true
+  },
+  {
+   "name": "三视同构：侧视成竖杆",
+   "category": "external_measure",
+   "ok": true
+  },
+  {
+   "name": "三视同构：俯视成横杆",
+   "category": "external_measure",
+   "ok": true
+  },
+  {
+   "name": "三视同构：正视成圆拱",
+   "category": "external_measure",
+   "ok": true
+  },
+  {
+   "name": "斜肩存在且非直筒",
+   "category": "external_measure",
+   "ok": true
+  },
+  {
+   "name": "几何自检 16/16",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "边界 0 / 零面积 0",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "OBJ 无越界引用",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "Σχ 与 V-E+F 一致",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "剖面折线只作线性插值（无曲面假设）",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "区间外采样仅端点 clamp、不计残差",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "SVG 合法纯矢量",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "SVG 零外链",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "四视逐视全画 30256 线段",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "页面零外链",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "运行时四档齐备",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "拖拽自由旋转实测",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "移动端 390 无溢出",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "控制台零报错",
+   "category": "self_consistency",
+   "ok": true
+  },
+  {
+   "name": "页脚常显不得标复刻完成",
+   "category": "declaration",
+   "ok": true
+  },
+  {
+   "name": "HUD 常显真源＝线与视觉相",
+   "category": "declaration",
+   "ok": true
+  }
+ ],
+ "note": "external_measure 层单独作为『对 AI 概念图纸面符合度』读数；不得换算成形制完成宣称"
+}

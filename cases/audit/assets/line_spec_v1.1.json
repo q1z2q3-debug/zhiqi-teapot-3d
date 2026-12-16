@@ -1,0 +1,45 @@
+{
+ "version": "line-spec-v1.1",
+ "frozen": true,
+ "grade": "T/R",
+ "title": "线源形制协议（整改版）：只保留可证伪判据",
+ "authority": "template-spec-v1 为唯一形制真值；几何真源由逐行边界点、等分折线、闭合环、相位给出",
+ "thresholds": {
+  "seg_cv": 1e-09,
+  "phase_haus": 1e-09,
+  "seam_tol": 0.02,
+  "interp_res": 1e-12,
+  "vis_n": 35.112358989275606,
+  "triad_tube": 0.14100000000000001,
+  "shoulder_narrow_tol": 0.06
+ },
+ "discipline": [
+  "逐行实测只作线性插值",
+  "等分/相位/闭合交给程序",
+  "铭文与UV网格归叠加/表达层",
+  "被否稿不销毁",
+  "单文件零外链断网可开",
+  "推断与实测分开标注"
+ ],
+ "not_comparable": [
+  "series_gate 345/345（仅元数据一致）",
+  "9999 融合互证 PARTIAL 33/44",
+  "球面 extension PARTIAL 6/7",
+  "ladder P1/v3.2/v3.3 全部旧分数"
+ ],
+ "honest": "模板为 AI 生成 UV 线框概念图，读数非实物取样；不宣称开模尺寸，不得标复刻完成；本版依专家组队总审核 P0-2 整改，旧版留档不删",
+ "parent": "line-spec-v1",
+ "working_hypothesis": "圆是线在等分/相位推到极致后的视觉等价 —— 移出冻结协议，入 docs 作可修订工作假设，不得据此变更判据域",
+ "rectification": {
+  "from_spec": "line-spec-v1",
+  "removed": [
+   "visual_phase（本体论约定）"
+  ],
+  "added": [
+   "criteria_changelog.json 独立审计轨迹",
+   "criteria_categories.json 三层分类",
+   "线层 vs 模板逐行连续偏差（P1-2）"
+  ],
+  "rule": "判据域任何变更必须登记 changelog 并由非构建方签字；未登记即闸门红"
+ }
+}
