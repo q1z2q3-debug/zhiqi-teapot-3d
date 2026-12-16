@@ -1,0 +1,41 @@
+{
+ "verdict": "PARTIAL",
+ "pass_n": 7,
+ "check_n": 7,
+ "gates": [
+  [
+   "S1–S3 诊断与口径尺子替换",
+   true
+  ],
+  [
+   "伪读数 ×4.73 撤出、真值 ×1.469",
+   true
+  ],
+  [
+   "跨图形态一致性",
+   true
+  ],
+  [
+   "PROVISIONAL 与 2 项 BLOCKED 如实留",
+   true
+  ],
+  [
+   "矢量六格与页面运行时全绿",
+   true
+  ],
+  [
+   "既有产物未动",
+   true
+  ],
+  [
+   "复现确定性",
+   true
+  ]
+ ],
+ "blocked_external": [
+  "第三方人工独立描线金标",
+  "criteria_changelog 非构建方签字"
+ ],
+ "deterministic": true,
+ "honest": "闸门 PARTIAL 是预期结果：形制判定未恢复，两项需外部异质方"
+}
