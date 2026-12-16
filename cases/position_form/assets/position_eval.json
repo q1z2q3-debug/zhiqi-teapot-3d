@@ -1,0 +1,242 @@
+{
+ "title": "v4.2 位置形制升级 · 验收评估",
+ "verdict": "PARTIAL",
+ "technical_pass_n": 37,
+ "technical_check_n": 37,
+ "blocked": [
+  {
+   "name": "第三方人工独立描线金标",
+   "reason": "第三方人工独立描线金标（v3.9 P0-1）"
+  },
+  {
+   "name": "criteria_changelog 非构建方签字",
+   "reason": "criteria_changelog 非构建方签字（v3.9 P0-3）"
+  }
+ ],
+ "note": "技术判据全绿不等于形制判定恢复；BLOCKED_EXTERNAL 未解除",
+ "checks": [
+  {
+   "name": "几何自检 26/26",
+   "ok": true,
+   "got": "26/26",
+   "want": "26/26"
+  },
+  {
+   "name": "9 分件 Σχ 14、边界 0、零面积 0",
+   "ok": true,
+   "got": "9/14/0/0",
+   "want": "9/14/0/0"
+  },
+  {
+   "name": "P1 装配中心 ±0.8577（非 v4.1 的 ±1.0531）",
+   "ok": true,
+   "got": "0.8577",
+   "want": "0.8577"
+  },
+  {
+   "name": "内移 18.55% 由两版读数算得",
+   "ok": true,
+   "got": "18.55",
+   "want": "18.55"
+  },
+  {
+   "name": "挂环外缘 ±1.0382 与装配中心分栏",
+   "ok": true,
+   "got": "1.0382",
+   "want": "1.0382"
+  },
+  {
+   "name": "拱端严格锚定装配点（同轴差 0）",
+   "ok": true,
+   "got": "0.0",
+   "want": "0"
+  },
+  {
+   "name": "外缘读数残差 <0.03 如实登记",
+   "ok": true,
+   "got": "0.0191",
+   "want": "<0.03"
+  },
+  {
+   "name": "P2 拱改 17 点实测外缘折线",
+   "ok": true,
+   "got": "17",
+   "want": "17"
+  },
+  {
+   "name": "拱顶加密只作线性插值",
+   "ok": true,
+   "got": "25",
+   "want": "25"
+  },
+  {
+   "name": "拱中心线 49 点（无幂函数/样条）",
+   "ok": true,
+   "got": "49",
+   "want": "49"
+  },
+  {
+   "name": "Y 分叉：拱端↔环尖接触",
+   "ok": true,
+   "got": "0.00801",
+   "want": "<0.101"
+  },
+  {
+   "name": "挂环 2 个 χ=0 闭合环面管（进网格）",
+   "ok": true,
+   "got": "2",
+   "want": "2"
+  },
+  {
+   "name": "装配链 环→立柱 / 柱→肩 / 嘴→身",
+   "ok": true,
+   "got": "{'loop_to_col': 0.0114, 'col_to_body': 0.02155, 'spout_to_body': 0.00654}",
+   "want": "<0.1"
+  },
+  {
+   "name": "立柱与挂环同轴",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "P3 壶嘴渐扩 ×4.739（v4.1 为 ×0.64 渐缩）",
+   "ok": true,
+   "got": "4.739",
+   "want": "4.733"
+  },
+  {
+   "name": "壶嘴截面切向正交基、中心线弯曲",
+   "ok": true,
+   "got": "0.028",
+   "want": ">0"
+  },
+  {
+   "name": "壶嘴根部压进器身、口沿外翻唇",
+   "ok": true,
+   "got": "0.00654",
+   "want": "<0.05"
+  },
+  {
+   "name": "角度三口径分栏不选真值",
+   "ok": true,
+   "got": "3",
+   "want": "3"
+  },
+  {
+   "name": "P4 藤编按新拱弧长贴附 + 2 束环",
+   "ok": true,
+   "got": "769/2",
+   "want": "769/2"
+  },
+  {
+   "name": "藤编/杆径 1.958 对齐侧视实测",
+   "ok": true,
+   "got": "1.957",
+   "want": "1.958"
+  },
+  {
+   "name": "四条诊断全部成立",
+   "ok": true,
+   "got": "4",
+   "want": "4"
+  },
+  {
+   "name": "2 项 BLOCKED_EXTERNAL 未解除",
+   "ok": true,
+   "got": "2",
+   "want": "2"
+  },
+  {
+   "name": "9 类旧账 NOT_COMPARABLE",
+   "ok": true,
+   "got": "9",
+   "want": ">=9"
+  },
+  {
+   "name": "SVG 合法纯矢量零位图",
+   "ok": true,
+   "got": "True/0",
+   "want": "OK/0"
+  },
+  {
+   "name": "SVG 零外链",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "六格网格线段与账本一致",
+   "ok": true,
+   "got": "40798",
+   "want": "40798"
+  },
+  {
+   "name": "SVG 命令数与线段账一致",
+   "ok": true,
+   "got": "84190",
+   "want": "84190"
+  },
+  {
+   "name": "页面零外链",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "运行时四档齐备",
+   "ok": true,
+   "got": "4",
+   "want": "4"
+  },
+  {
+   "name": "C 装配链标注实测可切",
+   "ok": true,
+   "got": "true→false",
+   "want": "可切换"
+  },
+  {
+   "name": "自由旋转实测",
+   "ok": true,
+   "got": "1.232",
+   "want": ">1 rad"
+  },
+  {
+   "name": "移动端 390 无溢出",
+   "ok": true,
+   "got": "False",
+   "want": "False"
+  },
+  {
+   "name": "控制台零报错",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "HUD 常显 PROVISIONAL 与装配链读数",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "页脚常显不得标复刻完成",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "复现链确定性（10 产物 sha256 不变）",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "既有 14 产物一字未动",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  }
+ ],
+ "honest": "本轮未改任何既有产物、网格、阈值与分数；PROVISIONAL 常显，不得标复刻完成"
+}
