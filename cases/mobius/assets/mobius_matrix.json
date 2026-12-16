@@ -1,0 +1,108 @@
+{
+ "matrix": [
+  {
+   "name": "V（顶点）",
+   "values": [
+    576,
+    576,
+    576
+   ],
+   "discriminates": false
+  },
+  {
+   "name": "F（面）",
+   "values": [
+    512,
+    512,
+    512
+   ],
+   "discriminates": false
+  },
+  {
+   "name": "E（边）",
+   "values": [
+    1088,
+    1088,
+    1088
+   ],
+   "discriminates": false
+  },
+  {
+   "name": "χ（欧拉示性数）",
+   "values": [
+    0,
+    0,
+    0
+   ],
+   "discriminates": false
+  },
+  {
+   "name": "边界边数",
+   "values": [
+    128,
+    128,
+    128
+   ],
+   "discriminates": false
+  },
+  {
+   "name": "缝闭合残差",
+   "values": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "discriminates": false
+  },
+  {
+   "name": "边界回路数",
+   "values": [
+    2,
+    1,
+    2
+   ],
+   "discriminates": true
+  },
+  {
+   "name": "回路长度",
+   "values": [
+    "[64, 64]",
+    "[128]",
+    "[64, 64]"
+   ],
+   "discriminates": true
+  },
+  {
+   "name": "可定向性",
+   "values": [
+    "是",
+    "否",
+    "是"
+   ],
+   "discriminates": true
+  },
+  {
+   "name": "相位单值 cos τ",
+   "values": [
+    "+1",
+    "-1",
+    "+1"
+   ],
+   "discriminates": true
+  },
+  {
+   "name": "缝定向",
+   "values": [
+    "+1",
+    "-1",
+    "+1"
+   ],
+   "discriminates": true
+  }
+ ],
+ "verdict": "线的相位规则是能力本体；旧拓扑尺子三态全同",
+ "selfcheck": [
+  19,
+  19
+ ]
+}

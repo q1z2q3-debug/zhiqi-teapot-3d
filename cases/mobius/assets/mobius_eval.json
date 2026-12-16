@@ -1,0 +1,196 @@
+{
+ "title": "线的相位能力测试 · 判据评估",
+ "spec": "mobius-line-spec-v1",
+ "verdict": "PASS",
+ "pass_n": 31,
+ "check_n": 31,
+ "checks": [
+  {
+   "name": "冻结协议 mobius-line-spec-v1",
+   "ok": true,
+   "got": "mobius-line-spec-v1",
+   "want": "frozen"
+  },
+  {
+   "name": "单变量只动 τ",
+   "ok": true,
+   "got": "只动 twist τ ∈ {0, π, 2π}；M/",
+   "want": "只动 twist τ"
+  },
+  {
+   "name": "不规则同为线的多样变化",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "5 类旧账 NOT_COMPARABLE",
+   "ok": true,
+   "got": "5",
+   "want": ">=5"
+  },
+  {
+   "name": "τ 为程序给定、非图像反推",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "几何自检 19/19",
+   "ok": true,
+   "got": "19/19",
+   "want": "19/19"
+  },
+  {
+   "name": "三态 V/E/F/χ 全同",
+   "ok": true,
+   "got": "[(576, 512, 1088, 0), (576, 512, 1088, 0), (576, 512, 1088, 0)]",
+   "want": "1 组"
+  },
+  {
+   "name": "三态边界边数全同（旧尺子分不出）",
+   "ok": true,
+   "got": "[128, 128, 128]",
+   "want": "同值"
+  },
+  {
+   "name": "边界回路 2/1/2",
+   "ok": true,
+   "got": "[2, 1, 2]",
+   "want": "[2,1,2]"
+  },
+  {
+   "name": "莫比乌斯单回路长 2M",
+   "ok": true,
+   "got": "[128]",
+   "want": "[128]"
+  },
+  {
+   "name": "可定向性 是/否/是",
+   "ok": true,
+   "got": "[True, False, True]",
+   "want": "[T,F,T]"
+  },
+  {
+   "name": "相位单值 +1/−1/+1",
+   "ok": true,
+   "got": "[1, -1, 1]",
+   "want": "[1,-1,1]"
+  },
+  {
+   "name": "缝定向 +1/−1/+1",
+   "ok": true,
+   "got": "[1, -1, 1]",
+   "want": "[1,-1,1]"
+  },
+  {
+   "name": "三态缝闭合残差≈0（闭合判据分不出态）",
+   "ok": true,
+   "got": "[2.4492935982947064e-16, 2.464969843309025e-16, 2.6891698152134724e-16]",
+   "want": "≈0"
+  },
+  {
+   "name": "三态扭转均匀 CV≈0",
+   "ok": true,
+   "got": "[0.0, 2.9312615832542287e-15, 2.9312615832542287e-15]",
+   "want": "≈0"
+  },
+  {
+   "name": "三态等分 CV≈0",
+   "ok": true,
+   "got": "[1.7066222376997555e-16, 1.7066222376997555e-16, 1.7066222376997555e-16]",
+   "want": "≈0"
+  },
+  {
+   "name": "三态零面积 0 / 四边面 100%",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "三态 OBJ 无越界",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "线网密度越过视觉圆阈值",
+   "ok": true,
+   "got": "64",
+   "want": ">=35.1"
+  },
+  {
+   "name": "裁决矩阵：6 项全同 / 5 项分态",
+   "ok": true,
+   "got": "6/5",
+   "want": "6/5"
+  },
+  {
+   "name": "SVG 合法纯矢量十二格",
+   "ok": true,
+   "got": "True/60",
+   "want": "OK/60"
+  },
+  {
+   "name": "SVG 零外链",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "十二格 13056 线段",
+   "ok": true,
+   "got": "26112",
+   "want": "26112"
+  },
+  {
+   "name": "页面零外链",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "运行时四档齐备",
+   "ok": true,
+   "got": "4",
+   "want": "4"
+  },
+  {
+   "name": "T 键三态实测",
+   "ok": true,
+   "got": "['双扭带 τ=2π', '普通环带 τ=0', '莫比乌斯带 τ=π']",
+   "want": "3"
+  },
+  {
+   "name": "拖拽自由旋转实测",
+   "ok": true,
+   "got": "1.232",
+   "want": ">1 rad"
+  },
+  {
+   "name": "移动端 390 无溢出",
+   "ok": true,
+   "got": "False",
+   "want": "False"
+  },
+  {
+   "name": "控制台零报错",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "页脚常显不得标复刻完成",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "HUD 常显真源＝线与分态判据",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  }
+ ],
+ "honest": "判据只判线层相位；曲面拟合类 NOT_COMPARABLE；τ 为程序给定，非图像反推，不得标复刻完成"
+}

@@ -1,0 +1,29 @@
+{
+ "version": "mobius-line-spec-v1",
+ "frozen": true,
+ "title": "线的相位能力测试：莫比乌斯三态单变量对照",
+ "claim": "不规则器皿同样是线的多样变化；莫比乌斯不是新曲面本体，是闭合中心线+法向线在非平凡相位规则下的相",
+ "single_variable": "只动 twist τ ∈ {0, π, 2π}；M/N/R/W/等分/标架/渲染全锁死",
+ "thresholds": {
+  "vis_n": 35.1,
+  "interp": 1e-12,
+  "seam": 1e-09,
+  "orient_exact": true
+ },
+ "discipline": [
+  "逐行/逐段只作线性插值与等分",
+  "相位/闭合/定向交给程序",
+  "单变量原则",
+  "被否稿不销毁",
+  "单文件零外链断网可开",
+  "推断与实测分开标注"
+ ],
+ "not_comparable": [
+  "series_gate 345/345（仅元数据）",
+  "9999 融合互证 PARTIAL 33/44",
+  "ladder 铸铁壶线与 v3.6 线源 31/31",
+  "曲面拟合 Chamfer/Hausdorff/剪影XOR",
+  "边界=0 封闭网格旧尺子"
+ ],
+ "honest": "τ 为程序给定的精确相位参数，非图像反推；无壁厚、无实物取样、不宣称器皿复刻完成"
+}
