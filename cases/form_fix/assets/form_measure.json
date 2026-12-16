@@ -1,0 +1,208 @@
+{
+ "version": "form-measure-v1",
+ "sources": {
+  "F1": {
+   "file": "F1_黑底青线框正视.png",
+   "size": [
+    1776,
+    1328
+   ],
+   "sha256": "fc3d8ae29969b121"
+  },
+  "F2": {
+   "file": "F2_白底轴测线框.png",
+   "size": [
+    1440,
+    1440
+   ],
+   "sha256": "70ead1cde9c3676a"
+  },
+  "F3": {
+   "file": "F3_正视图带尺寸.png",
+   "size": [
+    1440,
+    1470
+   ],
+   "sha256": "fee794ca93ebb4a4"
+  },
+  "F4": {
+   "file": "F4_三视图并置.png",
+   "size": [
+    1856,
+    1264
+   ],
+   "sha256": "d48e840dc65f4df9"
+  }
+ },
+ "method": "逐行水平扫描线取格 ROI 内最左/最右显著暗像素为外轮廓；网格内部线不越过外轮廓；不跨格取比值",
+ "F4_front": {
+  "body_straight": [
+   104.0,
+   575.0
+  ],
+  "body_w_px": 471.0,
+  "half_px": 235.5,
+  "center_x": 339.5,
+  "body_bottom_y": 845,
+  "straight_top_y": 600,
+  "shoulder_y_range": [
+   470,
+   600
+  ],
+  "lid_y": [
+   465,
+   478
+  ],
+  "body_h_px": 375,
+  "straight_h_px": 245,
+  "lid_segment": [
+   245,
+   448
+  ],
+  "lid_w_px": 203,
+  "shoulder_top_segment": [
+   202,
+   480
+  ],
+  "shoulder_top_w_px": 278,
+  "knob_rows": 11,
+  "arc_outer": [
+   [
+    318,
+    373
+   ],
+   [
+    293,
+    401
+   ],
+   [
+    275,
+    418
+   ],
+   [
+    265,
+    428
+   ],
+   [
+    250,
+    440
+   ],
+   [
+    240,
+    451
+   ],
+   [
+    232,
+    458
+   ],
+   [
+    224,
+    466
+   ],
+   [
+    216,
+    473
+   ],
+   [
+    209,
+    479
+   ],
+   [
+    207,
+    486
+   ],
+   [
+    200,
+    487
+   ]
+  ],
+  "arc_top_y": 180,
+  "arc_max_x": [
+   95,
+   591
+  ],
+  "arc_span_px": 496,
+  "arc_rise_px": 295,
+  "spout_bbox": [
+   570,
+   655,
+   510,
+   660
+  ],
+  "plaque_bbox": [
+   195,
+   240,
+   595,
+   770
+  ]
+ },
+ "F4_side": {
+  "body_straight_w_px": 399.0,
+  "body_center_x": 929.5,
+  "bar_at_y350": [
+   913,
+   937,
+   9
+  ],
+  "bar_w_px": 24,
+  "vine_cap_at_y220": [
+   901,
+   948,
+   42
+  ],
+  "vine_cap_w_px": 47,
+  "two_holes_y": [
+   500,
+   510
+  ],
+  "center_ring_y": 535
+ },
+ "F4_top": {
+  "body_bbox": [
+   1257,
+   1708,
+   375,
+   845
+  ],
+  "body_w_px": 451,
+  "body_h_px": 470,
+  "lid_center": [
+   1483,
+   615
+  ],
+  "vine_bar": [
+   1300,
+   1670,
+   545,
+   595
+  ],
+  "spout": [
+   1708,
+   1814,
+   570,
+   650
+  ],
+  "drop_rings_x": [
+   1270,
+   1690
+  ]
+ },
+ "derived": {
+  "shoulder_narrow_pct": 41.0,
+  "lid_narrow_pct": 56.9,
+  "arc_span_over_body": 1.053,
+  "vine_cap_over_bar": 1.958,
+  "front_vs_top_w_pct": 4.43,
+  "side_vs_top_h_pct": 15.11
+ },
+ "cross_check": {
+  "note": "F4 斜肩上端收窄与 v3.9 仲裁 P6 口径 41.5% 接近，构成跨图独立佐证",
+  "v39_readings": {
+   "P6": 41.5,
+   "P7": 27.7,
+   "P9": 32.6
+  },
+  "ruling": "新证据支持高口径，但仍非第三方人工金标；三态区间族不撤销、不选真值、不改规格"
+ },
+ "caveat": "AI 生成线框三视非等比：正视宽与俯视宽差、侧视宽与俯视高差如实登记，不取平均不折算；尺寸线（F3 右侧 x=1333 竖线、底部横线）不作形制读数；盖沿（y=465）与斜肩上端（y=475）分两段量，不混算"
+}

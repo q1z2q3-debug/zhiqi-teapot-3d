@@ -1,0 +1,212 @@
+{
+ "title": "v4.1 形制纠错 · 验收评估",
+ "verdict": "PARTIAL",
+ "technical_pass_n": 32,
+ "technical_check_n": 32,
+ "blocked": [
+  {
+   "name": "第三方人工独立描线金标",
+   "reason": "第三方人工独立描线金标（v3.9 P0-1）"
+  },
+  {
+   "name": "criteria_changelog 非构建方签字",
+   "reason": "criteria_changelog 非构建方签字（v3.9 P0-3）"
+  }
+ ],
+ "note": "技术判据全绿不等于形制判定恢复；BLOCKED_EXTERNAL 未解除",
+ "checks": [
+  {
+   "name": "几何自检 22/22",
+   "ok": true,
+   "got": "22/22",
+   "want": "22/22"
+  },
+  {
+   "name": "9 分件 Σχ 14、边界 0、零面积 0",
+   "ok": true,
+   "got": "9/14/0/0",
+   "want": "9/14/0/0"
+  },
+  {
+   "name": "环线改圆角方形（4 直边 + 4 圆弧折线）",
+   "ok": true,
+   "got": "0.2718",
+   "want": ">0.2"
+  },
+  {
+   "name": "剖面改分段折线（5 锚点、只作线性插值）",
+   "ok": true,
+   "got": "[[0.0, 0.9], [0.05, 1.0], [0.65, 1.0], [0.72, 0.97], [1.0, 0.5902335456475584]]",
+   "want": "5 锚点"
+  },
+  {
+   "name": "斜肩收窄对齐 F4 实测 41.0%",
+   "ok": true,
+   "got": "41.0",
+   "want": "41.0"
+  },
+  {
+   "name": "跨图佐证 P6 41.5% 登记但不选真值",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "D1 手把没固定 → 成立并已改结构",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "水滴挂环进网格（2 个 χ=0 闭合环面管）",
+   "ok": true,
+   "got": "2",
+   "want": "2"
+  },
+  {
+   "name": "装配链 拱端→挂环 接触",
+   "ok": true,
+   "got": "0.00304",
+   "want": "<0.1"
+  },
+  {
+   "name": "装配链 挂环→立柱 接触",
+   "ok": true,
+   "got": "0.00643",
+   "want": "<0.1"
+  },
+  {
+   "name": "装配链 立柱→器身 压进",
+   "ok": true,
+   "got": "0.03677",
+   "want": "<0.1"
+  },
+  {
+   "name": "D2 壶嘴不对 → 成立并已改",
+   "ok": true,
+   "got": "60.46",
+   "want": "60.46"
+  },
+  {
+   "name": "壶嘴根部压进器身",
+   "ok": true,
+   "got": "0.01462",
+   "want": "<0.153"
+  },
+  {
+   "name": "D3 壶体不对 → 成立并已改",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "三视非等比如实登记",
+   "ok": true,
+   "got": "[4.43, 15.11]",
+   "want": "[4.43,15.11]"
+  },
+  {
+   "name": "藤编贴附新拱管（64 圈，叠加层不进网格）",
+   "ok": true,
+   "got": "769",
+   "want": "769"
+  },
+  {
+   "name": "2 项 BLOCKED_EXTERNAL 未解除",
+   "ok": true,
+   "got": "2",
+   "want": "2"
+  },
+  {
+   "name": "8 类旧账 NOT_COMPARABLE",
+   "ok": true,
+   "got": "8",
+   "want": ">=8"
+  },
+  {
+   "name": "SVG 合法纯矢量零位图",
+   "ok": true,
+   "got": "True/0",
+   "want": "OK/0"
+  },
+  {
+   "name": "SVG 零外链",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "六格网格线段与账本一致",
+   "ok": true,
+   "got": "39505",
+   "want": "39505"
+  },
+  {
+   "name": "SVG 命令数与线段账一致",
+   "ok": true,
+   "got": "81250",
+   "want": "81250"
+  },
+  {
+   "name": "页面零外链",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "运行时四档齐备",
+   "ok": true,
+   "got": "4",
+   "want": "4"
+  },
+  {
+   "name": "C 装配链标注实测可切",
+   "ok": true,
+   "got": "true→false",
+   "want": "可切换"
+  },
+  {
+   "name": "自由旋转实测",
+   "ok": true,
+   "got": "1.232",
+   "want": ">1 rad"
+  },
+  {
+   "name": "移动端 390 无溢出",
+   "ok": true,
+   "got": "False",
+   "want": "False"
+  },
+  {
+   "name": "控制台零报错",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "HUD 常显 PROVISIONAL 与装配链读数",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "页脚常显不得标复刻完成",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "复现链确定性（9 产物 sha256 不变）",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "既有 13 产物一字未动",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  }
+ ],
+ "honest": "本轮未改任何既有产物、网格、阈值与分数；PROVISIONAL 常显，不得标复刻完成"
+}
