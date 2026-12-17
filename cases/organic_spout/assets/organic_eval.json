@@ -1,0 +1,242 @@
+{
+ "title": "v4.4 原生壶嘴 · 验收评估",
+ "verdict": "PARTIAL",
+ "technical_pass_n": 37,
+ "technical_check_n": 37,
+ "blocked": [
+  {
+   "name": "第三方人工独立描线金标",
+   "reason": "第三方人工独立描线金标（v3.9 P0-1）"
+  },
+  {
+   "name": "criteria_changelog 非构建方签字",
+   "reason": "criteria_changelog 非构建方签字（v3.9 P0-3）"
+  }
+ ],
+ "note": "技术判据全绿不等于形制判定恢复；BLOCKED_EXTERNAL 未解除",
+ "checks": [
+  {
+   "name": "几何自检 21/21",
+   "ok": true,
+   "got": "21/21",
+   "want": "21/21"
+  },
+  {
+   "name": "8 分件 Σχ 12、边界 0、零面积 0",
+   "ok": true,
+   "got": "8/12/0/0",
+   "want": "8/12/0/0"
+  },
+  {
+   "name": "O1 删独立壶嘴分件（v4.3 有 9、本版无 id=9）",
+   "ok": true,
+   "got": "9→8",
+   "want": "9→8"
+  },
+  {
+   "name": "壶嘴与器身同一 Part、共享顶点",
+   "ok": true,
+   "got": "2306",
+   "want": "2306"
+  },
+  {
+   "name": "位移场作用于相位扇区×高度带",
+   "ok": true,
+   "got": "[442, 1862]",
+   "want": "两者非空"
+  },
+  {
+   "name": "窗外器身顶点与 v4.3 逐值相同",
+   "ok": true,
+   "got": "0.0",
+   "want": "<1e-9"
+  },
+  {
+   "name": "位移场 C⁰ 连续（相邻差有界）",
+   "ok": true,
+   "got": "0.2437",
+   "want": "<0.25"
+  },
+  {
+   "name": "位移场 p95 平滑",
+   "ok": true,
+   "got": "0.108",
+   "want": "<0.12"
+  },
+  {
+   "name": "口沿与器身共边（非装配界面）",
+   "ok": true,
+   "got": "75",
+   "want": ">0"
+  },
+  {
+   "name": "横向收拢 + 沿轴抬升（不是平移一片面）",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "口沿薄唇连续权重（无二值跳变）",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "口径收细 ρ0=0.684 对齐 F4 收敛段",
+   "ok": true,
+   "got": "0.684",
+   "want": "0.684"
+  },
+  {
+   "name": "F2 形态级 ×0.740 与下降步 15/17 登记",
+   "ok": true,
+   "got": "[0.74, 15]",
+   "want": "[0.740,15]"
+  },
+  {
+   "name": "F2 斜率 -140.43 px/t（单调趋势，不宣称严格单调）",
+   "ok": true,
+   "got": "-140.43",
+   "want": "<0"
+  },
+  {
+   "name": "O2 无 v4.3 梭形假峰",
+   "ok": true,
+   "got": "0.55",
+   "want": "0.55"
+  },
+  {
+   "name": "抬升方向 58.65° / 口内折返 / 薄唇 +4%",
+   "ok": true,
+   "got": "[0.115, 0.04]",
+   "want": "δ>0/+4%"
+  },
+  {
+   "name": "装配链 3 段接触（无 spout_to_body）",
+   "ok": true,
+   "got": "{'arch_to_loop': 0.00801, 'loop_to_col': 0.0114, 'col_to_body': 0.02155}",
+   "want": "<0.1"
+  },
+  {
+   "name": "拱端严格锚定装配点",
+   "ok": true,
+   "got": "0.0",
+   "want": "0"
+  },
+  {
+   "name": "挂环 2 个 χ=0 闭合环面管",
+   "ok": true,
+   "got": "2",
+   "want": "2"
+  },
+  {
+   "name": "装配中心/弓形拱/藤编未动",
+   "ok": true,
+   "got": "[0.8577, 25, 769]",
+   "want": "[.8577,25,769]"
+  },
+  {
+   "name": "三条诊断全部成立",
+   "ok": true,
+   "got": "3",
+   "want": "3"
+  },
+  {
+   "name": "2 项 BLOCKED_EXTERNAL 未解除",
+   "ok": true,
+   "got": "2",
+   "want": "2"
+  },
+  {
+   "name": "12 类旧账 NOT_COMPARABLE",
+   "ok": true,
+   "got": "12",
+   "want": ">=12"
+  },
+  {
+   "name": "SVG 合法纯矢量零位图",
+   "ok": true,
+   "got": "True/0",
+   "want": "OK/0"
+  },
+  {
+   "name": "SVG 零外链",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "六格网格线段与账本一致",
+   "ok": true,
+   "got": "38190",
+   "want": "38190"
+  },
+  {
+   "name": "SVG 命令数与线段账一致",
+   "ok": true,
+   "got": "79564",
+   "want": "79564"
+  },
+  {
+   "name": "页面零外链",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "运行时四档齐备",
+   "ok": true,
+   "got": "4",
+   "want": "4"
+  },
+  {
+   "name": "C 装配链标注实测可切",
+   "ok": true,
+   "got": "true→false",
+   "want": "可切换"
+  },
+  {
+   "name": "自由旋转实测",
+   "ok": true,
+   "got": "1.232",
+   "want": ">1 rad"
+  },
+  {
+   "name": "移动端 390 无溢出",
+   "ok": true,
+   "got": "False",
+   "want": "False"
+  },
+  {
+   "name": "控制台零报错",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "HUD 常显 PROVISIONAL 与原生壶嘴",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "页脚常显不得标复刻完成",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "复现链确定性（10 产物 sha256 不变）",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "既有 20 产物一字未动",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  }
+ ],
+ "honest": "本轮未改任何既有产物、网格、阈值与分数；PROVISIONAL 常显，不得标复刻完成"
+}
