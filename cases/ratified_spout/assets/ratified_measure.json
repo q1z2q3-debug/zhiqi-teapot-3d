@@ -1,0 +1,216 @@
+{
+ "measured_rows": [
+  {
+   "src": "F2",
+   "t": 0.08,
+   "caliber_px": 30.86
+  },
+  {
+   "src": "F2",
+   "t": 0.13,
+   "caliber_px": 32.69
+  },
+  {
+   "src": "F2",
+   "t": 0.18,
+   "caliber_px": 31.77
+  },
+  {
+   "src": "F2",
+   "t": 0.23,
+   "caliber_px": 32.6
+  },
+  {
+   "src": "F2",
+   "t": 0.28,
+   "caliber_px": 32.23
+  },
+  {
+   "src": "F2",
+   "t": 0.33,
+   "caliber_px": 30.49
+  },
+  {
+   "src": "F2",
+   "t": 0.38,
+   "caliber_px": 28.66
+  },
+  {
+   "src": "F2",
+   "t": 0.43,
+   "caliber_px": 26.74
+  },
+  {
+   "src": "F2",
+   "t": 0.48,
+   "caliber_px": 25.0
+  },
+  {
+   "src": "F2",
+   "t": 0.53,
+   "caliber_px": 24.72
+  },
+  {
+   "src": "F2",
+   "t": 0.58,
+   "caliber_px": 24.54
+  },
+  {
+   "src": "F2",
+   "t": 0.63,
+   "caliber_px": 24.45
+  },
+  {
+   "src": "F2",
+   "t": 0.68,
+   "caliber_px": 24.26
+  },
+  {
+   "src": "F2",
+   "t": 0.73,
+   "caliber_px": 24.08
+  },
+  {
+   "src": "F2",
+   "t": 0.78,
+   "caliber_px": 23.99
+  },
+  {
+   "src": "F2",
+   "t": 0.83,
+   "caliber_px": 23.35
+  },
+  {
+   "src": "F2",
+   "t": 0.88,
+   "caliber_px": 23.35
+  },
+  {
+   "src": "F2",
+   "t": 0.93,
+   "caliber_px": 22.98
+  },
+  {
+   "src": "F4",
+   "t": 0.1,
+   "caliber_px": 32.0
+  },
+  {
+   "src": "F4",
+   "t": 0.15,
+   "caliber_px": 36.3
+  },
+  {
+   "src": "F4",
+   "t": 0.2,
+   "caliber_px": 40.7
+  },
+  {
+   "src": "F4",
+   "t": 0.25,
+   "caliber_px": 44.7
+  },
+  {
+   "src": "F4",
+   "t": 0.3,
+   "caliber_px": 49.0
+  },
+  {
+   "src": "F4",
+   "t": 0.35,
+   "caliber_px": 53.3
+  },
+  {
+   "src": "F4",
+   "t": 0.4,
+   "caliber_px": 57.7
+  },
+  {
+   "src": "F4",
+   "t": 0.45,
+   "caliber_px": 60.3
+  },
+  {
+   "src": "F4",
+   "t": 0.5,
+   "caliber_px": 55.3
+  },
+  {
+   "src": "F4",
+   "t": 0.55,
+   "caliber_px": 59.0
+  },
+  {
+   "src": "F4",
+   "t": 0.6,
+   "caliber_px": 63.0
+  },
+  {
+   "src": "F4",
+   "t": 0.65,
+   "caliber_px": 65.7
+  },
+  {
+   "src": "F4",
+   "t": 0.7,
+   "caliber_px": 67.3
+  },
+  {
+   "src": "F4",
+   "t": 0.75,
+   "caliber_px": 68.7
+  },
+  {
+   "src": "F4",
+   "t": 0.8,
+   "caliber_px": 56.7
+  },
+  {
+   "src": "F4",
+   "t": 0.85,
+   "caliber_px": 53.3
+  },
+  {
+   "src": "F4",
+   "t": 0.9,
+   "caliber_px": 50.0
+  },
+  {
+   "src": "F4",
+   "t": 0.95,
+   "caliber_px": 47.0
+  }
+ ],
+ "n_measured": 36,
+ "sources": [
+  "F4 法向 18 点",
+  "F2 法向 17 行（按根段归一）",
+  "F1 峰→口收敛 0.676"
+ ],
+ "interpolation": "只作线性插值（站点：逐行实测、只作线性插值）",
+ "derived": {
+  "A_lift": 0.58627,
+  "A_source": "F4 实测壶嘴 x0/y0→x1/y1 外伸长度",
+  "delta": 0.0851,
+  "delta_source": "F2 可见口内形态 × 收敛比",
+  "lip": 0.04,
+  "lip_source": "F2 薄唇相对管径",
+  "rho0": 0.684,
+  "rho0_source": "F4 收敛段（口/峰）",
+  "f2_ratio": 0.74,
+  "wk": 11.0,
+  "wk_source": "F4 叶形根 ROI 相位跨度 ÷ 64 点步长",
+  "wi": 14.0,
+  "wi_source": "F2 叶形根高度带 ÷ 36 环步长"
+ },
+ "prior_count": 0,
+ "prior_discipline": "原 v4.4 的 5 个 A 级先验全部改由像素反推；WK/WI 为窗口口径（由 ROI 反推），登记为 I 级而非 A 级",
+ "cross_check": {
+  "f1_peak_to_mouth": 0.676,
+  "gap": 0.05599999999999994,
+  "f2_slope": -140.43,
+  "f2_down_steps": 15,
+  "f2_step_n": 17
+ },
+ "honest": "F2 绝对值受器身网格线混入，按 F4 根段归一后只作形态与插值点，不作口径真值；三图均 AI 生成线框，非实物取样"
+}

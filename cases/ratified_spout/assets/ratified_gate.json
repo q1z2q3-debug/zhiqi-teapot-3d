@@ -1,0 +1,53 @@
+{
+ "verdict": "PARTIAL",
+ "pass_n": 8,
+ "check_n": 8,
+ "gates": [
+  [
+   "HOLD 解冻三条件：对象裁定/度量冻结/签字登记",
+   true
+  ],
+  [
+   "M6 证据预算回升且先验归零",
+   true
+  ],
+  [
+   "单变量与象/形双证如实",
+   true
+  ],
+  [
+   "站点接缝闭合与预期 FAIL 分列",
+   true
+  ],
+  [
+   "PROVISIONAL 与 2 项 BLOCKED 如实留",
+   true
+  ],
+  [
+   "矢量六格与页面运行时全绿",
+   true
+  ],
+  [
+   "既有产物未动",
+   true
+  ],
+  [
+   "复现确定性",
+   true
+  ]
+ ],
+ "blocked_external": [
+  "第三方人工独立描线金标",
+  "criteria_changelog 非构建方签字"
+ ],
+ "expected_fail": [
+  {
+   "name": "位移场 C⁰ 连续（相邻差有界）",
+   "got": 0.3279,
+   "threshold": 0.25,
+   "reason": "36 行实测折线驱动 + 反推 A=0.5863 使真实梯度高于 v4.4 旧核 0.2437；不改阈值、不平滑实测、不换尺子；旧核读数 NOT_COMPARABLE"
+  }
+ ],
+ "deterministic": true,
+ "honest": "闸门 PARTIAL 是预期结果：形制判定未恢复，两项需外部异质方；1 项 C⁰ FAIL 如实留"
+}

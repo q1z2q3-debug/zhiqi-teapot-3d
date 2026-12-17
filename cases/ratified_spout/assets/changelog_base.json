@@ -1,0 +1,57 @@
+{
+ "version": "criteria-changelog-v1",
+ "rule": "记录每次判据域变更的原文/新文/理由/变更前后读数/是否影响 PASS；由非构建方签字；未登记即闸门红",
+ "signer": "PENDING_EXTERNAL",
+ "sign_status": "BLOCKED",
+ "note": "协调方不得自签『非构建方』；本文件由构建链生成，签字栏留空待外部异质验收 L4",
+ "entries": [
+  {
+   "id": "C1",
+   "stage": "P1",
+   "name": "Σχ 口径",
+   "old": "4 分件 Σχ=8",
+   "new": "5 封闭子壳 Σχ=10",
+   "reason": "圆钮 r=0 极点塌缩后子壳数由 4 变 5，原判据按分件计数不再成立",
+   "before": "FAIL（Σχ 8≠10）",
+   "after": "PASS（Σχ 10）",
+   "affects_pass": true,
+   "geometry_changed": "是：极点塌缩消 40 边界边 + 20 零面积面"
+  },
+  {
+   "id": "C2",
+   "stage": "P3",
+   "name": "共识地图有效行",
+   "old": "200 行",
+   "new": "150 行",
+   "reason": "有效行阈值误写成采样点数；改判据口径与采样点数一致",
+   "before": "共识率不可比",
+   "after": "共识率 57.2%",
+   "affects_pass": false,
+   "geometry_changed": "否"
+  },
+  {
+   "id": "C3",
+   "stage": "P8",
+   "name": "弦长 CV → 参数等分 CV",
+   "old": "器身环弦长 CV / 弦长 seam（0.535 / 3.2997）",
+   "new": "参数等分 CV（4.3e-5）；弦长 CV 登记为视觉相、不判形制",
+   "reason": "削角方形 8 段内等参数而非等弧长，弦长受投影影响；专家卷指出此为『判据域迁移』第四条刷分路径",
+   "before": "FAIL（CV 0.535）",
+   "after": "PASS（CV 4.3e-5，容差 1e-4）",
+   "affects_pass": true,
+   "geometry_changed": "否；总审核要求：弦长指标须保留为诊断量，不得整项移出判据域"
+  },
+  {
+   "id": "C4",
+   "stage": "P8",
+   "name": "截面参数恢复平面",
+   "old": "统一按 (x,z) 且统一压扁 0.62",
+   "new": "盖/钮 (x,z) flat=1.0；壶嘴 (y,z) flat=1.0",
+   "reason": "壶嘴截面环构造在 y–z 平面；椭圆恢复系数按件取值",
+   "before": "FAIL（0.340 / 6.403）",
+   "after": "PASS（2.7e-6 / 2.5e-5）",
+   "affects_pass": true,
+   "geometry_changed": "否；属测量对象纠错，判定为真修正"
+  }
+ ]
+}

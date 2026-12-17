@@ -1,0 +1,88 @@
+{
+ "version": "position-form-spec-v1",
+ "status": "PROVISIONAL",
+ "title": "v4.2 手把位置与壶嘴形制升级：装配中心复位 + 弓形实测拱 + 渐扩弯曲喇叭",
+ "authority": "读数来自用户四图及放大 ROI；template-spec-v1 仍 provisional，形制判定未恢复",
+ "diagnostics": "position_diagnosis.json：P1 位置错 / P2 拱形制 / P3 壶嘴渐缩方向反 / P4 藤编覆盖 四条全部成立",
+ "structure": {
+  "x_ear": 0.8577,
+  "r_loop": 0.1805,
+  "loop_outer": 1.0382,
+  "rad": 0.051,
+  "rvine": 0.0998,
+  "arch_envelope_rows": 17,
+  "arch_dense_rows": 25,
+  "dense_discipline": "顶部 2 段各 4 等分线性插值，不加曲面/样条",
+  "y_top": 2.8238,
+  "y_tip": 1.8047,
+  "end_x": 0.8577,
+  "body_h": 1.5923566878980893,
+  "round_radius": 0.27176220806794055,
+  "lid_r": 0.4309978768577495,
+  "spout": {
+   "x0": 0.9936305732484076,
+   "y0": 0.8280254777070064,
+   "x1": 1.1910828025477707,
+   "y1": 1.3800424628450105,
+   "r_root": 0.0318,
+   "r_mouth": 0.1507,
+   "angle_edge": 58.65,
+   "bend": 0.028,
+   "expand": 4.739
+  },
+  "chain": {
+   "arch_to_loop": 0.008009072126463875,
+   "loop_to_col": 0.011402935414767622,
+   "col_to_body": 0.02155146523465743,
+   "spout_to_body": 0.00654121512187197
+  },
+  "coax": {
+   "arch_end_x": 0.8577,
+   "x_ear": 0.8577,
+   "loop_out": 1.0382,
+   "col_left": [
+    -0.9027000000000001,
+    -0.8127
+   ],
+   "loop_left": [
+    -1.024275655849432,
+    -0.6911243441505681
+   ],
+   "fork_gap": 0.0
+  },
+  "shift_pct": 18.55,
+  "envelope_end_residual": 0.0191,
+  "end_anchor": "拱端 x 锚定 x_ear；实测外缘与 x_ear+RAD 的差为线宽读数残差"
+ },
+ "fork": {
+  "note": "拱端与闭合水滴环尖重合构成 Y 形分叉；环面管进网格",
+  "arch_end_x": 0.8577,
+  "loop_tip_x": 0.8577,
+  "gap": 0.0
+ },
+ "chain": {
+  "verdict": "装配链 4 段接触成立",
+  "distances": {
+   "arch_to_loop": 0.008009072126463875,
+   "loop_to_col": 0.011402935414767622,
+   "col_to_body": 0.02155146523465743,
+   "spout_to_body": 0.00654121512187197
+  }
+ },
+ "blocked_external": [
+  "第三方人工独立描线金标（v3.9 P0-1）",
+  "criteria_changelog 非构建方签字（v3.9 P0-3）"
+ ],
+ "not_comparable": [
+  "345/345 元数据",
+  "9999 PARTIAL 33/44",
+  "v3.6 31/31",
+  "v3.7 31/31",
+  "v3.8 37/37",
+  "v3.9 整改 28/28",
+  "v4.0 一型三相 31/31",
+  "v4.1 形制纠错 32/32",
+  "曲面拟合 Chamfer/Hausdorff"
+ ],
+ "honest": "四图均为 AI 生成线框/概念图，非实物取样；放大 ROI 直读挂环内外缘，密度峰仅作区间交叉核。壶嘴轴线角度三口径分栏不选真值；口沿外翻唇与叶形根部为线环近似，不宣称簸箕曲面等同。本轮换的是装配中心、拱包络、壶嘴锥度、藤编贴附四个结构真源，不是调参；不得标复刻完成"
+}

@@ -1,0 +1,57 @@
+{
+ "version": "candidate-register-v1",
+ "discipline": "站点：被否的稿不销毁，撤出正式文档，另库另存并标存疑；两线并排不覆盖不合并",
+ "entries": [
+  {
+   "id": "A",
+   "ver": "v4.1",
+   "branch": "v4.1-form-fix",
+   "claim": "渐缩直圆锥台",
+   "status": "被否",
+   "reason": "P3 渐缩方向反",
+   "tag": "存疑稿",
+   "geom": "cases/form_fix/assets/form_geom.json"
+  },
+  {
+   "id": "B",
+   "ver": "v4.2",
+   "branch": "v4.2-position-form",
+   "claim": "渐扩弯曲喇叭 ×4.739",
+   "status": "被否",
+   "reason": "S1 水平行宽是扫掠截宽；S2 夸大 3.2 倍",
+   "tag": "存疑稿",
+   "geom": "cases/position_form/assets/position_geom.json"
+  },
+  {
+   "id": "C",
+   "ver": "v4.3",
+   "branch": "v4.3-spout-caliber",
+   "claim": "梭形 18 点法向折线",
+   "status": "被否",
+   "reason": "O2 假峰 t=.75；O1 非原生",
+   "tag": "存疑稿",
+   "geom": "cases/spout_caliber/assets/spout_geom.json"
+  },
+  {
+   "id": "D",
+   "ver": "v4.4",
+   "branch": "v4.4-organic-spout",
+   "claim": "器身线网局部形变（拓扑同件）",
+   "status": "用户裁定路线·形态未足",
+   "reason": "对象契约正确，但实测预算 1、稀疏线网非圆管、口沿未闭合",
+   "tag": "留作基线",
+   "geom": "cases/organic_spout/assets/organic_geom.json"
+  },
+  {
+   "id": "E",
+   "ver": "v4.6",
+   "branch": "v4.6-ratified-organic",
+   "claim": "冻结契约 + 实测口径折线驱动的原生线核",
+   "status": "用户裁定版（本版）",
+   "reason": "对象契约由用户裁定；度量契约冻结；单变量",
+   "tag": "正式候选",
+   "geom": "cases/ratified_spout/assets/ratified_geom.json"
+  }
+ ],
+ "note": "四版并列为候选，不写作线性升级史（审计 HOLD 的处置）"
+}

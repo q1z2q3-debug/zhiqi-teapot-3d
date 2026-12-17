@@ -1,0 +1,292 @@
+{
+ "title": "v4.6 用户裁定版 · 验收评估",
+ "verdict": "PARTIAL",
+ "technical_pass_n": 44,
+ "technical_check_n": 44,
+ "expected_fail": [
+  {
+   "name": "位移场 C⁰ 连续（相邻差有界）",
+   "got": 0.3279,
+   "threshold": 0.25,
+   "reason": "36 行实测折线驱动 + 反推 A=0.5863 使真实梯度高于 v4.4 旧核 0.2437；不改阈值、不平滑实测、不换尺子；旧核读数 NOT_COMPARABLE"
+  }
+ ],
+ "blocked": [
+  {
+   "name": "第三方人工独立描线金标",
+   "reason": "第三方人工独立描线金标（v3.9 P0-1）"
+  },
+  {
+   "name": "criteria_changelog 非构建方签字",
+   "reason": "criteria_changelog 非构建方签字（v3.9 P0-3）"
+  }
+ ],
+ "note": "技术判据全绿 ≠ 形制判定恢复；对象/度量契约已解冻，外部金标与非构建方签字未解除；1 项 C⁰ 预期 FAIL 如实留，不以改阈值/平滑实测换绿",
+ "checks": [
+  {
+   "name": "自检 31/32（= 32 − 1 项预期 FAIL）",
+   "ok": true,
+   "got": "31/32",
+   "want": "31/32"
+  },
+  {
+   "name": "8 分件 Σχ 12、边界 0、零面积 0",
+   "ok": true,
+   "got": "8/12/0/0",
+   "want": "8/12/0/0"
+  },
+  {
+   "name": "M1 对象契约＝用户裁定（USER_RATIFIED）",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "M2 度量契约 FROZEN（frozen-ruler-v1）",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "M3 判据域变更有裁定者签字、外部仍 PENDING",
+   "ok": true,
+   "got": "['PENDING_EXTERNAL', ['C5']]",
+   "want": "PENDING/1"
+  },
+  {
+   "name": "M6 实测预算 1→36",
+   "ok": true,
+   "got": "36",
+   "want": ">=35"
+  },
+  {
+   "name": "M6 A 级先验 5→0",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "A/δ/LIP/WK/WI 全部由像素反推并登记来源",
+   "ok": true,
+   "got": "5",
+   "want": "5"
+  },
+  {
+   "name": "单变量：锁定项逐条点名 10 条",
+   "ok": true,
+   "got": "10",
+   "want": "10"
+  },
+  {
+   "name": "位移场核由冻结实测折线线性插值驱动",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "F4 收敛段局部回升截断留痕、实测点不删",
+   "ok": true,
+   "got": "1",
+   "want": ">=1"
+  },
+  {
+   "name": "ρ0=0.684 对齐 F4 收敛段",
+   "ok": true,
+   "got": "0.684",
+   "want": "0.684"
+  },
+  {
+   "name": "F2 形态级 0.740 作区间佐证",
+   "ok": true,
+   "got": "0.74",
+   "want": "0.74"
+  },
+  {
+   "name": "A 由 F4 实测外伸反推（0.5863，非旧 0.55）",
+   "ok": true,
+   "got": "0.58627",
+   "want": "0.5863"
+  },
+  {
+   "name": "壶嘴与器身同一 Part、共享顶点",
+   "ok": true,
+   "got": "2306",
+   "want": "2306"
+  },
+  {
+   "name": "窗外器身顶点与 v4.4 基线逐值相同",
+   "ok": true,
+   "got": "0.0",
+   "want": "<1e-9"
+  },
+  {
+   "name": "口沿与器身共边（非装配界面）",
+   "ok": true,
+   "got": "75",
+   "want": ">0"
+  },
+  {
+   "name": "站点接缝闭合：seam ≤ SEAM_MAX 1.35（不自加下界）",
+   "ok": true,
+   "got": "0.0",
+   "want": "≤1.35"
+  },
+  {
+   "name": "接缝统计：有效环 23 / 窗外 N/A 13 如实登记",
+   "ok": true,
+   "got": "[23, 13]",
+   "want": "[23,13]"
+  },
+  {
+   "name": "seam=0 含义如实标注（不宣称统计等价）",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "位移场 p95 平滑",
+   "ok": true,
+   "got": "0.0956",
+   "want": "<0.12"
+  },
+  {
+   "name": "C⁰ 相邻差不刷绿（预期 FAIL 如实留）",
+   "ok": true,
+   "got": "0.3279",
+   "want": ">0.25"
+  },
+  {
+   "name": "象/形双证：象未成立如实记",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "四版候选登记、不写作升级史",
+   "ok": true,
+   "got": "5",
+   "want": "5"
+  },
+  {
+   "name": "装配链 3 段接触（无 spout_to_body）",
+   "ok": true,
+   "got": "{'arch_to_loop': 0.00801, 'loop_to_col': 0.0114, 'col_to_body': 0.02155}",
+   "want": "<0.1"
+  },
+  {
+   "name": "拱端严格锚定装配点",
+   "ok": true,
+   "got": "0.0",
+   "want": "0"
+  },
+  {
+   "name": "挂环 2 个 χ=0 闭合环面管",
+   "ok": true,
+   "got": "2",
+   "want": "2"
+  },
+  {
+   "name": "装配中心/弓形拱/藤编未动",
+   "ok": true,
+   "got": "[0.8577, 25, 769]",
+   "want": "[.8577,25,769]"
+  },
+  {
+   "name": "13 类旧账 NOT_COMPARABLE",
+   "ok": true,
+   "got": "13",
+   "want": ">=13"
+  },
+  {
+   "name": "2 项 BLOCKED_EXTERNAL 未解除",
+   "ok": true,
+   "got": "2",
+   "want": "2"
+  },
+  {
+   "name": "SVG 合法纯矢量零位图",
+   "ok": true,
+   "got": "True/0",
+   "want": "OK/0"
+  },
+  {
+   "name": "SVG 零外链",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "六格网格线段与账本一致",
+   "ok": true,
+   "got": "37934",
+   "want": "37934"
+  },
+  {
+   "name": "SVG 命令数与线段账一致",
+   "ok": true,
+   "got": "79040",
+   "want": "79040"
+  },
+  {
+   "name": "页面零外链",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "运行时四档齐备",
+   "ok": true,
+   "got": "4",
+   "want": "4"
+  },
+  {
+   "name": "C 装配链标注实测可切",
+   "ok": true,
+   "got": "true→false",
+   "want": "可切换"
+  },
+  {
+   "name": "自由旋转实测",
+   "ok": true,
+   "got": "1.232",
+   "want": ">1 rad"
+  },
+  {
+   "name": "移动端 390 无溢出",
+   "ok": true,
+   "got": "False",
+   "want": "False"
+  },
+  {
+   "name": "控制台零报错",
+   "ok": true,
+   "got": "0",
+   "want": "0"
+  },
+  {
+   "name": "HUD 常显 USER_RATIFIED / FROZEN / 如实留 FAIL",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "页脚常显不得标复刻完成",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "复现链确定性（12 产物 sha256 不变）",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  },
+  {
+   "name": "既有 27 产物一字未动",
+   "ok": true,
+   "got": "True",
+   "want": "True"
+  }
+ ],
+ "honest": "本轮未改任何既有产物、阈值与分数；PROVISIONAL 常显，不得标复刻完成"
+}

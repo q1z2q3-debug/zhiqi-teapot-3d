@@ -1,0 +1,156 @@
+{
+ "version": "ratified-spout-spec-v1",
+ "status": "PROVISIONAL",
+ "title": "v4.6 用户裁定版：冻结对象/度量契约 + 36 行实测口径折线驱动的原生线核",
+ "authority": "对象契约由用户原话裁定（v4.4 轮）；度量契约 frozen-ruler-v1 冻结；口径实测来自 F4/F2/F1 放大区；template-spec-v1 仍 provisional",
+ "diagnostics": "spout_audit.json：六条元认知诊断 + 连续 3 次推翻链；本版为 HOLD 解冻后的正式候选",
+ "structure": {
+  "x_ear": 0.8577,
+  "loop_outer": 1.0382,
+  "rad": 0.051,
+  "rvine": 0.0998,
+  "arch_envelope_rows": 17,
+  "arch_dense_rows": 25,
+  "y_tip": 1.8047,
+  "y_top": 2.8238,
+  "body_h": 1.5923566878980893,
+  "round_radius": 0.27176220806794055,
+  "lid_r": 0.4309978768577495,
+  "organic": {
+   "dir": [
+    0.52026,
+    0.85401,
+    0.0
+   ],
+   "rho0": 0.684,
+   "f2_ratio": 0.74,
+   "amp": 0.58627,
+   "amp_source": "F4 实测壶嘴 x0/y0→x1/y1 外伸长度",
+   "depth": 0.0851,
+   "depth_source": "F2 可见口内形态 × 收敛比",
+   "lip": 0.04,
+   "lip_source": "F2 薄唇相对管径",
+   "wk": 11.0,
+   "wk_source": "F4 叶形根 ROI 相位跨度 ÷ 64 点步长",
+   "wi": 14.0,
+   "wi_source": "F2 叶形根高度带 ÷ 36 环步长",
+   "measured_rows": 36,
+   "prior_count": 0,
+   "frozen_ruler": "frozen-ruler-v1",
+   "object_contract": "器身线网连续拉出（B：线网隆起），非独立管壳、非通水开口推定",
+   "note": "唯一变量：位移场核由 36 行冻结实测口径折线（只作线性插值）驱动横向收拢 + 实测反推的沿轴抬升 A；ρ≥ρ0 为叶形根大贴面→口沿单调收细的原生线核，ρ<ρ0 折返成口内；ρ=1（窗外）位移恒 0，故器身其余部分逐值不变；薄唇连续权重无二值跳变"
+  },
+  "organic_field": {
+   "moved_vertices": 442,
+   "outside_vertices": 1862,
+   "shared_edges": 75,
+   "step_max": 0.32793986989363483,
+   "step_p95": 0.09563237308400148,
+   "window_v43_diff": 0.0
+  },
+  "chain": {
+   "arch_to_loop": 0.008009072126463875,
+   "loop_to_col": 0.011402935414767622,
+   "col_to_body": 0.02155146523465743
+  },
+  "coax": {
+   "arch_end_x": 0.8577,
+   "x_ear": 0.8577,
+   "loop_out": 1.0382,
+   "fork_gap": 0.0
+  },
+  "organic_mouth_bbox": {
+   "cx": 0.39599,
+   "cy": 1.60891,
+   "n": 116,
+   "x": [
+    -0.3613,
+    1.00362
+   ],
+   "y": [
+    1.18551,
+    1.93804
+   ]
+  },
+  "shift_pct": 18.55
+ },
+ "chain": {
+  "verdict": "装配链 3 段接触成立",
+  "distances": {
+   "arch_to_loop": 0.008009072126463875,
+   "loop_to_col": 0.011402935414767622,
+   "col_to_body": 0.02155146523465743
+  }
+ },
+ "frozen_ruler": "frozen-ruler-v1",
+ "candidates": "candidates.json",
+ "evidence_budget": {
+  "measured_rows": 36,
+  "prior_count": 0,
+  "from_v44": "实测 1 → 36；A 级先验 5 → 0（全部改由像素反推）"
+ },
+ "closure": {
+  "seam_ratio": 0.0,
+  "seam_max": 1.35,
+  "basis": "站点：首末列差 ÷ 邻列中位差，上界 1.35 算闭合；此处为口沿相位环绕；不自加下界；seam=0 表示环绕距离天然连续、缝无额外跳变，不宣称与普通相邻列统计等价",
+  "clipped_rows": [
+   [
+    0.75,
+    68.7,
+    1.02179,
+    1.0
+   ]
+  ],
+  "na_rings": 13,
+  "valid_rings": 23,
+  "phase_window": [
+   0,
+   22
+  ],
+  "clipped_note": "F4 收敛段局部回升致归一值 >1，按端点约束截断；实测点不删不改，偏差如实登记"
+ },
+ "dual_proof": {
+  "visual": "渲染态证『象』：本版仍显折叠锯齿，如实记『象未成立』，不包装成圆管相",
+  "wire": "线框态证『形没漂』：窗外顶点与 v4.4 基线逐值相同"
+ },
+ "expected_fail": [
+  "位移场 C⁰ 连续（相邻差有界）"
+ ],
+ "topology": {
+  "V": 4352,
+  "F": 4512,
+  "E": 8852,
+  "chi": 12,
+  "BND": 0,
+  "ZERO": 0,
+  "parts": 8,
+  "note": "器身局部形变不改变曲面拓扑；口内为折返内壁 + 封口面，非通水开口（AI 线框无法判定通水）"
+ },
+ "blocked_external": [
+  "第三方人工独立描线金标（v3.9 P0-1）",
+  "criteria_changelog 非构建方签字（v3.9 P0-3）"
+ ],
+ "ratified": {
+  "object_contract": "USER_RATIFIED",
+  "metric_contract": "frozen-ruler-v1 FROZEN",
+  "changelog": "criteria_changelog_ratified.json 新增 C5，signer=USER_RATIFIED",
+  "note": "对象契约与度量契约已解冻；外部金标与非构建方签字未解除"
+ },
+ "not_comparable": [
+  "345/345 元数据",
+  "9999 PARTIAL 33/44",
+  "v3.6 31/31",
+  "v3.7 31/31",
+  "v3.8 37/37",
+  "v3.9 整改 28/28",
+  "v4.0 一型三相 31/31",
+  "v4.1 形制纠错 32/32",
+  "v4.2 位置形制 37/37",
+  "v4.3 壶嘴口径 32/32",
+  "曲面拟合 Chamfer/Hausdorff",
+  "v4.1–v4.3 壶嘴接触距离判据",
+  "v4.4 基线 37/37"
+ ],
+ "honest": "三图放大区均 AI 生成线框，非实物取样；F2 口径绝对值受器身网格线混入，按 F4 根段归一后只作形态与插值点。ρ0=0.684 取自 F4 收敛段；A/δ/LIP/WK/WI 全部由像素反推登记来源，A 级先验归零。口内为折返面，不宣称通水开口或开模尺寸。本轮唯一变量是位移场核，锁定项逐条点名；对象契约已由用户裁定、度量契约已冻结，但形制判定仍 PROVISIONAL、两项 BLOCKED_EXTERNAL 未解除；不得标复刻完成",
+ "retained": "装配中心 ±0.8577、挂环外缘 ±1.0382、17 点实测外缘弓形拱（49 点中心线）、Y 形分叉、藤编弧长贴附 64 圈 + 2 束环、圆角方形器身与分段剖面、切向正交基、薄外翻唇"
+}
